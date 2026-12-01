@@ -17,7 +17,6 @@ import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.module.Module
 import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.project.Project
-import com.intellij.openapi.startup.StartupManager
 import com.intellij.openapi.vfs.VfsUtil
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.platform.ProjectGeneratorPeer
@@ -49,7 +48,7 @@ internal class WebOSProjectGenerator : WebProjectTemplate<WebOSProjectSettings>(
             return
         }
         addRunConfiguration(project, baseDir)
-        StartupManager.getInstance(project).runAfterOpened { openAppInfo(project, baseDir) }
+        openAppInfo(project, baseDir)
     }
 
     /** Returns why the app could not be created, or `null` when it was. */
@@ -72,6 +71,7 @@ internal class WebOSProjectGenerator : WebProjectTemplate<WebOSProjectSettings>(
         runManager.selectedConfiguration = settings
     }
 
+    /** The wizard may still be setting the project up, so the file is opened once the IDE is idle. */
     private fun openAppInfo(project: Project, baseDir: VirtualFile) {
         val appInfo = baseDir.findChild(WebOSFiles.APP_INFO_FILE_NAME) ?: return
         ApplicationManager.getApplication().invokeLater(
