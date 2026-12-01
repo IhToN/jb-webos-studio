@@ -7,6 +7,7 @@
 # - Create a draft release.
 #
 # The workflow is triggered on push and pull_request events.
+# The build, test, inspection and verification jobs run in parallel; the draft release waits for all of them.
 #
 # GitHub Actions reference: https://help.github.com/en/actions
 #
@@ -101,7 +102,6 @@ jobs:
   # Run tests and upload a code coverage report
   test:
     name: Test
-    needs: [ build ]
     runs-on: ubuntu-latest
     steps:
 
@@ -141,20 +141,12 @@ jobs:
   # Run Qodana inspections and provide report
   inspectCode:
     name: Inspect code
-    needs: [ build ]
     runs-on: ubuntu-latest
     permissions:
       contents: write
       checks: write
       pull-requests: write
     steps:
-
-      # Free GitHub Actions Environment Disk Space
-      - name: Maximize Build Space
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: false
-          large-packages: false
 
       # Check out the current repository
       - name: Fetch Sources
@@ -179,12 +171,12 @@ jobs:
   # Run plugin structure verification along with IntelliJ Plugin Verifier
   verify:
     name: Verify plugin
-    needs: [ build ]
     runs-on: ubuntu-latest
     steps:
 
-      # Free GitHub Actions Environment Disk Space
+      # Free GitHub Actions Environment Disk Space; only needed when all the recommended IDEs are downloaded
       - name: Maximize Build Space
+        if: github.event_name != 'pull_request'
         uses: jlumbroso/free-disk-space@main
         with:
           tool-cache: false
@@ -206,8 +198,9 @@ jobs:
         uses: gradle/actions/setup-gradle@v5
 
       # Run Verify Plugin task and IntelliJ Plugin Verifier tool
+      # Pull requests are verified against the oldest supported and the newest IDE, other builds against all of them
       - name: Run Plugin Verification tasks
-        run: ./gradlew verifyPlugin
+        run: ./gradlew verifyPlugin ${{ github.event_name != 'pull_request' && '-PverifyAllIdes=true' || '' }}
 
       # Collect Plugin Verifier Result
       - name: Collect Plugin Verifier Result
