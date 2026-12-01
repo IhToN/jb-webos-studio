@@ -7,4 +7,7 @@ internal class WebOSAppRunConfigurationOptions : LocatableRunConfigurationOption
     var deviceName by string()
     var launchAfterInstall by property(true)
     var inspectAfterLaunch by property(false)
+    var runInSimulator by property(false)
+    var simulatorVersion by string()
+    var simulatorDirectory by string()
 }

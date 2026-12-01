@@ -24,6 +24,8 @@ import java.nio.file.Path
 /**
  * Packages the app next to its folder, installs the package and, if asked, launches the app or opens its Web
  * Inspector. An inspector session keeps the run alive until the user stops it.
+ *
+ * When the configuration targets the simulator, the app folder is started there as it is.
  */
 internal class WebOSAppRunState(
     environment: ExecutionEnvironment,
@@ -51,7 +53,20 @@ internal class WebOSAppRunState(
         return processHandler
     }
 
-    private fun createSteps(appDirectory: Path, outputDirectory: Path, appInfo: AppInfo): List<AresStep> {
+    private fun createSteps(appDirectory: Path, outputDirectory: Path, appInfo: AppInfo): List<AresStep> =
+        if (configuration.runInSimulator) listOf(simulatorStep(appDirectory))
+        else deviceSteps(appDirectory, outputDirectory, appInfo)
+
+    /** The simulator runs the app folder as it is, so there is nothing to package or install. */
+    private fun simulatorStep(appDirectory: Path): AresStep {
+        val version = configuration.simulatorVersion
+            ?: throw ExecutionException(WebOSStudioBundle.message("run.configuration.error.no.simulator.version"))
+        return AresStep(WebOSStudioBundle.message("run.step.simulator", appDirectory.fileName, version)) {
+            commandLine(AresCommand.LAUNCH, simulatorArguments(version, configuration.simulatorDirectory, appDirectory))
+        }
+    }
+
+    private fun deviceSteps(appDirectory: Path, outputDirectory: Path, appInfo: AppInfo): List<AresStep> {
         val deviceArguments = configuration.deviceName?.let { listOf("--device", it) }.orEmpty()
         val steps = mutableListOf(
             AresStep(WebOSStudioBundle.message("run.step.package", appDirectory.fileName)) {
@@ -75,7 +90,8 @@ internal class WebOSAppRunState(
     }
 
     /** The inspector command launches the app itself, so it replaces the launch step. */
-    private fun inspects(): Boolean = configuration.launchAfterInstall && configuration.inspectAfterLaunch
+    private fun inspects(): Boolean =
+        !configuration.runInSimulator && configuration.launchAfterInstall && configuration.inspectAfterLaunch
 
     private fun commandLine(command: AresCommand, arguments: List<String>): GeneralCommandLine =
         try {
@@ -83,4 +99,20 @@ internal class WebOSAppRunState(
         } catch (e: AresCliConfigurationException) {
             throw ExecutionException(e.localizedMessage)
         }
+
+    internal companion object {
+        /**
+         * The arguments of `ares-launch` that start an app folder in the simulator. Without a simulator folder the
+         * CLI uses the one it remembers for that webOS TV version.
+         */
+        fun simulatorArguments(version: String, simulatorDirectory: String?, appDirectory: Path): List<String> = buildList {
+            add("--simulator")
+            add(version)
+            if (simulatorDirectory != null) {
+                add("--simulator-path")
+                add(simulatorDirectory)
+            }
+            add(appDirectory.toString())
+        }
+    }
 }
