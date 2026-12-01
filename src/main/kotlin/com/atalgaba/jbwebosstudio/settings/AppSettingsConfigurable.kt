@@ -2,14 +2,12 @@ package com.atalgaba.jbwebosstudio.settings
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
 import com.atalgaba.jbwebosstudio.cli.AresCliDirectory
+import com.atalgaba.jbwebosstudio.ui.FolderFields
 import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterField
 import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterRef
-import com.intellij.openapi.fileChooser.FileChooser
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory
 import com.intellij.openapi.options.BoundConfigurable
 import com.intellij.openapi.project.ProjectManager
 import com.intellij.openapi.ui.DialogPanel
-import com.intellij.openapi.ui.TextFieldWithBrowseButton
 import com.intellij.ui.dsl.builder.AlignX
 import com.intellij.ui.dsl.builder.MutableProperty
 import com.intellij.ui.dsl.builder.bindText
@@ -36,7 +34,7 @@ internal class AppSettingsConfigurable : BoundConfigurable(WebOSStudioBundle.mes
                     )
             }
             row(WebOSStudioBundle.message("settings.cli.folder.label")) {
-                cell(createCliFolderField())
+                cell(FolderFields.create(WebOSStudioBundle.message("settings.cli.folder.chooser.title")))
                     .align(AlignX.FILL)
                     .bindText({ settings.cliPath.orEmpty() }, { settings.cliPath = it })
                     .comment(WebOSStudioBundle.message("settings.cli.folder.comment"))
@@ -46,16 +44,6 @@ internal class AppSettingsConfigurable : BoundConfigurable(WebOSStudioBundle.mes
                     }
             }
         }
-    }
-
-    private fun createCliFolderField(): TextFieldWithBrowseButton {
-        val field = TextFieldWithBrowseButton()
-        field.addActionListener {
-            val descriptor = FileChooserDescriptorFactory.createSingleFolderDescriptor()
-                .withTitle(WebOSStudioBundle.message("settings.cli.folder.chooser.title"))
-            FileChooser.chooseFile(descriptor, field, null, null)?.let { field.text = it.presentableUrl }
-        }
-        return field
     }
 
     private fun isCliDirectory(path: String): Boolean =
