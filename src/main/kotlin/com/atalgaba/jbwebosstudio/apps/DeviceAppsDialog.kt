@@ -4,6 +4,7 @@ import com.atalgaba.jbwebosstudio.WebOSStudioBundle
 import com.atalgaba.jbwebosstudio.cli.AresFailure
 import com.atalgaba.jbwebosstudio.devices.Device
 import com.atalgaba.jbwebosstudio.devices.DeviceManager
+import com.atalgaba.jbwebosstudio.inspect.WebInspector
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
@@ -37,7 +38,7 @@ import javax.swing.ListSelectionModel
  */
 // The titles start with the product name, which begins with a lowercase letter.
 @Suppress("DialogTitleCapitalization")
-internal class DeviceAppsDialog(project: Project) : DialogWrapper(project) {
+internal class DeviceAppsDialog(private val project: Project) : DialogWrapper(project) {
     private val deviceModel = CollectionComboBoxModel<Device>()
     private val deviceChooser = ComboBox(deviceModel).apply {
         renderer = SimpleListCellRenderer.create("") { device ->
@@ -77,6 +78,7 @@ internal class DeviceAppsDialog(project: Project) : DialogWrapper(project) {
             .setRemoveActionUpdater { !busy && selectedApp() != null }
             .addExtraAction(AppAction("dialog.apps.action.launch", AllIcons.Actions.Execute, { true }, ::launch))
             .addExtraAction(AppAction("dialog.apps.action.close", AllIcons.Actions.Suspend, { it.running }, ::close))
+            .addExtraAction(AppAction("dialog.apps.action.inspect", AllIcons.Actions.StartDebugger, { true }, ::inspect))
             .addExtraAction(RefreshAction())
             .createPanel()
         val device = panel {
@@ -95,6 +97,13 @@ internal class DeviceAppsDialog(project: Project) : DialogWrapper(project) {
     private fun launch(app: DeviceApp) = change { apps, deviceName -> apps.launch(app.id, deviceName) }
 
     private fun close(app: DeviceApp) = change { apps, deviceName -> apps.close(app.id, deviceName) }
+
+    /** The inspector session runs in the Run tool window, which this dialog would cover, so the dialog closes. */
+    private fun inspect(app: DeviceApp) {
+        val deviceName = selectedDevice()?.name ?: return
+        close(OK_EXIT_CODE)
+        WebInspector.inspect(project, app.id, deviceName)
+    }
 
     private fun uninstall(app: DeviceApp) {
         val device = selectedDevice() ?: return

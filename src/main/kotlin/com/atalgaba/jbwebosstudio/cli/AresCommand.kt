@@ -6,6 +6,7 @@ internal enum class AresCommand(val commandName: String) {
     PACKAGE("ares-package"),
     INSTALL("ares-install"),
     LAUNCH("ares-launch"),
+    INSPECT("ares-inspect"),
     SETUP_DEVICE("ares-setup-device"),
     NOVACOM("ares-novacom");
 

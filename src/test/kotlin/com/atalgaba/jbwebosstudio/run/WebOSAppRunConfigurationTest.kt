@@ -17,6 +17,10 @@ class WebOSAppRunConfigurationTest : BasePlatformTestCase() {
         assertTrue(createConfiguration().launchAfterInstall)
     }
 
+    fun `test does not open the web inspector unless told to`() {
+        assertFalse(createConfiguration().inspectAfterLaunch)
+    }
+
     fun `test blank values are stored as not set`() {
         val configuration = createConfiguration()
 
@@ -32,6 +36,7 @@ class WebOSAppRunConfigurationTest : BasePlatformTestCase() {
             appDirectory = "/projects/app"
             deviceName = "tv"
             launchAfterInstall = false
+            inspectAfterLaunch = true
         }
         val element = Element("configuration")
         saved.writeExternal(element)
@@ -42,6 +47,7 @@ class WebOSAppRunConfigurationTest : BasePlatformTestCase() {
         assertEquals("/projects/app", loaded.appDirectory)
         assertEquals("tv", loaded.deviceName)
         assertFalse(loaded.launchAfterInstall)
+        assertTrue(loaded.inspectAfterLaunch)
     }
 
     fun `test is invalid without an app folder`() {

@@ -12,11 +12,17 @@ import com.atalgaba.jbwebosstudio.devices.DeviceCommand
 import com.atalgaba.jbwebosstudio.devices.DeviceCommands
 import com.atalgaba.jbwebosstudio.devices.DeviceListParser
 import com.atalgaba.jbwebosstudio.devices.DeviceSettings
+import com.atalgaba.jbwebosstudio.inspect.InspectorUrlListener
+import com.atalgaba.jbwebosstudio.inspect.WebInspector
+import com.atalgaba.jbwebosstudio.project.WebOSProjectGenerator
+import com.atalgaba.jbwebosstudio.project.WebOSProjectSettings
 import com.atalgaba.jbwebosstudio.settings.AppSettings
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.process.CapturingProcessHandler
+import com.intellij.execution.process.OSProcessHandler
 import com.intellij.execution.process.ProcessOutput
+import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import com.sun.net.httpserver.HttpServer
 import java.io.IOException
@@ -24,6 +30,8 @@ import java.net.InetSocketAddress
 import java.net.ServerSocket
 import java.nio.file.Files
 import java.nio.file.Path
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.TimeUnit
 
 /**
  * Runs the commands webOS Studio builds against a real `@webos-tools/cli`.
@@ -64,6 +72,22 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
 
         assertEquals(output.stderr, 0, output.exitCode)
         assertEquals(AppInfo("com.domain.app", "1.2.0"), AppInfo.read(appDirectory))
+    }
+
+    fun `test creates a project in the folder the wizard made and keeps its other files`() {
+        if (!cliAvailable) return
+        val projectFolder = Files.createDirectories(workspace.resolve("my tv app/.idea")).parent
+        Files.writeString(projectFolder.resolve(".idea/workspace.xml"), "<project/>")
+        val baseDir = LocalFileSystem.getInstance().refreshAndFindFileByNioFile(projectFolder)!!
+
+        val output = run(
+            AresCommand.GENERATE,
+            WebOSProjectGenerator.arguments(baseDir, WebOSProjectSettings("com.acme.tv", "Acme TV", "2.0.1")),
+        )
+
+        assertSucceeds(output)
+        assertEquals(AppInfo("com.acme.tv", "2.0.1"), AppInfo.read(projectFolder))
+        assertEquals("<project/>", Files.readString(projectFolder.resolve(".idea/workspace.xml")))
     }
 
     fun `test packages an app under the name the run configuration looks for`() {
@@ -186,6 +210,29 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
                 AresOutput.errorMessage(output),
             )
         } finally {
+            tv.destroy()
+        }
+    }
+
+    fun `test starts a web inspector session and announces its address`() {
+        if (!cliAvailable) return
+        val tv = startStandInTv()
+        val commandLine = AresCli.getInstance()
+            .commandLine(AresCommand.INSPECT, WebInspector.arguments("com.domain.app", STAND_IN_TV), workspace)
+            .withEnvironment(mapOf("HOME" to cliHome.toString(), "APPDATA" to cliHome.toString()))
+        val session = OSProcessHandler(commandLine)
+        val address = CompletableFuture<String>()
+        session.addProcessListener(InspectorUrlListener(address::complete))
+        try {
+            session.startNotify()
+
+            val url = address.get(TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
+
+            assertTrue(url, Regex("http://localhost:\\d+/devtools/inspector\\.html\\?ws=localhost/devtools/page/com\\.domain\\.app").matches(url))
+            assertFalse("The session must last until it is stopped", session.isProcessTerminated)
+            assertEquals(setOf("com.example.weather", "com.domain.app"), runningApps())
+        } finally {
+            session.destroyProcess()
             tv.destroy()
         }
     }

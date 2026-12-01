@@ -14,12 +14,14 @@ import com.intellij.openapi.util.io.FileUtil
 import com.intellij.ui.components.JBCheckBox
 import com.intellij.ui.dsl.builder.AlignX
 import com.intellij.ui.dsl.builder.panel
+import com.intellij.ui.layout.selected
 import javax.swing.JComponent
 
 internal class WebOSAppSettingsEditor : SettingsEditor<WebOSAppRunConfiguration>() {
     private val appDirectoryField = FolderFields.create(WebOSStudioBundle.message("run.editor.app.folder.chooser.title"))
     private val deviceComboBox = ComboBox<String>().apply { isEditable = true }
     private val launchCheckBox = JBCheckBox(WebOSStudioBundle.message("run.editor.launch.checkbox"))
+    private val inspectCheckBox = JBCheckBox(WebOSStudioBundle.message("run.editor.inspect.checkbox"))
 
     override fun createEditor(): JComponent {
         loadDeviceNames()
@@ -37,6 +39,13 @@ internal class WebOSAppSettingsEditor : SettingsEditor<WebOSAppRunConfiguration>
             row {
                 cell(launchCheckBox)
             }
+            indent {
+                row {
+                    cell(inspectCheckBox)
+                        .comment(WebOSStudioBundle.message("run.editor.inspect.comment"))
+                        .enabledIf(launchCheckBox.selected)
+                }
+            }
         }
     }
 
@@ -44,12 +53,14 @@ internal class WebOSAppSettingsEditor : SettingsEditor<WebOSAppRunConfiguration>
         appDirectoryField.text = configuration.appDirectory?.let(FileUtil::toSystemDependentName).orEmpty()
         deviceComboBox.editor.item = configuration.deviceName.orEmpty()
         launchCheckBox.isSelected = configuration.launchAfterInstall
+        inspectCheckBox.isSelected = configuration.inspectAfterLaunch
     }
 
     override fun applyEditorTo(configuration: WebOSAppRunConfiguration) {
         configuration.appDirectory = appDirectoryField.text
         configuration.deviceName = deviceComboBox.editor.item as? String
         configuration.launchAfterInstall = launchCheckBox.isSelected
+        configuration.inspectAfterLaunch = inspectCheckBox.isSelected
     }
 
     /** Fills the device suggestions in the background; the field stays usable, as a name can also be typed. */

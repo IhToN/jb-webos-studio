@@ -14,6 +14,10 @@ internal data class AppProperties(
         listOf("--property", "id=$id", "--property", "title=$title", "--property", "version=$version")
 
     companion object {
+        const val DEFAULT_ID = "com.domain.app"
+        const val DEFAULT_TITLE = "New App"
+        const val DEFAULT_VERSION = "1.0.0"
+
         private val APP_ID = Regex("[a-z0-9][a-z0-9+.-]*")
         private val VERSION = Regex("\\d+\\.\\d+\\.\\d+")
 
