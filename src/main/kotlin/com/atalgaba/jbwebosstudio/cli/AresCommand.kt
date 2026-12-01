@@ -6,7 +6,8 @@ internal enum class AresCommand(val commandName: String) {
     PACKAGE("ares-package"),
     INSTALL("ares-install"),
     LAUNCH("ares-launch"),
-    SETUP_DEVICE("ares-setup-device");
+    SETUP_DEVICE("ares-setup-device"),
+    NOVACOM("ares-novacom");
 
     /** Path of the command's script, relative to the CLI package folder. */
     val scriptPath: String

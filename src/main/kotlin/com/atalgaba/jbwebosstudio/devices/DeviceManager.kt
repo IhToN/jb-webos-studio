@@ -22,6 +22,41 @@ internal class DeviceManager {
         return DeviceListParser.parse(output.stdout)
     }
 
+    @Throws(AresCliConfigurationException::class, ExecutionException::class)
+    fun add(settings: DeviceSettings) {
+        setupDevice(listOf("--add", settings.name) + settings.toInfoArguments())
+    }
+
+    /** Changes the device named [DeviceSettings.name]; the CLI cannot rename a device. */
+    @Throws(AresCliConfigurationException::class, ExecutionException::class)
+    fun modify(settings: DeviceSettings) {
+        setupDevice(listOf("--modify", settings.name) + settings.toInfoArguments())
+    }
+
+    @Throws(AresCliConfigurationException::class, ExecutionException::class)
+    fun remove(deviceName: String) {
+        setupDevice(listOf("--remove", deviceName))
+    }
+
+    @Throws(AresCliConfigurationException::class, ExecutionException::class)
+    fun setDefault(deviceName: String) {
+        setupDevice(listOf("--default", deviceName))
+    }
+
+    /**
+     * Downloads the SSH key of a TV, which the CLI needs to connect to it.
+     *
+     * @param passphrase the one shown by the Developer Mode app on the TV while its Key Server is on
+     */
+    @Throws(AresCliConfigurationException::class, ExecutionException::class)
+    fun fetchKey(deviceName: String, passphrase: String) {
+        AresCli.getInstance().execute(AresCommand.NOVACOM, listOf("--device", deviceName, "--getkey"), input = passphrase + "\n")
+    }
+
+    private fun setupDevice(arguments: List<String>) {
+        AresCli.getInstance().execute(AresCommand.SETUP_DEVICE, arguments)
+    }
+
     companion object {
         fun getInstance(): DeviceManager = service()
     }
