@@ -12,6 +12,7 @@ import com.intellij.ui.dsl.builder.AlignX
 import com.intellij.ui.dsl.builder.MutableProperty
 import com.intellij.ui.dsl.builder.bindText
 import com.intellij.ui.dsl.builder.panel
+import com.intellij.util.ui.UIUtil
 import java.nio.file.InvalidPathException
 import java.nio.file.Path
 
@@ -24,7 +25,7 @@ internal class AppSettingsConfigurable : BoundConfigurable(WebOSStudioBundle.mes
         val interpreterField = NodeJsInterpreterField(ProjectManager.getInstance().defaultProject, false)
 
         return panel {
-            row(NodeJsInterpreterField.getLabelTextForComponent()) {
+            row(nodeInterpreterLabel()) {
                 cell(interpreterField)
                     .align(AlignX.FILL)
                     .bind(
@@ -45,6 +46,10 @@ internal class AppSettingsConfigurable : BoundConfigurable(WebOSStudioBundle.mes
             }
         }
     }
+
+    /** The JavaScript plugin marks the label's mnemonic with a control character; the UI DSL expects `&`. */
+    private fun nodeInterpreterLabel(): String =
+        NodeJsInterpreterField.getLabelTextForComponent().replace(UIUtil.MNEMONIC, '&')
 
     private fun isCliDirectory(path: String): Boolean =
         try {
