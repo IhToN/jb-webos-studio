@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased changes
 
+### Continuous Integration
+- let the release workflow create its changelog branch [`55e4359`](https://github.com/IhToN/jb-webos-studio/commit/55e4359)
+
+### Other
+- Merge pull request #100 from IhToN/ci/release-changelog-pr [`51a73e4`](https://github.com/IhToN/jb-webos-studio/commit/51a73e4)
+
+## v0.2.0 (2026-12-01)
+
 ### Feature
 - link to the simulator download from the editor [`b22fd60`](https://github.com/IhToN/jb-webos-studio/commit/b22fd60)
 - run an app in the webOS TV simulator [`74a40dc`](https://github.com/IhToN/jb-webos-studio/commit/74a40dc)
@@ -34,6 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - accept folder names with spaces and hyphens [`4dce2fc`](https://github.com/IhToN/jb-webos-studio/commit/4dce2fc)
 
 ### Documentation
+- update changelog - 0.2.0 [`2020a39`](https://github.com/IhToN/jb-webos-studio/commit/2020a39)
 - describe running an app in the simulator [`0bf8d5a`](https://github.com/IhToN/jb-webos-studio/commit/0bf8d5a)
 - add a checklist for verifying a release on a real tv [`4a9b545`](https://github.com/IhToN/jb-webos-studio/commit/4a9b545)
 - describe the current features and setup in the readme [`0aeda66`](https://github.com/IhToN/jb-webos-studio/commit/0aeda66)
