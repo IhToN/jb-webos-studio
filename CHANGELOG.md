@@ -6,7 +6,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased changes
 
+### Build
+- Bump org.jetbrains:marketplace-zip-signer [`6b01746`](https://github.com/IhToN/jb-webos-studio/commit/6b01746)
+- Bump actions/upload-artifact from 4 to 5 [`71f5652`](https://github.com/IhToN/jb-webos-studio/commit/71f5652)
+- Bump org.jetbrains.kotlin.jvm from 2.1.10 to 2.2.21 [`3267a1a`](https://github.com/IhToN/jb-webos-studio/commit/3267a1a)
+- Bump gradle/actions from 4 to 5 [`35f37b1`](https://github.com/IhToN/jb-webos-studio/commit/35f37b1)
+- Bump actions/setup-java from 4 to 5 [`7f6cc01`](https://github.com/IhToN/jb-webos-studio/commit/7f6cc01)
+- Bump JetBrains/qodana-action from 2024.3 to 2025.2 [`badd24c`](https://github.com/IhToN/jb-webos-studio/commit/badd24c)
+- Bump org.jetbrains.qodana from 2024.3.4 to 2025.2.1 [`8567b75`](https://github.com/IhToN/jb-webos-studio/commit/8567b75)
+- Bump actions/checkout from 4 to 5 [`e3d31a3`](https://github.com/IhToN/jb-webos-studio/commit/e3d31a3)
+- Bump org.jetbrains.kotlinx:kotlinx-serialization-json [`25df5d9`](https://github.com/IhToN/jb-webos-studio/commit/25df5d9)
+- Bump org.gradle.toolchains.foojay-resolver-convention [`c6da519`](https://github.com/IhToN/jb-webos-studio/commit/c6da519)
+
+### Other
+- Merge pull request #84 from IhToN/dependabot/gradle/org.jetbrains-marketplace-zip-signer-0.1.43 [`78d6975`](https://github.com/IhToN/jb-webos-studio/commit/78d6975)
+- Merge pull request #88 from IhToN/dependabot/github_actions/actions/upload-artifact-5 [`2358377`](https://github.com/IhToN/jb-webos-studio/commit/2358377)
+- Merge pull request #87 from IhToN/dependabot/gradle/org.jetbrains.kotlin.jvm-2.2.21 [`a4b466f`](https://github.com/IhToN/jb-webos-studio/commit/a4b466f)
+- Merge pull request #86 from IhToN/dependabot/github_actions/gradle/actions-5 [`c074aae`](https://github.com/IhToN/jb-webos-studio/commit/c074aae)
+- Merge pull request #83 from IhToN/dependabot/github_actions/actions/setup-java-5 [`85cb974`](https://github.com/IhToN/jb-webos-studio/commit/85cb974)
+- Merge pull request #81 from IhToN/dependabot/github_actions/JetBrains/qodana-action-2025.2 [`f636a93`](https://github.com/IhToN/jb-webos-studio/commit/f636a93)
+- Merge pull request #80 from IhToN/dependabot/gradle/org.jetbrains.qodana-2025.2.1 [`88d932e`](https://github.com/IhToN/jb-webos-studio/commit/88d932e)
+- Merge pull request #79 from IhToN/dependabot/github_actions/actions/checkout-5 [`51e1e62`](https://github.com/IhToN/jb-webos-studio/commit/51e1e62)
+- Merge pull request #77 from IhToN/dependabot/gradle/org.jetbrains.kotlinx-kotlinx-serialization-json-1.9.0 [`ff928c9`](https://github.com/IhToN/jb-webos-studio/commit/ff928c9)
+- Merge pull request #75 from IhToN/dependabot/gradle/org.gradle.toolchains.foojay-resolver-convention-1.0.0 [`3617153`](https://github.com/IhToN/jb-webos-studio/commit/3617153)
+
+## v0.1.7 (2025-03-13)
+
 ### Documentation
+- update changelog - 0.1.7 [`c3357f5`](https://github.com/IhToN/jb-webos-studio/commit/c3357f5)
 - update changelog - 0.1.6 [`f92a6ab`](https://github.com/IhToN/jb-webos-studio/commit/f92a6ab)
 
 ### Build
