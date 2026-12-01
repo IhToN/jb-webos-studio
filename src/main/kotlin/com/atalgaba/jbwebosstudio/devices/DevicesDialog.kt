@@ -121,12 +121,16 @@ internal class DevicesDialog(project: Project) : DialogWrapper(project) {
             val manager = DeviceManager.getInstance()
             val failure = AresFailure.of { operation(manager) }
             var devices: List<Device>? = null
-            AresFailure.of { devices = manager.list() }
+            val listFailure = AresFailure.of { devices = manager.list() }
             ApplicationManager.getApplication().invokeLater(
                 {
                     setBusy(false)
                     devices?.let { model.items = it }
-                    if (failure == null) onSuccess() else showError(failure)
+                    when {
+                        failure != null -> showError(failure)
+                        listFailure != null -> showError(listFailure)
+                        else -> onSuccess()
+                    }
                 },
                 ModalityState.stateForComponent(table),
                 { isDisposed },
