@@ -1,0 +1,75 @@
+package com.atalgaba.jbwebosstudio.run
+
+import com.atalgaba.jbwebosstudio.WebOSStudioBundle
+import com.atalgaba.jbwebosstudio.apps.AppInfo
+import com.atalgaba.jbwebosstudio.apps.AppPackages
+import com.atalgaba.jbwebosstudio.cli.AresCli
+import com.atalgaba.jbwebosstudio.cli.AresCliConfigurationException
+import com.atalgaba.jbwebosstudio.cli.AresCommand
+import com.atalgaba.jbwebosstudio.cli.AresStep
+import com.atalgaba.jbwebosstudio.cli.AresStepsProcessHandler
+import com.intellij.execution.ExecutionException
+import com.intellij.execution.configurations.CommandLineState
+import com.intellij.execution.configurations.GeneralCommandLine
+import com.intellij.execution.configurations.RuntimeConfigurationError
+import com.intellij.execution.process.ProcessEvent
+import com.intellij.execution.process.ProcessHandler
+import com.intellij.execution.process.ProcessListener
+import com.intellij.execution.process.ProcessTerminatedListener
+import com.intellij.execution.runners.ExecutionEnvironment
+import com.intellij.openapi.vfs.VfsUtil
+import java.nio.file.Path
+
+/** Packages the app next to its folder, installs the package and, if asked, launches the app. */
+internal class WebOSAppRunState(
+    environment: ExecutionEnvironment,
+    private val configuration: WebOSAppRunConfiguration,
+) : CommandLineState(environment) {
+
+    @Throws(ExecutionException::class)
+    override fun startProcess(): ProcessHandler {
+        val (appDirectory, appInfo) = try {
+            configuration.requireApp()
+        } catch (e: RuntimeConfigurationError) {
+            throw ExecutionException(e.localizedMessage)
+        }
+        val outputDirectory = appDirectory.toAbsolutePath().parent
+            ?: throw ExecutionException(WebOSStudioBundle.message("run.configuration.error.no.app.folder"))
+
+        val processHandler = AresStepsProcessHandler(createSteps(appDirectory, outputDirectory, appInfo))
+        ProcessTerminatedListener.attach(processHandler)
+        processHandler.addProcessListener(object : ProcessListener {
+            override fun processTerminated(event: ProcessEvent) {
+                VfsUtil.markDirtyAndRefresh(true, false, true, outputDirectory.toFile())
+            }
+        })
+        return processHandler
+    }
+
+    private fun createSteps(appDirectory: Path, outputDirectory: Path, appInfo: AppInfo): List<AresStep> {
+        val deviceArguments = configuration.deviceName?.let { listOf("--device", it) }.orEmpty()
+        val steps = mutableListOf(
+            AresStep(WebOSStudioBundle.message("run.step.package", appDirectory.fileName)) {
+                commandLine(AresCommand.PACKAGE, listOf(appDirectory.toString(), "--outdir", outputDirectory.toString()))
+            },
+            AresStep(WebOSStudioBundle.message("run.step.install", appInfo.id)) {
+                val appPackage = AppPackages.findNewest(outputDirectory, appInfo)
+                    ?: throw ExecutionException(WebOSStudioBundle.message("run.error.package.not.found", outputDirectory))
+                commandLine(AresCommand.INSTALL, deviceArguments + appPackage.toString())
+            },
+        )
+        if (configuration.launchAfterInstall) {
+            steps += AresStep(WebOSStudioBundle.message("run.step.launch", appInfo.id)) {
+                commandLine(AresCommand.LAUNCH, deviceArguments + appInfo.id)
+            }
+        }
+        return steps
+    }
+
+    private fun commandLine(command: AresCommand, arguments: List<String>): GeneralCommandLine =
+        try {
+            AresCli.getInstance().commandLine(command, arguments)
+        } catch (e: AresCliConfigurationException) {
+            throw ExecutionException(e.localizedMessage)
+        }
+}

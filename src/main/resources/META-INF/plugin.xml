@@ -22,6 +22,8 @@
                            displayType="BALLOON"
                            bundle="messages.WebOSStudio"
                            key="notification.group.name"/>
+
+        <configurationType implementation="com.atalgaba.jbwebosstudio.run.WebOSAppConfigurationType"/>
     </extensions>
 
     <actions>
