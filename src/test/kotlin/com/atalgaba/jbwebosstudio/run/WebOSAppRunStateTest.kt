@@ -78,6 +78,27 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
         )
     }
 
+    fun `test opens the web inspector instead of only launching`() {
+        if (nodePath == null) return
+        useFakeCli(packageScript = CREATE_PACKAGE_SCRIPT)
+
+        val result = run(deviceName = "tv", launchAfterInstall = true, inspectAfterLaunch = true)
+
+        assertEquals(0, result.exitCode)
+        assertEquals("ares-inspect --device tv --app com.domain.app", result.commands.last())
+        assertEquals(3, result.commands.size)
+    }
+
+    fun `test does not inspect an app it does not launch`() {
+        if (nodePath == null) return
+        useFakeCli(packageScript = CREATE_PACKAGE_SCRIPT)
+
+        val result = run(deviceName = null, launchAfterInstall = false, inspectAfterLaunch = true)
+
+        assertEquals(0, result.exitCode)
+        assertEquals(2, result.commands.size)
+    }
+
     fun `test does not install when packaging fails`() {
         if (nodePath == null) return
         useFakeCli(packageScript = "process.exit(255);")
@@ -111,13 +132,14 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
         AppSettings.getInstance().cliPath = cliPath.toString()
     }
 
-    private fun run(deviceName: String?, launchAfterInstall: Boolean): Result {
+    private fun run(deviceName: String?, launchAfterInstall: Boolean, inspectAfterLaunch: Boolean = false): Result {
         val settings = RunManager.getInstance(project)
             .createConfiguration("first-app", runConfigurationType<WebOSAppConfigurationType>())
         val configuration = settings.configuration as WebOSAppRunConfiguration
         configuration.appDirectory = appDirectory.toString()
         configuration.deviceName = deviceName
         configuration.launchAfterInstall = launchAfterInstall
+        configuration.inspectAfterLaunch = inspectAfterLaunch
 
         val executor = DefaultRunExecutor.getRunExecutorInstance()
         val runner = ProgramRunner.getRunner(executor.id, configuration)
