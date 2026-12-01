@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Unreleased changes
 
 ### Feature
+- link to the simulator download from the editor [`b22fd60`](https://github.com/IhToN/jb-webos-studio/commit/b22fd60)
+- run an app in the webOS TV simulator [`74a40dc`](https://github.com/IhToN/jb-webos-studio/commit/74a40dc)
+- offer a webOS app in the New Project wizard [`9d104a6`](https://github.com/IhToN/jb-webos-studio/commit/9d104a6)
+- inspect an app from the apps dialog [`f0faeb6`](https://github.com/IhToN/jb-webos-studio/commit/f0faeb6)
+- open the web inspector after launching the app [`9391255`](https://github.com/IhToN/jb-webos-studio/commit/9391255)
+- open the web inspector of an app on a device [`a1a93fa`](https://github.com/IhToN/jb-webos-studio/commit/a1a93fa)
+- complete and validate appinfo.json with a schema [`a5864e3`](https://github.com/IhToN/jb-webos-studio/commit/a5864e3)
+- manage the apps of a device from a dialog [`6437a8c`](https://github.com/IhToN/jb-webos-studio/commit/6437a8c)
+- list, launch, close and remove the apps of a device [`3e7c7bd`](https://github.com/IhToN/jb-webos-studio/commit/3e7c7bd)
+- read the installed and running apps printed by the cli [`082f9fd`](https://github.com/IhToN/jb-webos-studio/commit/082f9fd)
 - manage devices from a dialog [`7d2424b`](https://github.com/IhToN/jb-webos-studio/commit/7d2424b)
 - add, change, remove and set the default device [`8a610ff`](https://github.com/IhToN/jb-webos-studio/commit/8a610ff)
 - run an app from its folder or appinfo.json [`45a2d8a`](https://github.com/IhToN/jb-webos-studio/commit/45a2d8a)
@@ -15,16 +25,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - run several cli commands as one process [`7cd7039`](https://github.com/IhToN/jb-webos-studio/commit/7cd7039)
 
 ### Bug Fixes
+- open appinfo.json without an internal platform call [`a68878f`](https://github.com/IhToN/jb-webos-studio/commit/a68878f)
+- allow editing and running while the ide is indexing [`b8e4c69`](https://github.com/IhToN/jb-webos-studio/commit/b8e4c69)
+- do not report a command the ide ended as failed [`12a43e5`](https://github.com/IhToN/jb-webos-studio/commit/12a43e5)
+- say why the device list could not be loaded [`0664b05`](https://github.com/IhToN/jb-webos-studio/commit/0664b05)
 - answer the passphrase prompt only when it appears [`869123c`](https://github.com/IhToN/jb-webos-studio/commit/869123c)
 - show the node interpreter label without its mnemonic marker [`a59e641`](https://github.com/IhToN/jb-webos-studio/commit/a59e641)
 - accept folder names with spaces and hyphens [`4dce2fc`](https://github.com/IhToN/jb-webos-studio/commit/4dce2fc)
 
 ### Documentation
+- describe running an app in the simulator [`0bf8d5a`](https://github.com/IhToN/jb-webos-studio/commit/0bf8d5a)
+- add a checklist for verifying a release on a real tv [`4a9b545`](https://github.com/IhToN/jb-webos-studio/commit/4a9b545)
+- describe the current features and setup in the readme [`0aeda66`](https://github.com/IhToN/jb-webos-studio/commit/0aeda66)
+- update changelog - 0.1.7 [`9396439`](https://github.com/IhToN/jb-webos-studio/commit/9396439)
 - update changelog - 0.1.7 [`335dfdd`](https://github.com/IhToN/jb-webos-studio/commit/335dfdd)
 - update changelog - 0.1.7 [`66a27af`](https://github.com/IhToN/jb-webos-studio/commit/66a27af)
 - update changelog - 0.1.7 [`afc4363`](https://github.com/IhToN/jb-webos-studio/commit/afc4363)
 
 ### Test
+- check that the new project opens appinfo.json [`b315b3d`](https://github.com/IhToN/jb-webos-studio/commit/b315b3d)
+- check the configuration is available while indexing [`8714fd3`](https://github.com/IhToN/jb-webos-studio/commit/8714fd3)
+- cover the simulator target [`d68c55d`](https://github.com/IhToN/jb-webos-studio/commit/d68c55d)
+- create a project on a real cli [`31fffe5`](https://github.com/IhToN/jb-webos-studio/commit/31fffe5)
+- cover the wizard fields and project creation [`32c6f4c`](https://github.com/IhToN/jb-webos-studio/commit/32c6f4c)
+- cover when a finished console command is reported [`92b4253`](https://github.com/IhToN/jb-webos-studio/commit/92b4253)
+- start an inspector session on a real cli with a stand-in tv [`2dc8a37`](https://github.com/IhToN/jb-webos-studio/commit/2dc8a37)
+- cover the inspector address and the run steps [`93750d1`](https://github.com/IhToN/jb-webos-studio/commit/93750d1)
+- cover schema mapping, validation and completion [`69a463c`](https://github.com/IhToN/jb-webos-studio/commit/69a463c)
+- check the app operations on a real cli with a stand-in tv [`9ea79b8`](https://github.com/IhToN/jb-webos-studio/commit/9ea79b8)
+- cover the app operations of a device [`bfd3bbe`](https://github.com/IhToN/jb-webos-studio/commit/bfd3bbe)
+- cover the installed and running app lists [`7e6762b`](https://github.com/IhToN/jb-webos-studio/commit/7e6762b)
 - check device operations and key retrieval on a real cli [`94f0445`](https://github.com/IhToN/jb-webos-studio/commit/94f0445)
 - cover device settings, operations and the passphrase prompt [`5cbb2c6`](https://github.com/IhToN/jb-webos-studio/commit/5cbb2c6)
 - list devices through the device manager [`ed92d16`](https://github.com/IhToN/jb-webos-studio/commit/ed92d16)
@@ -37,6 +67,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - cover folder name validation [`f3dc4bd`](https://github.com/IhToN/jb-webos-studio/commit/f3dc4bd)
 
 ### Build
+- bump the version to 0.2.0 [`1363813`](https://github.com/IhToN/jb-webos-studio/commit/1363813)
 - rerun the tests when the real cli folder changes [`73ee516`](https://github.com/IhToN/jb-webos-studio/commit/73ee516)
 - add a task to run the plugin in a locally installed ide [`6139751`](https://github.com/IhToN/jb-webos-studio/commit/6139751)
 - use multi-dollar interpolation in changelog header regex [`638ec31`](https://github.com/IhToN/jb-webos-studio/commit/638ec31)
@@ -53,6 +84,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Bump org.gradle.toolchains.foojay-resolver-convention [`c6da519`](https://github.com/IhToN/jb-webos-studio/commit/c6da519)
 
 ### Refactor
+- address Qodana findings in the project generator [`977d58b`](https://github.com/IhToN/jb-webos-studio/commit/977d58b)
+- share the default app properties [`d57f281`](https://github.com/IhToN/jb-webos-studio/commit/d57f281)
+- use sentence capitalization for the inspector option [`3400e14`](https://github.com/IhToN/jb-webos-studio/commit/3400e14)
+- describe a failed cli command in one place [`099a9d5`](https://github.com/IhToN/jb-webos-studio/commit/099a9d5)
 - silence the title capitalization check for the product name [`43c45b2`](https://github.com/IhToN/jb-webos-studio/commit/43c45b2)
 - name the cli command behind each device operation [`3365737`](https://github.com/IhToN/jb-webos-studio/commit/3365737)
 - run a command to completion in one place [`6ea7076`](https://github.com/IhToN/jb-webos-studio/commit/6ea7076)
@@ -61,6 +96,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - run the CLI through Node in the Run tool window [`7b89bf7`](https://github.com/IhToN/jb-webos-studio/commit/7b89bf7)
 
 ### Other
+- Merge pull request #99 from IhToN/feat/simulator [`a33e8cb`](https://github.com/IhToN/jb-webos-studio/commit/a33e8cb)
+- Merge remote-tracking branch 'origin/main' into feat/simulator [`9ef6da2`](https://github.com/IhToN/jb-webos-studio/commit/9ef6da2)
+- Merge pull request #98 from IhToN/chore/release-0.2.0 [`b4c4aec`](https://github.com/IhToN/jb-webos-studio/commit/b4c4aec)
+- Merge pull request #97 from IhToN/feat/appinfo-schema [`6bd6e5c`](https://github.com/IhToN/jb-webos-studio/commit/6bd6e5c)
+- Merge pull request #92 from IhToN/feat/app-management [`73a314b`](https://github.com/IhToN/jb-webos-studio/commit/73a314b)
+- Merge pull request #95 from IhToN/feat/new-project [`fd19b60`](https://github.com/IhToN/jb-webos-studio/commit/fd19b60)
+- Merge pull request #94 from IhToN/feat/web-inspector [`07f9cdd`](https://github.com/IhToN/jb-webos-studio/commit/07f9cdd)
+- Merge pull request #93 from IhToN/feat/appinfo-schema [`cb91ecd`](https://github.com/IhToN/jb-webos-studio/commit/cb91ecd)
 - Merge pull request #91 from IhToN/feat/run-configuration [`69713e8`](https://github.com/IhToN/jb-webos-studio/commit/69713e8)
 - Merge pull request #90 from IhToN/refactor/phase-1-foundations [`05b46bd`](https://github.com/IhToN/jb-webos-studio/commit/05b46bd)
 - Merge pull request #89 from IhToN/build/intellij-platform-gradle-plugin-2 [`784384b`](https://github.com/IhToN/jb-webos-studio/commit/784384b)
