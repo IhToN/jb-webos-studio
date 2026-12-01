@@ -18,6 +18,21 @@ class AppPropertiesTest {
     }
 
     @Test
+    fun `accepts folder names with spaces and hyphens`() {
+        assertTrue(AppProperties.isValidDirectoryName("app"))
+        assertTrue(AppProperties.isValidDirectoryName("second-app"))
+        assertTrue(AppProperties.isValidDirectoryName("my first app"))
+    }
+
+    @Test
+    fun `rejects folder names that are empty, relative or contain a path separator`() {
+        assertFalse(AppProperties.isValidDirectoryName(""))
+        assertFalse(AppProperties.isValidDirectoryName("  "))
+        assertFalse(AppProperties.isValidDirectoryName(".."))
+        assertFalse(AppProperties.isValidDirectoryName("apps/first"))
+    }
+
+    @Test
     fun `accepts reverse-domain app ids`() {
         assertTrue(AppProperties.isValidId("com.domain.app"))
         assertTrue(AppProperties.isValidId("com.my-company.app2"))
