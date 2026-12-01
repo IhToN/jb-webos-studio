@@ -24,37 +24,37 @@
                            bundle="messages.WebOSStudio"
                            key="notification.group.name"/>
 
-        <configurationType implementation="com.atalgaba.jbwebosstudio.run.WebOSAppConfigurationType"/>
-        <runConfigurationProducer implementation="com.atalgaba.jbwebosstudio.run.WebOSAppRunConfigurationProducer"/>
+        <configurationType implementation="com.atalgaba.jbwebosstudio.webos.run.WebOSAppConfigurationType"/>
+        <runConfigurationProducer implementation="com.atalgaba.jbwebosstudio.webos.run.WebOSAppRunConfigurationProducer"/>
 
-        <directoryProjectGenerator implementation="com.atalgaba.jbwebosstudio.project.WebOSProjectGenerator"/>
+        <directoryProjectGenerator implementation="com.atalgaba.jbwebosstudio.webos.project.WebOSProjectGenerator"/>
     </extensions>
 
     <extensions defaultExtensionNs="JavaScript.JsonSchema">
-        <ProviderFactory implementation="com.atalgaba.jbwebosstudio.schema.AppInfoSchemaProviderFactory"/>
+        <ProviderFactory implementation="com.atalgaba.jbwebosstudio.webos.schema.AppInfoSchemaProviderFactory"/>
     </extensions>
 
     <actions>
         <action id="webos.devices.manage"
-                class="com.atalgaba.jbwebosstudio.actions.ManageDevicesAction"
+                class="com.atalgaba.jbwebosstudio.webos.actions.ManageDevicesAction"
                 icon="/icons/wOS.svg">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
         </action>
         <action id="webos.apps.manage"
-                class="com.atalgaba.jbwebosstudio.actions.ManageDeviceAppsAction"
+                class="com.atalgaba.jbwebosstudio.webos.actions.ManageDeviceAppsAction"
                 icon="/icons/wOS.svg">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
         </action>
         <group id="com.atalgaba.jbwebosstudio.actions.GroupedActions" icon="/icons/wOS.svg" popup="true">
             <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
             <action id="webos.ares.generate"
-                    class="com.atalgaba.jbwebosstudio.actions.GenerateAppAction"
+                    class="com.atalgaba.jbwebosstudio.webos.actions.GenerateAppAction"
                     icon="AllIcons.Actions.NewFolder"/>
             <action id="webos.ares.package"
-                    class="com.atalgaba.jbwebosstudio.actions.PackageAppAction"
+                    class="com.atalgaba.jbwebosstudio.webos.actions.PackageAppAction"
                     icon="/icons/package.svg"/>
             <action id="webos.ares.install"
-                    class="com.atalgaba.jbwebosstudio.actions.InstallPackageAction"
+                    class="com.atalgaba.jbwebosstudio.webos.actions.InstallPackageAction"
                     icon="AllIcons.Actions.Install"/>
             <separator/>
             <reference ref="webos.devices.manage"/>

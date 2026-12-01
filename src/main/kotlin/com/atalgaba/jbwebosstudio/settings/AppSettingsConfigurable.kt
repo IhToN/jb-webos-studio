@@ -1,8 +1,9 @@
 package com.atalgaba.jbwebosstudio.settings
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
-import com.atalgaba.jbwebosstudio.cli.AresCliDirectory
 import com.atalgaba.jbwebosstudio.ui.FolderFields
+import com.atalgaba.jbwebosstudio.webos.cli.AresCliDirectory
+import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
 import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterField
 import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterRef
 import com.intellij.openapi.options.BoundConfigurable
