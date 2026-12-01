@@ -26,6 +26,8 @@
 
         <configurationType implementation="com.atalgaba.jbwebosstudio.run.WebOSAppConfigurationType"/>
         <runConfigurationProducer implementation="com.atalgaba.jbwebosstudio.run.WebOSAppRunConfigurationProducer"/>
+
+        <directoryProjectGenerator implementation="com.atalgaba.jbwebosstudio.project.WebOSProjectGenerator"/>
     </extensions>
 
     <extensions defaultExtensionNs="JavaScript.JsonSchema">
