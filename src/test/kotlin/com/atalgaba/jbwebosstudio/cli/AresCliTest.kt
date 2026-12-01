@@ -1,8 +1,8 @@
 package com.atalgaba.jbwebosstudio.cli
 
+import com.atalgaba.jbwebosstudio.devices.DeviceManager
 import com.atalgaba.jbwebosstudio.settings.AppSettings
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
-import com.intellij.openapi.progress.EmptyProgressIndicator
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import java.nio.file.Files
 import java.nio.file.Path
@@ -38,7 +38,7 @@ class AresCliTest : BasePlatformTestCase() {
             """console.log(JSON.stringify([{name: "tv", default: true, deviceinfo: {ip: "10.0.0.2", port: "9922", user: "prisoner"}}], null, 4));"""
         ).toString()
 
-        val devices = AresCli.getInstance().loadDevices(EmptyProgressIndicator())
+        val devices = DeviceManager.getInstance().list()
 
         assertEquals("tv", devices.single().name)
         assertEquals("prisoner@10.0.0.2:9922", devices.single().address)
