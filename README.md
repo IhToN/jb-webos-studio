@@ -35,7 +35,7 @@ Requires Node.js and the `@webos-tools/cli` package. Set both in **Settings | To
      press <kbd>Install</kbd>; or
    - from disk: download the [latest release](https://github.com/IhToN/jb-webos-studio/releases/latest) and use
      <kbd>Settings</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install Plugin from Disk…</kbd>.
-2. Open <kbd>Settings</kbd> > <kbd>Tools</kbd> > <kbd>BigScreen Studio</kbd> and set:
+2. Open <kbd>Settings</kbd> > <kbd>Tools</kbd> > <kbd>BigScreen Studio</kbd> and, under **webOS TV**, set:
    - the **Node interpreter**;
    - the **@webos-tools/cli folder**. For a global install it is the folder `npm root -g` prints, followed by
      `/@webos-tools/cli`.
@@ -101,6 +101,17 @@ runs the tests. Some of them run the real CLI and are skipped unless `WEBOS_CLI_
 ```
 
 starts an IDE with the plugin.
+
+### Code layout
+
+Under `src/main/kotlin/com/atalgaba/jbwebosstudio`:
+
+- `webos/` holds everything that is specific to LG webOS TV: the CLI, devices, apps, the inspector, the run
+  configuration, the project wizard, the `appinfo.json` schema and the webOS settings.
+- `cli/`, `notifications/`, `ui/` and `settings/` do not depend on a platform: running commands in the Run window,
+  notifications, form helpers and the plugin's settings page.
+
+A new platform gets its own package next to `webos/` and adds a section to the settings page.
 
 ---
 Plugin based on the [IntelliJ Platform Plugin Template][template].
