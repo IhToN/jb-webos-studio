@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Unreleased changes
 
 ### Documentation
+- update changelog - 0.1.7 [`66a27af`](https://github.com/IhToN/jb-webos-studio/commit/66a27af)
 - update changelog - 0.1.7 [`afc4363`](https://github.com/IhToN/jb-webos-studio/commit/afc4363)
 
 ### Build
@@ -23,7 +24,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Bump org.jetbrains.kotlinx:kotlinx-serialization-json [`25df5d9`](https://github.com/IhToN/jb-webos-studio/commit/25df5d9)
 - Bump org.gradle.toolchains.foojay-resolver-convention [`c6da519`](https://github.com/IhToN/jb-webos-studio/commit/c6da519)
 
+### Refactor
+- address Qodana capitalization and operator findings [`4189048`](https://github.com/IhToN/jb-webos-studio/commit/4189048)
+- run the CLI through Node in the Run tool window [`7b89bf7`](https://github.com/IhToN/jb-webos-studio/commit/7b89bf7)
+
 ### Other
+- Merge pull request #90 from IhToN/refactor/phase-1-foundations [`05b46bd`](https://github.com/IhToN/jb-webos-studio/commit/05b46bd)
 - Merge pull request #89 from IhToN/build/intellij-platform-gradle-plugin-2 [`784384b`](https://github.com/IhToN/jb-webos-studio/commit/784384b)
 - Merge remote-tracking branch 'origin/main' into build/intellij-platform-gradle-plugin-2 [`c7bb9dd`](https://github.com/IhToN/jb-webos-studio/commit/c7bb9dd)
 - Merge pull request #84 from IhToN/dependabot/gradle/org.jetbrains-marketplace-zip-signer-0.1.43 [`78d6975`](https://github.com/IhToN/jb-webos-studio/commit/78d6975)
