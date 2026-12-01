@@ -65,7 +65,7 @@ internal class GenerateAppDialog(project: Project, private val parentDirectory: 
     }
 
     private fun validateDirectoryName(name: String): String? = when {
-        name.isEmpty() || !FileUtil.sanitizeFileName(name, true).equals(name) ->
+        name.isEmpty() || FileUtil.sanitizeFileName(name, true) != name ->
             WebOSStudioBundle.message("dialog.generate.directory.invalid")
         parentDirectory.findChild(name) != null ->
             WebOSStudioBundle.message("dialog.generate.directory.exists", name)

@@ -17,6 +17,8 @@ import com.intellij.ui.dsl.builder.panel
 import java.nio.file.InvalidPathException
 import java.nio.file.Path
 
+// The page is named after the product, whose name starts with a lowercase letter.
+@Suppress("DialogTitleCapitalization")
 internal class AppSettingsConfigurable : BoundConfigurable(WebOSStudioBundle.message("settings.display.name")) {
 
     override fun createPanel(): DialogPanel {
