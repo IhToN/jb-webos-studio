@@ -47,6 +47,27 @@ internal class WebOSAppRunConfiguration(project: Project, factory: Configuration
             options.inspectAfterLaunch = value
         }
 
+    /** Runs the app folder in the webOS TV Simulator instead of installing it on a device. */
+    var runInSimulator: Boolean
+        get() = options.runInSimulator
+        set(value) {
+            options.runInSimulator = value
+        }
+
+    /** The webOS TV version of the simulator, for example `24`. */
+    var simulatorVersion: String?
+        get() = options.simulatorVersion
+        set(value) {
+            options.simulatorVersion = value?.trim()?.ifEmpty { null }
+        }
+
+    /** Folder that holds the simulator app, or `null` to use the one the CLI remembers for [simulatorVersion]. */
+    var simulatorDirectory: String?
+        get() = options.simulatorDirectory
+        set(value) {
+            options.simulatorDirectory = value?.trim()?.ifEmpty { null }
+        }
+
     override fun getConfigurationEditor(): SettingsEditor<out RunConfiguration> = WebOSAppSettingsEditor()
 
     override fun suggestedName(): String? = appDirectoryPath()?.fileName?.toString()
@@ -54,6 +75,9 @@ internal class WebOSAppRunConfiguration(project: Project, factory: Configuration
     @Throws(RuntimeConfigurationError::class)
     override fun checkConfiguration() {
         requireApp()
+        if (runInSimulator && simulatorVersion == null) {
+            throw RuntimeConfigurationError(WebOSStudioBundle.message("run.configuration.error.no.simulator.version"))
+        }
     }
 
     override fun getState(executor: Executor, environment: ExecutionEnvironment): RunProfileState =

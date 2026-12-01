@@ -99,6 +99,25 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
         assertEquals(2, result.commands.size)
     }
 
+    fun `test starts the app folder in the simulator without packaging it`() {
+        if (nodePath == null) return
+        useFakeCli(packageScript = CREATE_PACKAGE_SCRIPT)
+
+        val result = run(deviceName = "tv", launchAfterInstall = true, simulator = Simulator("24", "/sdk/simulators"))
+
+        assertEquals(0, result.exitCode)
+        assertEquals(listOf("ares-launch --simulator 24 --simulator-path /sdk/simulators $appDirectory"), result.commands)
+    }
+
+    fun `test lets the cli find a simulator it has used before`() {
+        if (nodePath == null) return
+        useFakeCli(packageScript = CREATE_PACKAGE_SCRIPT)
+
+        val result = run(deviceName = null, launchAfterInstall = true, simulator = Simulator("6.0", null))
+
+        assertEquals(listOf("ares-launch --simulator 6.0 $appDirectory"), result.commands)
+    }
+
     fun `test does not install when packaging fails`() {
         if (nodePath == null) return
         useFakeCli(packageScript = "process.exit(255);")
@@ -132,7 +151,12 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
         AppSettings.getInstance().cliPath = cliPath.toString()
     }
 
-    private fun run(deviceName: String?, launchAfterInstall: Boolean, inspectAfterLaunch: Boolean = false): Result {
+    private fun run(
+        deviceName: String?,
+        launchAfterInstall: Boolean,
+        inspectAfterLaunch: Boolean = false,
+        simulator: Simulator? = null,
+    ): Result {
         val settings = RunManager.getInstance(project)
             .createConfiguration("first-app", runConfigurationType<WebOSAppConfigurationType>())
         val configuration = settings.configuration as WebOSAppRunConfiguration
@@ -140,6 +164,9 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
         configuration.deviceName = deviceName
         configuration.launchAfterInstall = launchAfterInstall
         configuration.inspectAfterLaunch = inspectAfterLaunch
+        configuration.runInSimulator = simulator != null
+        configuration.simulatorVersion = simulator?.version
+        configuration.simulatorDirectory = simulator?.directory
 
         val executor = DefaultRunExecutor.getRunExecutorInstance()
         val runner = ProgramRunner.getRunner(executor.id, configuration)
@@ -161,6 +188,8 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
     }
 
     private class Result(val exitCode: Int, val commands: List<String>)
+
+    private class Simulator(val version: String, val directory: String?)
 
     private companion object {
         const val TIMEOUT_MS = 30_000L

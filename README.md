@@ -9,7 +9,7 @@ Build, run and manage webOS TV apps from your JetBrains IDE. webOS Studio drives
 [@webos-tools/cli](https://www.npmjs.com/package/@webos-tools/cli) commands for you, so you do not need a terminal.
 
 - **New Project wizard**: create a webOS app, ready to run.
-- **Run configuration**: package an app, install it on a device and launch it in one step, optionally with the web inspector.
+- **Run configuration**: package an app, install it on a device and launch it in one step, optionally with the web inspector, or run it in the webOS TV Simulator.
 - **Devices**: add, edit and remove devices, choose the default one and get the key of a TV in Developer Mode.
 - **Apps on a device**: see what is installed and running, and launch, close, inspect or uninstall an app.
 - **appinfo.json**: completion, documentation and validation.
@@ -56,6 +56,17 @@ the CLI.
 
 Tick **Open the web inspector** to debug the app: the inspector of the TV opens in your browser, and the run lasts until
 you stop it. The inspector needs a Chromium-based browser.
+
+### Run an app in the simulator
+
+The [webOS TV Simulator](https://webostv.developer.lge.com/develop/tools/simulator-introduction) runs an app without a
+TV. Download the simulator for your webOS TV version from the webOS TV developer site and unpack it.
+
+In a **webOS App** run configuration set **Run on** to **Simulator**, choose the webOS TV version and select the folder
+that contains the simulator app. Run starts the app folder in the simulator; nothing is packaged or installed.
+
+Close the simulator before you run a different app: on macOS a simulator that is already open keeps showing the app it
+was started with.
 
 ### Manage devices
 
