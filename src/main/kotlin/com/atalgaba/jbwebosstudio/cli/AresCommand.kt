@@ -5,6 +5,7 @@ internal enum class AresCommand(val commandName: String) {
     GENERATE("ares-generate"),
     PACKAGE("ares-package"),
     INSTALL("ares-install"),
+    LAUNCH("ares-launch"),
     SETUP_DEVICE("ares-setup-device");
 
     /** Path of the command's script, relative to the CLI package folder. */
