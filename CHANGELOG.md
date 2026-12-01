@@ -7,9 +7,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Unreleased changes
 
 ### Documentation
+- describe where platform code lives [`d733d95`](https://github.com/IhToN/jb-webos-studio/commit/d733d95)
+- update changelog - 0.2.1 [`0510932`](https://github.com/IhToN/jb-webos-studio/commit/0510932)
 - update changelog - v0.2.1 [`e920c9b`](https://github.com/IhToN/jb-webos-studio/commit/e920c9b)
 
+### Test
+- follow the renamed webOS settings [`889787d`](https://github.com/IhToN/jb-webos-studio/commit/889787d)
+- follow the renamed command-line helpers [`3ecf55b`](https://github.com/IhToN/jb-webos-studio/commit/3ecf55b)
+- move the webOS tests next to the code they cover [`aa0bda9`](https://github.com/IhToN/jb-webos-studio/commit/aa0bda9)
+
+### Build
+- bump the version to 0.2.2 [`9529500`](https://github.com/IhToN/jb-webos-studio/commit/9529500)
+
+### Refactor
+- give the webOS settings their own section [`d20d4ea`](https://github.com/IhToN/jb-webos-studio/commit/d20d4ea)
+- name the shared command-line helpers after what they do [`e29ad1f`](https://github.com/IhToN/jb-webos-studio/commit/e29ad1f)
+- move the webOS code into its own package [`3ba2d3c`](https://github.com/IhToN/jb-webos-studio/commit/3ba2d3c)
+
 ### Other
+- Merge pull request #104 from IhToN/refactor/platforms [`35001d3`](https://github.com/IhToN/jb-webos-studio/commit/35001d3)
 - Merge pull request #103 from IhToN/changelog-update-v0.2.1 [`818030a`](https://github.com/IhToN/jb-webos-studio/commit/818030a)
 
 ## v0.2.1 (2026-12-01)
