@@ -2,9 +2,8 @@ package com.atalgaba.jbwebosstudio.devices
 
 import com.atalgaba.jbwebosstudio.cli.AresCli
 import com.atalgaba.jbwebosstudio.cli.AresCliConfigurationException
-import com.atalgaba.jbwebosstudio.cli.AresCommand
-import com.atalgaba.jbwebosstudio.cli.AresPrompt
 import com.intellij.execution.ExecutionException
+import com.intellij.execution.process.ProcessOutput
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.components.service
 import com.intellij.openapi.progress.ProgressIndicator
@@ -18,54 +17,38 @@ import com.intellij.openapi.progress.ProgressIndicator
 internal class DeviceManager {
 
     @Throws(AresCliConfigurationException::class, ExecutionException::class)
-    fun list(indicator: ProgressIndicator? = null): List<Device> {
-        val output = AresCli.getInstance().execute(AresCommand.SETUP_DEVICE, listOf("--listfull"), indicator = indicator)
-        return DeviceListParser.parse(output.stdout)
-    }
+    fun list(indicator: ProgressIndicator? = null): List<Device> =
+        DeviceListParser.parse(run(DeviceCommands.list(), indicator).stdout)
 
     @Throws(AresCliConfigurationException::class, ExecutionException::class)
     fun add(settings: DeviceSettings) {
-        setupDevice(listOf("--add", settings.name) + settings.toInfoArguments())
+        run(DeviceCommands.add(settings))
     }
 
-    /** Changes the device named [DeviceSettings.name]; the CLI cannot rename a device. */
     @Throws(AresCliConfigurationException::class, ExecutionException::class)
     fun modify(settings: DeviceSettings) {
-        setupDevice(listOf("--modify", settings.name) + settings.toInfoArguments())
+        run(DeviceCommands.modify(settings))
     }
 
     @Throws(AresCliConfigurationException::class, ExecutionException::class)
     fun remove(deviceName: String) {
-        setupDevice(listOf("--remove", deviceName))
+        run(DeviceCommands.remove(deviceName))
     }
 
     @Throws(AresCliConfigurationException::class, ExecutionException::class)
     fun setDefault(deviceName: String) {
-        setupDevice(listOf("--default", deviceName))
+        run(DeviceCommands.setDefault(deviceName))
     }
 
-    /**
-     * Downloads the SSH key of a TV, which the CLI needs to connect to it.
-     *
-     * @param passphrase the one shown by the Developer Mode app on the TV while its Key Server is on
-     */
     @Throws(AresCliConfigurationException::class, ExecutionException::class)
     fun fetchKey(deviceName: String, passphrase: String) {
-        AresCli.getInstance().execute(
-            AresCommand.NOVACOM,
-            listOf("--device", deviceName, "--getkey"),
-            prompt = AresPrompt(PASSPHRASE_QUESTION, passphrase),
-        )
+        run(DeviceCommands.fetchKey(deviceName, passphrase))
     }
 
-    private fun setupDevice(arguments: List<String>) {
-        AresCli.getInstance().execute(AresCommand.SETUP_DEVICE, arguments)
-    }
+    private fun run(command: DeviceCommand, indicator: ProgressIndicator? = null): ProcessOutput =
+        AresCli.getInstance().execute(command.command, command.arguments, command.prompt, indicator)
 
     companion object {
-        /** What `ares-novacom --getkey` prints once it has downloaded the key and waits for the passphrase. */
-        private const val PASSPHRASE_QUESTION = "input passphrase:"
-
         fun getInstance(): DeviceManager = service()
     }
 }
