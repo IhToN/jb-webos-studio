@@ -7,7 +7,7 @@ class PluginRegistrationTest : BasePlatformTestCase() {
 
     fun `test actions take their text from the bundle`() {
         val expectedTexts = mapOf(
-            "com.atalgaba.jbwebosstudio.actions.GroupedActions" to "webOS Studio",
+            "com.atalgaba.jbwebosstudio.actions.GroupedActions" to "BigScreen Studio",
             "webos.ares.generate" to "Create Web App…",
             "webos.ares.package" to "Create Package (.ipk)",
             "webos.ares.install" to "Install Package on Device…",
