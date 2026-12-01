@@ -1,48 +1,48 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and to [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
-## [Unreleased]
+## Unreleased changes
 
-## v[0.2.1] (2026-12-01)
+### Documentation
+- update changelog - v0.2.1 [`e920c9b`](https://github.com/IhToN/jb-webos-studio/commit/e920c9b)
+
+### Other
+- Merge pull request #103 from IhToN/changelog-update-v0.2.1 [`818030a`](https://github.com/IhToN/jb-webos-studio/commit/818030a)
+
+## v0.2.1 (2026-12-01)
 
 ### Feature
-
 - rename the plugin to BigScreen Studio [`ba79a46`](https://github.com/IhToN/jb-webos-studio/commit/ba79a46)
 - show CTV in the plugin logo [`294eab0`](https://github.com/IhToN/jb-webos-studio/commit/294eab0)
 
 ### Continuous Integration
-
 - list dependency updates in the release notes [`fab0741`](https://github.com/IhToN/jb-webos-studio/commit/fab0741)
 - list only features and fixes in the release notes [`19bd6eb`](https://github.com/IhToN/jb-webos-studio/commit/19bd6eb)
 - let the release workflow create its changelog branch [`55e4359`](https://github.com/IhToN/jb-webos-studio/commit/55e4359)
 
 ### Documentation
-
 - update changelog - 0.2.1 [`ac130e3`](https://github.com/IhToN/jb-webos-studio/commit/ac130e3)
 - update changelog - 0.2.1 [`119c80a`](https://github.com/IhToN/jb-webos-studio/commit/119c80a)
 - use the name BigScreen Studio [`ce1bf05`](https://github.com/IhToN/jb-webos-studio/commit/ce1bf05)
 - update changelog - 0.2.0 [`8fde12b`](https://github.com/IhToN/jb-webos-studio/commit/8fde12b)
 
 ### Test
-
 - expect the plugin name BigScreen Studio [`2ad4a0e`](https://github.com/IhToN/jb-webos-studio/commit/2ad4a0e)
 
 ### Build
-
 - bump the version to 0.2.1 [`5e4b310`](https://github.com/IhToN/jb-webos-studio/commit/5e4b310)
 
 ### Other
-
 - Merge pull request #102 from IhToN/feat/rename-bigscreen-studio [`e96e34e`](https://github.com/IhToN/jb-webos-studio/commit/e96e34e)
 - Merge pull request #101 from IhToN/ci/user-facing-release-notes [`cdafdef`](https://github.com/IhToN/jb-webos-studio/commit/cdafdef)
 - Merge pull request #100 from IhToN/ci/release-changelog-pr [`51a73e4`](https://github.com/IhToN/jb-webos-studio/commit/51a73e4)
 
-## v[0.2.0] (2026-12-01)
+## v0.2.0 (2026-12-01)
 
 ### Feature
-
 - link to the simulator download from the editor [`b22fd60`](https://github.com/IhToN/jb-webos-studio/commit/b22fd60)
 - run an app in the webOS TV simulator [`74a40dc`](https://github.com/IhToN/jb-webos-studio/commit/74a40dc)
 - offer a webOS app in the New Project wizard [`9d104a6`](https://github.com/IhToN/jb-webos-studio/commit/9d104a6)
@@ -61,7 +61,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - run several cli commands as one process [`7cd7039`](https://github.com/IhToN/jb-webos-studio/commit/7cd7039)
 
 ### Bug Fixes
-
 - open appinfo.json without an internal platform call [`a68878f`](https://github.com/IhToN/jb-webos-studio/commit/a68878f)
 - allow editing and running while the ide is indexing [`b8e4c69`](https://github.com/IhToN/jb-webos-studio/commit/b8e4c69)
 - do not report a command the ide ended as failed [`12a43e5`](https://github.com/IhToN/jb-webos-studio/commit/12a43e5)
@@ -71,7 +70,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - accept folder names with spaces and hyphens [`4dce2fc`](https://github.com/IhToN/jb-webos-studio/commit/4dce2fc)
 
 ### Documentation
-
 - update changelog - 0.2.0 [`2020a39`](https://github.com/IhToN/jb-webos-studio/commit/2020a39)
 - describe running an app in the simulator [`0bf8d5a`](https://github.com/IhToN/jb-webos-studio/commit/0bf8d5a)
 - add a checklist for verifying a release on a real tv [`4a9b545`](https://github.com/IhToN/jb-webos-studio/commit/4a9b545)
@@ -82,7 +80,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - update changelog - 0.1.7 [`afc4363`](https://github.com/IhToN/jb-webos-studio/commit/afc4363)
 
 ### Test
-
 - check that the new project opens appinfo.json [`b315b3d`](https://github.com/IhToN/jb-webos-studio/commit/b315b3d)
 - check the configuration is available while indexing [`8714fd3`](https://github.com/IhToN/jb-webos-studio/commit/8714fd3)
 - cover the simulator target [`d68c55d`](https://github.com/IhToN/jb-webos-studio/commit/d68c55d)
@@ -107,7 +104,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - cover folder name validation [`f3dc4bd`](https://github.com/IhToN/jb-webos-studio/commit/f3dc4bd)
 
 ### Build
-
 - bump the version to 0.2.0 [`1363813`](https://github.com/IhToN/jb-webos-studio/commit/1363813)
 - rerun the tests when the real cli folder changes [`73ee516`](https://github.com/IhToN/jb-webos-studio/commit/73ee516)
 - add a task to run the plugin in a locally installed ide [`6139751`](https://github.com/IhToN/jb-webos-studio/commit/6139751)
@@ -125,7 +121,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Bump org.gradle.toolchains.foojay-resolver-convention [`c6da519`](https://github.com/IhToN/jb-webos-studio/commit/c6da519)
 
 ### Refactor
-
 - address Qodana findings in the project generator [`977d58b`](https://github.com/IhToN/jb-webos-studio/commit/977d58b)
 - share the default app properties [`d57f281`](https://github.com/IhToN/jb-webos-studio/commit/d57f281)
 - use sentence capitalization for the inspector option [`3400e14`](https://github.com/IhToN/jb-webos-studio/commit/3400e14)
@@ -138,7 +133,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - run the CLI through Node in the Run tool window [`7b89bf7`](https://github.com/IhToN/jb-webos-studio/commit/7b89bf7)
 
 ### Other
-
 - Merge pull request #99 from IhToN/feat/simulator [`a33e8cb`](https://github.com/IhToN/jb-webos-studio/commit/a33e8cb)
 - Merge remote-tracking branch 'origin/main' into feat/simulator [`9ef6da2`](https://github.com/IhToN/jb-webos-studio/commit/9ef6da2)
 - Merge pull request #98 from IhToN/chore/release-0.2.0 [`b4c4aec`](https://github.com/IhToN/jb-webos-studio/commit/b4c4aec)
@@ -162,15 +156,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Merge pull request #77 from IhToN/dependabot/gradle/org.jetbrains.kotlinx-kotlinx-serialization-json-1.9.0 [`ff928c9`](https://github.com/IhToN/jb-webos-studio/commit/ff928c9)
 - Merge pull request #75 from IhToN/dependabot/gradle/org.gradle.toolchains.foojay-resolver-convention-1.0.0 [`3617153`](https://github.com/IhToN/jb-webos-studio/commit/3617153)
 
-## v[0.1.7] (2025-03-13)
+## v0.1.7 (2025-03-13)
 
 ### Documentation
-
 - update changelog - 0.1.7 [`c3357f5`](https://github.com/IhToN/jb-webos-studio/commit/c3357f5)
 - update changelog - 0.1.6 [`f92a6ab`](https://github.com/IhToN/jb-webos-studio/commit/f92a6ab)
 
 ### Build
-
 - Bump org.jetbrains:marketplace-zip-signer [`0225ffd`](https://github.com/IhToN/jb-webos-studio/commit/0225ffd)
 - Bump org.jetbrains.kotlin.jvm from 2.1.0 to 2.1.10 [`aa31684`](https://github.com/IhToN/jb-webos-studio/commit/aa31684)
 - Bump smichard/conventional_changelog from 2.0.6 to 2.0.10 [`fa1e182`](https://github.com/IhToN/jb-webos-studio/commit/fa1e182)
@@ -178,11 +170,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Bump org.jetbrains.kotlinx:kotlinx-serialization-json [`45d3973`](https://github.com/IhToN/jb-webos-studio/commit/45d3973)
 
 ### Chore
-
 - increase version to 0.1.7 [`7c32e53`](https://github.com/IhToN/jb-webos-studio/commit/7c32e53)
 
 ### Other
-
 - Merge pull request #65 from IhToN/release/0.1.7 [`5cede35`](https://github.com/IhToN/jb-webos-studio/commit/5cede35)
 - Merge pull request #64 from IhToN/dependabot/gradle/org.jetbrains-marketplace-zip-signer-0.1.34 [`9ecfd44`](https://github.com/IhToN/jb-webos-studio/commit/9ecfd44)
 - Merge pull request #63 from IhToN/dependabot/gradle/org.jetbrains.kotlin.jvm-2.1.10 [`1f38417`](https://github.com/IhToN/jb-webos-studio/commit/1f38417)
@@ -190,17 +180,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Merge pull request #61 from IhToN/dependabot/gradle/org.jetbrains-annotations-26.0.2 [`12d6dda`](https://github.com/IhToN/jb-webos-studio/commit/12d6dda)
 - Merge pull request #59 from IhToN/dependabot/gradle/org.jetbrains.kotlinx-kotlinx-serialization-json-1.8.0 [`2e119fe`](https://github.com/IhToN/jb-webos-studio/commit/2e119fe)
 
-## v[0.1.6] (2025-01-16)
+## v0.1.6 (2025-01-16)
 
 ### Documentation
-
 - update changelog - 0.1.6 [`01ec5a1`](https://github.com/IhToN/jb-webos-studio/commit/01ec5a1)
 - update changelog - 0.1.5 [`80095b7`](https://github.com/IhToN/jb-webos-studio/commit/80095b7)
 - update changelog - 0.1.5 [`1eeb72e`](https://github.com/IhToN/jb-webos-studio/commit/1eeb72e)
 - patch changelop to version 0.1.5 [`dc7b3cf`](https://github.com/IhToN/jb-webos-studio/commit/dc7b3cf)
 
 ### Build
-
 - Bump org.jetbrains.qodana from 2024.2.3 to 2024.3.4 [`837af6d`](https://github.com/IhToN/jb-webos-studio/commit/837af6d)
 - Bump org.jetbrains.kotlinx.kover from 0.8.3 to 0.9.1 [`ff99da1`](https://github.com/IhToN/jb-webos-studio/commit/ff99da1)
 - Bump JetBrains/qodana-action from 2024.2 to 2024.3 [`6c1e6ef`](https://github.com/IhToN/jb-webos-studio/commit/6c1e6ef)
@@ -213,12 +201,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Bump smichard/conventional_changelog from 2.0.0 to 2.0.6 [`912f680`](https://github.com/IhToN/jb-webos-studio/commit/912f680)
 
 ### Chore
-
 - increase version to 0.1.6 [`7950724`](https://github.com/IhToN/jb-webos-studio/commit/7950724)
 - remove pluginUntilBuild property [`16beea8`](https://github.com/IhToN/jb-webos-studio/commit/16beea8)
 
 ### Other
-
 - Merge pull request #57 from IhToN/dependabot/gradle/org.jetbrains.qodana-2024.3.4 [`d863707`](https://github.com/IhToN/jb-webos-studio/commit/d863707)
 - Merge pull request #52 from IhToN/dependabot/gradle/org.gradle.toolchains.foojay-resolver-convention-0.9.0 [`6263a24`](https://github.com/IhToN/jb-webos-studio/commit/6263a24)
 - Merge pull request #51 from IhToN/dependabot/gradle/org.jetbrains.kotlin.jvm-2.1.0 [`ca0d523`](https://github.com/IhToN/jb-webos-studio/commit/ca0d523)
@@ -230,25 +216,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Merge pull request #45 from IhToN/dependabot/github_actions/gradle/actions-4 [`2fbb61b`](https://github.com/IhToN/jb-webos-studio/commit/2fbb61b)
 - Merge pull request #46 from IhToN/dependabot/gradle/org.jetbrains.kotlin.jvm-2.0.21 [`a14442e`](https://github.com/IhToN/jb-webos-studio/commit/a14442e)
 
-## v[0.1.5] (2024-10-10)
+## v0.1.5 (2024-10-10)
 
 ### Bug Fixes
-
 - migrate kover tasks from 0.7 to 0.8 [`7072c8e`](https://github.com/IhToN/jb-webos-studio/commit/7072c8e)
 - override getActionUpdateThread to choose BGT [`2f2ec82`](https://github.com/IhToN/jb-webos-studio/commit/2f2ec82)
 
 ### Documentation
-
 - update changelog - 0.1.5 [`407a963`](https://github.com/IhToN/jb-webos-studio/commit/407a963)
 
 ### Build
-
 - Bump org.jetbrains:annotations from 24.1.0 to 26.0.0 [`5afb423`](https://github.com/IhToN/jb-webos-studio/commit/5afb423)
 - Bump org.jetbrains:marketplace-zip-signer [`09e04df`](https://github.com/IhToN/jb-webos-studio/commit/09e04df)
 - Bump org.jetbrains.kotlinx.kover from 0.7.6 to 0.8.3 [`8d8a20d`](https://github.com/IhToN/jb-webos-studio/commit/8d8a20d)
 
 ### Chore
-
 - regenerate changelog before releasing the draft [`005a36a`](https://github.com/IhToN/jb-webos-studio/commit/005a36a)
 - set new headerParserRegex to work with conventional_changelog generator [`6cb38bc`](https://github.com/IhToN/jb-webos-studio/commit/6cb38bc)
 - generate changelog before creating the draft [`dd6de03`](https://github.com/IhToN/jb-webos-studio/commit/dd6de03)
@@ -261,54 +243,45 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - increase version to 0.1.5 [`e060cbd`](https://github.com/IhToN/jb-webos-studio/commit/e060cbd)
 
 ### Other
-
 - Merge remote-tracking branch 'refs/remotes/origin/dependabot/gradle/org.jetbrains.kotlinx.kover-0.8.3' [`ea49e50`](https://github.com/IhToN/jb-webos-studio/commit/ea49e50)
 - Merge remote-tracking branch 'refs/remotes/origin/dependabot/gradle/org.jetbrains-marketplace-zip-signer-0.1.29' [`0904eb0`](https://github.com/IhToN/jb-webos-studio/commit/0904eb0)
 - Merge remote-tracking branch 'refs/remotes/origin/dependabot/gradle/org.jetbrains-annotations-26.0.0' [`c21f023`](https://github.com/IhToN/jb-webos-studio/commit/c21f023)
 
-## v[0.1.4] (2024-09-20)
+## v0.1.4 (2024-09-20)
 
 ### Build
-
 - Bump org.jetbrains.kotlinx:kotlinx-serialization-json [`7b2de09`](https://github.com/IhToN/jb-webos-studio/commit/7b2de09)
 - Bump org.jetbrains.qodana from 2024.1.9 to 2024.2.3 [`04185fa`](https://github.com/IhToN/jb-webos-studio/commit/04185fa)
 - Bump JetBrains/qodana-action from 2024.1.9 to 2024.2.3 [`cc116c4`](https://github.com/IhToN/jb-webos-studio/commit/cc116c4)
 - Bump org.jetbrains.kotlin.jvm from 2.0.10 to 2.0.20 [`af8a161`](https://github.com/IhToN/jb-webos-studio/commit/af8a161)
 
 ### Chore
-
 - bump version to 0.1.4 [`7be6078`](https://github.com/IhToN/jb-webos-studio/commit/7be6078)
 - add compatibility for 2024.3 IDE version [`3cb682d`](https://github.com/IhToN/jb-webos-studio/commit/3cb682d)
 
 ### Other
-
 - Merge pull request #40 from IhToN/dependabot/gradle/org.jetbrains.kotlinx-kotlinx-serialization-json-1.7.3 [`a047766`](https://github.com/IhToN/jb-webos-studio/commit/a047766)
 - Merge pull request #39 from IhToN/dependabot/gradle/org.jetbrains.qodana-2024.2.3 [`02f432e`](https://github.com/IhToN/jb-webos-studio/commit/02f432e)
 - Merge pull request #34 from IhToN/dependabot/gradle/org.jetbrains.kotlin.jvm-2.0.20 [`c7b25f8`](https://github.com/IhToN/jb-webos-studio/commit/c7b25f8)
 - Merge pull request #38 from IhToN/dependabot/github_actions/JetBrains/qodana-action-2024.2.3 [`360e862`](https://github.com/IhToN/jb-webos-studio/commit/360e862)
 
-## v[0.1.3] (2024-08-15)
+## v0.1.3 (2024-08-15)
 
 ### Feature
-
 - accept platform versions 242.* [`a0ee002`](https://github.com/IhToN/jb-webos-studio/commit/a0ee002)
 
 ### Build
-
 - Bump org.jetbrains.changelog from 2.2.0 to 2.2.1 [`60b3d91`](https://github.com/IhToN/jb-webos-studio/commit/60b3d91)
 
 ### Other
-
 - Merge pull request #33 from IhToN/dependabot/gradle/org.jetbrains.changelog-2.2.1 [`85d1732`](https://github.com/IhToN/jb-webos-studio/commit/85d1732)
 
-## v[0.1.2] (2024-08-13)
+## v0.1.2 (2024-08-13)
 
 ### Documentation
-
 - Set proper URL on the badges [`5ee831d`](https://github.com/IhToN/jb-webos-studio/commit/5ee831d)
 
 ### Build
-
 - Bump org.jetbrains.qodana from 2024.1.4 to 2024.1.9 [`169f5c1`](https://github.com/IhToN/jb-webos-studio/commit/169f5c1)
 - Bump JetBrains/qodana-action from 2024.1.4 to 2024.1.9 [`951774d`](https://github.com/IhToN/jb-webos-studio/commit/951774d)
 - Bump org.jetbrains.kotlin.jvm from 1.9.24 to 2.0.10 [`c98d74c`](https://github.com/IhToN/jb-webos-studio/commit/c98d74c)
@@ -316,11 +289,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Bump org.jetbrains.intellij from 1.17.3 to 1.17.4 [`59069e3`](https://github.com/IhToN/jb-webos-studio/commit/59069e3)
 
 ### Chore
-
 - set version to 0.1.2 [`95b49be`](https://github.com/IhToN/jb-webos-studio/commit/95b49be)
 
 ### Other
-
 - Merge pull request #31 from IhToN/dependabot/gradle/org.jetbrains.qodana-2024.1.9 [`f4ad7f0`](https://github.com/IhToN/jb-webos-studio/commit/f4ad7f0)
 - Merge pull request #32 from IhToN/dependabot/github_actions/JetBrains/qodana-action-2024.1.9 [`da522bb`](https://github.com/IhToN/jb-webos-studio/commit/da522bb)
 - Merge pull request #30 from IhToN/dependabot/gradle/org.jetbrains.kotlin.jvm-2.0.10 [`61ce240`](https://github.com/IhToN/jb-webos-studio/commit/61ce240)
@@ -329,55 +300,45 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Merge pull request #23 from IhToN/dependabot/gradle/org.jetbrains.intellij-1.17.4 [`a1c14f2`](https://github.com/IhToN/jb-webos-studio/commit/a1c14f2)
 - Changelog update - v0.1.1 [`e0a915d`](https://github.com/IhToN/jb-webos-studio/commit/e0a915d)
 
-## v[0.1.1] (2024-05-13)
+## v0.1.1 (2024-05-13)
 
 ### Bug Fixes
-
 - Retrieve Devices from the User config, not the builtin config [`1110c54`](https://github.com/IhToN/jb-webos-studio/commit/1110c54)
 
 ### Chore
-
 - Increase pluginVersion to 0.1.1 [`1bcbc75`](https://github.com/IhToN/jb-webos-studio/commit/1bcbc75)
 
 ### Other
-
 - Merge pull request #15 from IhToN/changelog-update-v0.1.0 [`59285f1`](https://github.com/IhToN/jb-webos-studio/commit/59285f1)
 - Changelog update - v0.1.0 [`4f72105`](https://github.com/IhToN/jb-webos-studio/commit/4f72105)
 
-## v[0.1.0] (2024-05-10)
+## v0.1.0 (2024-05-10)
 
 ### Feature
-
 - Use a Runnable Action for AresInstall and AresPackage [`773c9f8`](https://github.com/IhToN/jb-webos-studio/commit/773c9f8)
 - Include a Node environment option [`20c446d`](https://github.com/IhToN/jb-webos-studio/commit/20c446d)
 - Add a notification handler [`31e84dc`](https://github.com/IhToN/jb-webos-studio/commit/31e84dc)
 
 ### Documentation
-
 - Remove non needed ToDo list [`16ceed8`](https://github.com/IhToN/jb-webos-studio/commit/16ceed8)
 - Update the links of the badges [`b689fc6`](https://github.com/IhToN/jb-webos-studio/commit/b689fc6)
 
 ### Build
-
 - Bump org.jetbrains:marketplace-zip-signer [`f529d4e`](https://github.com/IhToN/jb-webos-studio/commit/f529d4e)
 
 ### Chore
-
 - Set PlatformType to PS and include JavaScript plugin [`a028dcf`](https://github.com/IhToN/jb-webos-studio/commit/a028dcf)
 
 ### Style
-
 - Check and fix Code Analysis [`46f44a0`](https://github.com/IhToN/jb-webos-studio/commit/46f44a0)
 
 ### Other
-
 - Merge pull request #14 from IhToN/dependabot/gradle/org.jetbrains-marketplace-zip-signer-0.1.24 [`1aeab35`](https://github.com/IhToN/jb-webos-studio/commit/1aeab35)
 - release: Increase version to 0.1.0 [`5c9fea6`](https://github.com/IhToN/jb-webos-studio/commit/5c9fea6)
 
-## v[0.0.1] (2024-05-09)
+## v0.0.1 (2024-05-09)
 
 ### Feature
-
 - Enable marketplace-zip-signer plugin [`dbb2f83`](https://github.com/IhToN/jb-webos-studio/commit/dbb2f83)
 - Add Logo and Icon [`185819a`](https://github.com/IhToN/jb-webos-studio/commit/185819a)
 - Add action and group text to messages bundle [`bb29fef`](https://github.com/IhToN/jb-webos-studio/commit/bb29fef)
@@ -386,27 +347,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Add ares-generate and ares-package commands [`ee9b142`](https://github.com/IhToN/jb-webos-studio/commit/ee9b142)
 
 ### Bug Fixes
-
 - Apply Qodana suggestions [`2673a71`](https://github.com/IhToN/jb-webos-studio/commit/2673a71)
 
 ### Documentation
-
 - Add GPLv3 LICENSE.md [`ac0a1a6`](https://github.com/IhToN/jb-webos-studio/commit/ac0a1a6)
 - Include plugin description and installation instructions [`4c2ef0b`](https://github.com/IhToN/jb-webos-studio/commit/4c2ef0b)
 
 ### Build
-
 - Bump org.jetbrains.qodana from 2023.3.1 to 2024.1.4 [`e22c0f1`](https://github.com/IhToN/jb-webos-studio/commit/e22c0f1)
 - Bump JetBrains/qodana-action from 2023.3.1 to 2024.1.4 [`2b11d1c`](https://github.com/IhToN/jb-webos-studio/commit/2b11d1c)
 - Bump org.jetbrains.kotlin.jvm from 1.9.23 to 1.9.24 [`1165252`](https://github.com/IhToN/jb-webos-studio/commit/1165252)
 - Bump org.jetbrains.kotlinx:kotlinx-serialization-json [`df08aa7`](https://github.com/IhToN/jb-webos-studio/commit/df08aa7)
 
 ### Chore
-
 - Update plugin name and description [`ef5eb24`](https://github.com/IhToN/jb-webos-studio/commit/ef5eb24)
 
 ### Other
-
 - Merge remote-tracking branch 'origin/main' [`449b4e9`](https://github.com/IhToN/jb-webos-studio/commit/449b4e9)
 - Merge pull request #11 from IhToN/dependabot/github_actions/JetBrains/qodana-action-2024.1.4 [`baf294b`](https://github.com/IhToN/jb-webos-studio/commit/baf294b)
 - Merge pull request #10 from IhToN/dependabot/gradle/org.jetbrains.qodana-2024.1.4 [`523f7b4`](https://github.com/IhToN/jb-webos-studio/commit/523f7b4)
@@ -421,15 +377,3 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Template cleanup [`600489f`](https://github.com/IhToN/jb-webos-studio/commit/600489f)
 - Initial commit [`ed31d08`](https://github.com/IhToN/jb-webos-studio/commit/ed31d08)
 
-[Unreleased]: https://github.com/IhToN/jb-webos-studio/compare/v0.2.1...HEAD
-[0.2.1]: https://github.com/IhToN/jb-webos-studio/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/IhToN/jb-webos-studio/compare/v0.1.7...v0.2.0
-[0.1.7]: https://github.com/IhToN/jb-webos-studio/compare/v0.1.6...v0.1.7
-[0.1.6]: https://github.com/IhToN/jb-webos-studio/compare/v0.1.5...v0.1.6
-[0.1.5]: https://github.com/IhToN/jb-webos-studio/compare/v0.1.4...v0.1.5
-[0.1.4]: https://github.com/IhToN/jb-webos-studio/compare/v0.1.3...v0.1.4
-[0.1.3]: https://github.com/IhToN/jb-webos-studio/compare/v0.1.2...v0.1.3
-[0.1.2]: https://github.com/IhToN/jb-webos-studio/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/IhToN/jb-webos-studio/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/IhToN/jb-webos-studio/compare/v0.0.1...v0.1.0
-[0.0.1]: https://github.com/IhToN/jb-webos-studio/commits/v0.0.1
