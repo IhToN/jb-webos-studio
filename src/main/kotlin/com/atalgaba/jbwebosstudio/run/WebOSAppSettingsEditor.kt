@@ -1,15 +1,14 @@
 package com.atalgaba.jbwebosstudio.run
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
-import com.atalgaba.jbwebosstudio.cli.AresCli
 import com.atalgaba.jbwebosstudio.cli.AresCliConfigurationException
+import com.atalgaba.jbwebosstudio.devices.DeviceManager
 import com.atalgaba.jbwebosstudio.ui.FolderFields
 import com.intellij.execution.ExecutionException
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.application.ModalityState
 import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.options.SettingsEditor
-import com.intellij.openapi.progress.EmptyProgressIndicator
 import com.intellij.openapi.ui.ComboBox
 import com.intellij.openapi.util.io.FileUtil
 import com.intellij.ui.components.JBCheckBox
@@ -57,7 +56,7 @@ internal class WebOSAppSettingsEditor : SettingsEditor<WebOSAppRunConfiguration>
     private fun loadDeviceNames() {
         ApplicationManager.getApplication().executeOnPooledThread {
             val names = try {
-                AresCli.getInstance().loadDevices(EmptyProgressIndicator()).map { it.name }
+                DeviceManager.getInstance().list().map { it.name }
             } catch (e: AresCliConfigurationException) {
                 emptyList()
             } catch (e: ExecutionException) {

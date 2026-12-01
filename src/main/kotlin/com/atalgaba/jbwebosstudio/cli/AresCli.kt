@@ -1,12 +1,11 @@
 package com.atalgaba.jbwebosstudio.cli
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
-import com.atalgaba.jbwebosstudio.devices.Device
-import com.atalgaba.jbwebosstudio.devices.DeviceListParser
 import com.atalgaba.jbwebosstudio.settings.AppSettings
 import com.intellij.execution.ExecutionException
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.execution.process.CapturingProcessHandler
+import com.intellij.execution.process.ProcessOutput
 import com.intellij.javascript.nodejs.NodeCommandLineUtil
 import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterRef
 import com.intellij.javascript.nodejs.interpreter.local.NodeJsLocalInterpreter
@@ -29,15 +28,31 @@ internal class AresCli {
         return commandLine
     }
 
-    /** Asks the CLI for its registered devices. Blocks, so call it from a background thread. */
+    /**
+     * Runs [command] to completion and returns what it printed. Blocks, so call it from a background thread.
+     *
+     * @param input text written to the command's standard input, for the commands that ask a question
+     * @param indicator lets the user cancel the command; without one it runs until it ends or times out
+     * @throws ExecutionException when the command cannot be started, times out or exits with an error
+     */
     @Throws(AresCliConfigurationException::class, ExecutionException::class)
-    fun loadDevices(indicator: ProgressIndicator): List<Device> {
-        val commandLine = commandLine(AresCommand.SETUP_DEVICE, listOf("--listfull"))
-        val output = CapturingProcessHandler(commandLine).runProcessWithProgressIndicator(indicator, DEVICE_LIST_TIMEOUT_MS)
-        if (output.isTimeout || output.exitCode != 0) {
-            throw ExecutionException(output.stderr.ifBlank { output.stdout }.trim())
+    fun execute(
+        command: AresCommand,
+        arguments: List<String>,
+        input: String? = null,
+        indicator: ProgressIndicator? = null,
+    ): ProcessOutput {
+        val processHandler = CapturingProcessHandler(commandLine(command, arguments))
+        processHandler.processInput.use { stdin -> input?.let { stdin.write(it.toByteArray(Charsets.UTF_8)) } }
+        val output = when (indicator) {
+            null -> processHandler.runProcess(TIMEOUT_MS)
+            else -> processHandler.runProcessWithProgressIndicator(indicator, TIMEOUT_MS)
         }
-        return DeviceListParser.parse(output.stdout)
+        if (output.isTimeout) {
+            throw ExecutionException(WebOSStudioBundle.message("cli.error.timeout", command.commandName))
+        }
+        if (output.exitCode != 0) throw ExecutionException(AresOutput.errorMessage(output))
+        return output
     }
 
     private fun resolveCliDirectory(): AresCliDirectory {
@@ -62,7 +77,7 @@ internal class AresCli {
     }
 
     companion object {
-        private const val DEVICE_LIST_TIMEOUT_MS = 30_000
+        private const val TIMEOUT_MS = 60_000
 
         fun getInstance(): AresCli = service()
     }
