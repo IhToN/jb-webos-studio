@@ -23,8 +23,15 @@ internal object AresConsoleRunner {
      * Must be called on the EDT.
      *
      * @param outputDirectory folder the command writes to; it is refreshed once the command ends
+     * @param outputListener gets what the command prints, for commands whose output the IDE acts on
      */
-    fun run(project: Project, title: @Nls String, commandLine: GeneralCommandLine, outputDirectory: Path?) {
+    fun run(
+        project: Project,
+        title: @Nls String,
+        commandLine: GeneralCommandLine,
+        outputDirectory: Path?,
+        outputListener: ProcessListener? = null,
+    ) {
         val processHandler = try {
             ColoredProcessHandler(commandLine)
         } catch (e: ExecutionException) {
@@ -39,6 +46,7 @@ internal object AresConsoleRunner {
         val stoppedByUser = AtomicBoolean(false)
         ProcessTerminatedListener.attach(processHandler)
         processHandler.addProcessListener(CompletionListener(project, title, outputDirectory, stoppedByUser))
+        outputListener?.let(processHandler::addProcessListener)
 
         RunContentExecutor(project, processHandler)
             .withTitle(title)
