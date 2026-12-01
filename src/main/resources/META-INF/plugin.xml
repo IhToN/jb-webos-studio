@@ -6,52 +6,36 @@
     <vendor>ATAlgaba</vendor>
 
     <depends>com.intellij.modules.platform</depends>
-    <depends>org.jetbrains.plugins.terminal</depends>
     <depends>com.intellij.modules.lang</depends>
     <depends>JavaScript</depends>
 
     <resource-bundle>messages.WebOSStudio</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <applicationService
-                serviceImplementation="com.atalgaba.jbwebosstudio.settings.AppSettingsState"/>
-
-        <applicationConfigurable displayName="webOS Studio"
-                                 id="com.atalgaba.ApplicationSettingsConfigurable"
+        <applicationConfigurable id="com.atalgaba.ApplicationSettingsConfigurable"
                                  instance="com.atalgaba.jbwebosstudio.settings.AppSettingsConfigurable"
-                                 parentId="tools"/>
+                                 parentId="tools"
+                                 bundle="messages.WebOSStudio"
+                                 key="settings.display.name"/>
 
-        <notificationGroup
-                id="webOSStudio.BalloonGroup"
-                displayType="BALLOON"
-                shouldLog="true"
-                toolWindowId="Event Log">
-            <notificationOptions displayId="ERROR"/>
-            <notificationOptions displayId="WARNING"/>
-            <notificationOptions displayId="INFORMATION"/>
-        </notificationGroup>
+        <notificationGroup id="webOSStudio.BalloonGroup"
+                           displayType="BALLOON"
+                           bundle="messages.WebOSStudio"
+                           key="notification.group.name"/>
     </extensions>
 
     <actions>
-        <group icon="/icons/wOS.svg" id="com.atalgaba.jbwebosstudio.actions.GroupedActions"
-               popup="true" text="webOS Studio">
-            <add-to-group anchor="last" group-id="ProjectViewPopupMenu"/>
-        </group>
-        <action class="com.atalgaba.jbwebosstudio.actions.AresGenerate"
-                icon="AllIcons.Actions.NewFolder" id="webos.ares.generate">
-            <add-to-group anchor="first"
-                          group-id="com.atalgaba.jbwebosstudio.actions.GroupedActions"/>
-        </action>
-        <action class="com.atalgaba.jbwebosstudio.actions.AresPackage" icon="/icons/package.svg"
-                id="webos.ares.package">
-            <add-to-group anchor="after"
-                          group-id="com.atalgaba.jbwebosstudio.actions.GroupedActions"
-                          relative-to-action="webos.ares.generate"/>
-        </action>
-        <group class="com.atalgaba.jbwebosstudio.actions.AresInstall"
-               icon="AllIcons.Actions.Install" id="webos.ares.install" popup="true">
-            <add-to-group anchor="first"
-                          group-id="com.atalgaba.jbwebosstudio.actions.GroupedActions"/>
+        <group id="com.atalgaba.jbwebosstudio.actions.GroupedActions" icon="/icons/wOS.svg" popup="true">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <action id="webos.ares.generate"
+                    class="com.atalgaba.jbwebosstudio.actions.GenerateAppAction"
+                    icon="AllIcons.Actions.NewFolder"/>
+            <action id="webos.ares.package"
+                    class="com.atalgaba.jbwebosstudio.actions.PackageAppAction"
+                    icon="/icons/package.svg"/>
+            <action id="webos.ares.install"
+                    class="com.atalgaba.jbwebosstudio.actions.InstallPackageAction"
+                    icon="AllIcons.Actions.Install"/>
         </group>
     </actions>
 </idea-plugin>
