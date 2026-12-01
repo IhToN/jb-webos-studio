@@ -67,7 +67,8 @@ jobs:
         run: |
           PROPERTIES="$(./gradlew properties --console=plain -q)"
           VERSION="$(echo "$PROPERTIES" | grep "^version:" | cut -f2- -d ' ')"
-          CHANGELOG="$(./gradlew getChangelog --unreleased --no-header --console=plain -q)"
+          # The release notes list only what users of the plugin notice; CHANGELOG.md keeps every section
+          CHANGELOG="$(./gradlew getChangelog --unreleased --no-header --console=plain -q | awk -f .github/scripts/release-notes.awk)"
 
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
