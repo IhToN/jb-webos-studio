@@ -24,6 +24,7 @@
                            key="notification.group.name"/>
 
         <configurationType implementation="com.atalgaba.jbwebosstudio.run.WebOSAppConfigurationType"/>
+        <runConfigurationProducer implementation="com.atalgaba.jbwebosstudio.run.WebOSAppRunConfigurationProducer"/>
     </extensions>
 
     <actions>
