@@ -1,66 +1,65 @@
-// Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package com.atalgaba.jbwebosstudio.settings
 
-import com.atalgaba.jbwebosstudio.settings.AppSettingsState.Companion.instance
+import com.atalgaba.jbwebosstudio.WebOSStudioBundle
+import com.atalgaba.jbwebosstudio.cli.AresCliDirectory
+import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterField
 import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterRef
-import com.intellij.openapi.options.Configurable
-import com.intellij.openapi.util.text.StringUtil
-import org.jetbrains.annotations.Nls
-import javax.swing.JComponent
+import com.intellij.openapi.fileChooser.FileChooser
+import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory
+import com.intellij.openapi.options.BoundConfigurable
+import com.intellij.openapi.project.ProjectManager
+import com.intellij.openapi.ui.DialogPanel
+import com.intellij.openapi.ui.TextFieldWithBrowseButton
+import com.intellij.ui.dsl.builder.AlignX
+import com.intellij.ui.dsl.builder.MutableProperty
+import com.intellij.ui.dsl.builder.bindText
+import com.intellij.ui.dsl.builder.panel
+import java.nio.file.InvalidPathException
+import java.nio.file.Path
 
-/**
- * Provides controller functionality for application settings.
- */
-internal class AppSettingsConfigurable : Configurable {
-    private var mySettingsComponent: AppSettingsComponent? = null
+internal class AppSettingsConfigurable : BoundConfigurable(WebOSStudioBundle.message("settings.display.name")) {
 
-    // A default constructor with no arguments is required because this implementation
-    // is registered in an applicationConfigurable EP
-    override fun getDisplayName(): @Nls(capitalization = Nls.Capitalization.Title) String {
-        @Suppress("DialogTitleCapitalization")
-        return "webOS Studio Settings"
+    override fun createPanel(): DialogPanel {
+        val settings = AppSettings.getInstance()
+        val interpreterField = NodeJsInterpreterField(ProjectManager.getInstance().defaultProject, false)
+
+        return panel {
+            row(NodeJsInterpreterField.getLabelTextForComponent()) {
+                cell(interpreterField)
+                    .align(AlignX.FILL)
+                    .bind(
+                        { field -> field.interpreterRef.takeUnless { it.isProjectRef }?.referenceName },
+                        { field, refName -> field.interpreterRef = NodeJsInterpreterRef.create(refName) },
+                        MutableProperty(settings::nodeInterpreterRefName) { settings.nodeInterpreterRefName = it },
+                    )
+            }
+            row(WebOSStudioBundle.message("settings.cli.folder.label")) {
+                cell(createCliFolderField())
+                    .align(AlignX.FILL)
+                    .bindText({ settings.cliPath.orEmpty() }, { settings.cliPath = it })
+                    .comment(WebOSStudioBundle.message("settings.cli.folder.comment"))
+                    .validationOnInput { field ->
+                        if (field.text.isBlank() || isCliDirectory(field.text)) null
+                        else warning(WebOSStudioBundle.message("settings.cli.folder.invalid"))
+                    }
+            }
+        }
     }
 
-    override fun getPreferredFocusedComponent(): JComponent {
-        return mySettingsComponent!!.preferredFocusedComponent
+    private fun createCliFolderField(): TextFieldWithBrowseButton {
+        val field = TextFieldWithBrowseButton()
+        field.addActionListener {
+            val descriptor = FileChooserDescriptorFactory.createSingleFolderDescriptor()
+                .withTitle(WebOSStudioBundle.message("settings.cli.folder.chooser.title"))
+            FileChooser.chooseFile(descriptor, field, null, null)?.let { field.text = it.presentableUrl }
+        }
+        return field
     }
 
-    override fun createComponent(): JComponent {
-        mySettingsComponent = AppSettingsComponent()
-        return mySettingsComponent!!.panel
-    }
-
-    override fun isModified(): Boolean {
-        val settings = instance
-
-        return !StringUtil.equals(
-            StringUtil.notNullize(settings.aresCliPath),
-            StringUtil.notNullize(mySettingsComponent!!.aresCliPathText)
-        ) || !StringUtil.equals(
-            StringUtil.notNullize(settings.getNodeInterpreterRefName()),
-            StringUtil.notNullize(getNodeInterpreterRefName())
-        )
-    }
-
-    override fun apply() {
-        val settings = instance
-        settings.aresCliPath = mySettingsComponent!!.aresCliPathText
-        settings.nodeExePath = getNodeInterpreterRefName()
-    }
-
-    private fun getNodeInterpreterRefName(): String? {
-        val interpreterRef: NodeJsInterpreterRef = mySettingsComponent!!.nodeTextField.interpreterRef
-        return if (interpreterRef.isProjectRef) null else interpreterRef.referenceName
-    }
-
-    override fun reset() {
-        val settings = instance
-        mySettingsComponent!!.aresCliPathText = settings.aresCliPath
-        mySettingsComponent!!.nodeTextField.interpreterRef =
-            NodeJsInterpreterRef.create(settings.getNodeInterpreterRefName())
-    }
-
-    override fun disposeUIResources() {
-        mySettingsComponent = null
-    }
+    private fun isCliDirectory(path: String): Boolean =
+        try {
+            AresCliDirectory(Path.of(path.trim())).isValid()
+        } catch (e: InvalidPathException) {
+            false
+        }
 }

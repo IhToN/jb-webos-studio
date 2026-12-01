@@ -1,0 +1,36 @@
+package com.atalgaba.jbwebosstudio.notifications
+
+import com.atalgaba.jbwebosstudio.WebOSStudioBundle
+import com.atalgaba.jbwebosstudio.settings.AppSettingsConfigurable
+import com.intellij.notification.Notification
+import com.intellij.notification.NotificationAction
+import com.intellij.notification.NotificationType
+import com.intellij.openapi.options.ShowSettingsUtil
+import com.intellij.openapi.project.Project
+import org.jetbrains.annotations.Nls
+
+internal object WebOSNotifier {
+    private const val GROUP_ID = "webOSStudio.BalloonGroup"
+
+    fun warning(project: Project, title: @Nls String, content: @Nls String) {
+        Notification(GROUP_ID, title, content, NotificationType.WARNING).notify(project)
+    }
+
+    fun error(project: Project, title: @Nls String, content: @Nls String) {
+        Notification(GROUP_ID, title, content, NotificationType.ERROR).notify(project)
+    }
+
+    /** Reports a problem the user fixes in Settings, and offers to open them. */
+    fun configurationError(project: Project, content: @Nls String) {
+        Notification(
+            GROUP_ID,
+            WebOSStudioBundle.message("notification.cli.not.configured.title"),
+            content,
+            NotificationType.ERROR,
+        ).addAction(
+            NotificationAction.createSimpleExpiring(WebOSStudioBundle.message("notification.action.configure")) {
+                ShowSettingsUtil.getInstance().showSettingsDialog(project, AppSettingsConfigurable::class.java)
+            }
+        ).notify(project)
+    }
+}
