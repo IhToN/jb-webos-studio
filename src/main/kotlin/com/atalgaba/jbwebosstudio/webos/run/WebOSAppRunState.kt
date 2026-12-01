@@ -1,13 +1,13 @@
 package com.atalgaba.jbwebosstudio.webos.run
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
+import com.atalgaba.jbwebosstudio.cli.CliStep
+import com.atalgaba.jbwebosstudio.cli.CliStepsProcessHandler
 import com.atalgaba.jbwebosstudio.webos.apps.AppInfo
 import com.atalgaba.jbwebosstudio.webos.apps.AppPackages
 import com.atalgaba.jbwebosstudio.webos.cli.AresCli
 import com.atalgaba.jbwebosstudio.webos.cli.AresCliConfigurationException
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
-import com.atalgaba.jbwebosstudio.cli.AresStep
-import com.atalgaba.jbwebosstudio.cli.AresStepsProcessHandler
 import com.atalgaba.jbwebosstudio.webos.inspect.WebInspector
 import com.intellij.execution.ExecutionException
 import com.intellij.execution.configurations.CommandLineState
@@ -42,7 +42,7 @@ internal class WebOSAppRunState(
         val outputDirectory = appDirectory.toAbsolutePath().parent
             ?: throw ExecutionException(WebOSStudioBundle.message("run.configuration.error.no.app.folder"))
 
-        val processHandler = AresStepsProcessHandler(createSteps(appDirectory, outputDirectory, appInfo))
+        val processHandler = CliStepsProcessHandler(createSteps(appDirectory, outputDirectory, appInfo))
         ProcessTerminatedListener.attach(processHandler)
         if (inspects()) processHandler.addProcessListener(WebInspector.urlListener())
         processHandler.addProcessListener(object : ProcessListener {
@@ -53,36 +53,36 @@ internal class WebOSAppRunState(
         return processHandler
     }
 
-    private fun createSteps(appDirectory: Path, outputDirectory: Path, appInfo: AppInfo): List<AresStep> =
+    private fun createSteps(appDirectory: Path, outputDirectory: Path, appInfo: AppInfo): List<CliStep> =
         if (configuration.runInSimulator) listOf(simulatorStep(appDirectory))
         else deviceSteps(appDirectory, outputDirectory, appInfo)
 
     /** The simulator runs the app folder as it is, so there is nothing to package or install. */
-    private fun simulatorStep(appDirectory: Path): AresStep {
+    private fun simulatorStep(appDirectory: Path): CliStep {
         val version = configuration.simulatorVersion
             ?: throw ExecutionException(WebOSStudioBundle.message("run.configuration.error.no.simulator.version"))
-        return AresStep(WebOSStudioBundle.message("run.step.simulator", appDirectory.fileName, version)) {
+        return CliStep(WebOSStudioBundle.message("run.step.simulator", appDirectory.fileName, version)) {
             commandLine(AresCommand.LAUNCH, simulatorArguments(version, configuration.simulatorDirectory, appDirectory))
         }
     }
 
-    private fun deviceSteps(appDirectory: Path, outputDirectory: Path, appInfo: AppInfo): List<AresStep> {
+    private fun deviceSteps(appDirectory: Path, outputDirectory: Path, appInfo: AppInfo): List<CliStep> {
         val deviceArguments = configuration.deviceName?.let { listOf("--device", it) }.orEmpty()
         val steps = mutableListOf(
-            AresStep(WebOSStudioBundle.message("run.step.package", appDirectory.fileName)) {
+            CliStep(WebOSStudioBundle.message("run.step.package", appDirectory.fileName)) {
                 commandLine(AresCommand.PACKAGE, listOf(appDirectory.toString(), "--outdir", outputDirectory.toString()))
             },
-            AresStep(WebOSStudioBundle.message("run.step.install", appInfo.id)) {
+            CliStep(WebOSStudioBundle.message("run.step.install", appInfo.id)) {
                 val appPackage = AppPackages.findNewest(outputDirectory, appInfo)
                     ?: throw ExecutionException(WebOSStudioBundle.message("run.error.package.not.found", outputDirectory))
                 commandLine(AresCommand.INSTALL, deviceArguments + appPackage.toString())
             },
         )
         when {
-            inspects() -> steps += AresStep(WebOSStudioBundle.message("run.step.inspect", appInfo.id)) {
+            inspects() -> steps += CliStep(WebOSStudioBundle.message("run.step.inspect", appInfo.id)) {
                 commandLine(AresCommand.INSPECT, WebInspector.arguments(appInfo.id, configuration.deviceName))
             }
-            configuration.launchAfterInstall -> steps += AresStep(WebOSStudioBundle.message("run.step.launch", appInfo.id)) {
+            configuration.launchAfterInstall -> steps += CliStep(WebOSStudioBundle.message("run.step.launch", appInfo.id)) {
                 commandLine(AresCommand.LAUNCH, deviceArguments + appInfo.id)
             }
         }

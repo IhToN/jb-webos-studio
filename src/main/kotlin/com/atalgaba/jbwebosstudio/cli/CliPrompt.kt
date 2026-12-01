@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  *
  * The answer is typed only once the question appears: the CLI discards input that arrives earlier.
  */
-internal class AresPrompt(private val question: String, private val answer: String) {
+internal class CliPrompt(private val question: String, private val answer: String) {
 
     fun answerOn(processHandler: ProcessHandler) {
         val answered = AtomicBoolean(false)

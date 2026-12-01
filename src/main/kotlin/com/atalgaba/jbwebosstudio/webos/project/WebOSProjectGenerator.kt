@@ -1,12 +1,12 @@
 package com.atalgaba.jbwebosstudio.webos.project
 
-import com.atalgaba.jbwebosstudio.webos.WebOSFiles
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
 import com.atalgaba.jbwebosstudio.WebOSStudioIcons
+import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
+import com.atalgaba.jbwebosstudio.webos.WebOSFiles
 import com.atalgaba.jbwebosstudio.webos.cli.AresCli
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
 import com.atalgaba.jbwebosstudio.webos.cli.AresFailure
-import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
 import com.atalgaba.jbwebosstudio.webos.run.WebOSAppConfigurationType
 import com.atalgaba.jbwebosstudio.webos.run.WebOSAppRunConfiguration
 import com.intellij.execution.RunManager

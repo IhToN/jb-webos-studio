@@ -1,11 +1,11 @@
 package com.atalgaba.jbwebosstudio.webos.inspect
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
+import com.atalgaba.jbwebosstudio.cli.CliConsoleRunner
+import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
 import com.atalgaba.jbwebosstudio.webos.cli.AresCli
 import com.atalgaba.jbwebosstudio.webos.cli.AresCliConfigurationException
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
-import com.atalgaba.jbwebosstudio.cli.AresConsoleRunner
-import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.ide.BrowserUtil
 import com.intellij.openapi.project.Project
@@ -31,6 +31,6 @@ internal object WebInspector {
             WebOSNotifier.configurationError(project, e.localizedMessage)
             return
         }
-        AresConsoleRunner.run(project, title, commandLine, null, urlListener())
+        CliConsoleRunner.run(project, title, commandLine, null, urlListener())
     }
 }

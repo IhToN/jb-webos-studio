@@ -17,7 +17,7 @@ import java.nio.file.Path
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Runs a CLI command in a Run tool window console, so its output and progress stay visible without blocking the IDE. */
-internal object AresConsoleRunner {
+internal object CliConsoleRunner {
 
     /**
      * Must be called on the EDT.

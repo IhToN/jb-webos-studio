@@ -1,10 +1,10 @@
 package com.atalgaba.jbwebosstudio.webos.devices
 
+import com.atalgaba.jbwebosstudio.cli.CliPrompt
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
-import com.atalgaba.jbwebosstudio.cli.AresPrompt
 
 /** A CLI command with its arguments and, when it asks a question, the answer to give. */
-internal class DeviceCommand(val command: AresCommand, val arguments: List<String>, val prompt: AresPrompt? = null)
+internal class DeviceCommand(val command: AresCommand, val arguments: List<String>, val prompt: CliPrompt? = null)
 
 /** The CLI commands that read and change the registered devices. */
 internal object DeviceCommands {
@@ -31,7 +31,7 @@ internal object DeviceCommands {
     fun fetchKey(deviceName: String, passphrase: String) = DeviceCommand(
         AresCommand.NOVACOM,
         listOf("--device", deviceName, "--getkey"),
-        AresPrompt(PASSPHRASE_QUESTION, passphrase),
+        CliPrompt(PASSPHRASE_QUESTION, passphrase),
     )
 
     private fun setupDevice(vararg arguments: String) = DeviceCommand(AresCommand.SETUP_DEVICE, arguments.toList())

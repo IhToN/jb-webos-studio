@@ -1,10 +1,10 @@
 package com.atalgaba.jbwebosstudio.webos.actions
 
+import com.atalgaba.jbwebosstudio.cli.CliConsoleRunner
+import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
 import com.atalgaba.jbwebosstudio.webos.cli.AresCli
 import com.atalgaba.jbwebosstudio.webos.cli.AresCliConfigurationException
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
-import com.atalgaba.jbwebosstudio.cli.AresConsoleRunner
-import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.CommonDataKeys
@@ -48,6 +48,6 @@ internal abstract class WebOSFileAction : DumbAwareAction() {
             WebOSNotifier.configurationError(project, e.localizedMessage)
             return
         }
-        AresConsoleRunner.run(project, title, commandLine, workingDirectory)
+        CliConsoleRunner.run(project, title, commandLine, workingDirectory)
     }
 }

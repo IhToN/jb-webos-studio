@@ -15,7 +15,7 @@ import java.io.OutputStream
  *
  * The run stops at the first step that fails and ends with that step's exit code.
  */
-internal class AresStepsProcessHandler(private val steps: List<AresStep>) : ProcessHandler() {
+internal class CliStepsProcessHandler(private val steps: List<CliStep>) : ProcessHandler() {
     @Volatile
     private var currentStepProcess: ProcessHandler? = null
 
@@ -42,7 +42,7 @@ internal class AresStepsProcessHandler(private val steps: List<AresStep>) : Proc
         return 0
     }
 
-    private fun run(step: AresStep): Int {
+    private fun run(step: CliStep): Int {
         val stepProcess = ColoredProcessHandler(step.createCommandLine())
         stepProcess.addProcessListener(object : ProcessListener {
             override fun onTextAvailable(event: ProcessEvent, outputType: Key<*>) {

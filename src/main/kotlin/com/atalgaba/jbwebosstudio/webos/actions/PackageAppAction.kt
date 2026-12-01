@@ -1,7 +1,7 @@
 package com.atalgaba.jbwebosstudio.webos.actions
 
-import com.atalgaba.jbwebosstudio.webos.WebOSFiles
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
+import com.atalgaba.jbwebosstudio.webos.WebOSFiles
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFile

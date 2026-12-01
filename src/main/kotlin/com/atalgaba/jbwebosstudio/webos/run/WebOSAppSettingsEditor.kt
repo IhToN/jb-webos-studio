@@ -1,9 +1,9 @@
 package com.atalgaba.jbwebosstudio.webos.run
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
+import com.atalgaba.jbwebosstudio.ui.FolderFields
 import com.atalgaba.jbwebosstudio.webos.cli.AresCliConfigurationException
 import com.atalgaba.jbwebosstudio.webos.devices.DeviceManager
-import com.atalgaba.jbwebosstudio.ui.FolderFields
 import com.intellij.execution.ExecutionException
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.application.ModalityState

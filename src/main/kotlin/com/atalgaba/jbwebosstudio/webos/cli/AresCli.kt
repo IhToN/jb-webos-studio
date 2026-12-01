@@ -1,7 +1,7 @@
 package com.atalgaba.jbwebosstudio.webos.cli
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
-import com.atalgaba.jbwebosstudio.cli.AresPrompt
+import com.atalgaba.jbwebosstudio.cli.CliPrompt
 import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
 import com.intellij.execution.ExecutionException
 import com.intellij.execution.configurations.GeneralCommandLine
@@ -40,7 +40,7 @@ internal class AresCli {
     fun execute(
         command: AresCommand,
         arguments: List<String>,
-        prompt: AresPrompt? = null,
+        prompt: CliPrompt? = null,
         indicator: ProgressIndicator? = null,
     ): ProcessOutput {
         val processHandler = CapturingProcessHandler(commandLine(command, arguments))

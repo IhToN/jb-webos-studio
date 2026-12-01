@@ -1,12 +1,12 @@
 package com.atalgaba.jbwebosstudio.webos.actions
 
-import com.atalgaba.jbwebosstudio.webos.WebOSFiles
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
+import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
+import com.atalgaba.jbwebosstudio.webos.WebOSFiles
 import com.atalgaba.jbwebosstudio.webos.cli.AresCliConfigurationException
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
 import com.atalgaba.jbwebosstudio.webos.devices.Device
 import com.atalgaba.jbwebosstudio.webos.devices.DeviceManager
-import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
 import com.intellij.execution.ExecutionException
 import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.progress.ProgressIndicator
