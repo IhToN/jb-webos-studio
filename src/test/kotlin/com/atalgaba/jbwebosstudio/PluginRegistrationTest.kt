@@ -11,6 +11,7 @@ class PluginRegistrationTest : BasePlatformTestCase() {
             "webos.ares.generate" to "Create Web App…",
             "webos.ares.package" to "Create Package (.ipk)",
             "webos.ares.install" to "Install Package on Device…",
+            "webos.devices.manage" to "webOS Devices…",
         )
 
         expectedTexts.forEach { (id, text) ->

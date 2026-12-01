@@ -3,12 +3,19 @@ package com.atalgaba.jbwebosstudio.cli
 import com.atalgaba.jbwebosstudio.actions.AppProperties
 import com.atalgaba.jbwebosstudio.apps.AppInfo
 import com.atalgaba.jbwebosstudio.apps.AppPackages
+import com.atalgaba.jbwebosstudio.devices.Device
+import com.atalgaba.jbwebosstudio.devices.DeviceCommand
+import com.atalgaba.jbwebosstudio.devices.DeviceCommands
 import com.atalgaba.jbwebosstudio.devices.DeviceListParser
+import com.atalgaba.jbwebosstudio.devices.DeviceSettings
 import com.atalgaba.jbwebosstudio.settings.AppSettings
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.process.CapturingProcessHandler
 import com.intellij.execution.process.ProcessOutput
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.sun.net.httpserver.HttpServer
+import java.io.IOException
+import java.net.InetSocketAddress
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -82,16 +89,81 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
         assertTrue(output.exitCode != 0)
     }
 
+    fun `test registers, changes and removes a device`() {
+        if (!cliAvailable) return
+        val settings = DeviceSettings("living room", "192.168.0.10", 9922, "prisoner", "Living room TV")
+
+        assertSucceeds(run(DeviceCommands.add(settings)))
+        assertEquals(settings, DeviceSettings.of(listedDevice("living room")!!))
+
+        assertSucceeds(run(DeviceCommands.modify(settings.copy(host = "192.168.0.99", description = "Bedroom"))))
+        assertEquals("192.168.0.99", listedDevice("living room")!!.connection.ip)
+        assertEquals("Bedroom", listedDevice("living room")!!.details.description)
+
+        assertSucceeds(run(DeviceCommands.setDefault("living room")))
+        assertTrue(listedDevice("living room")!!.default)
+
+        assertSucceeds(run(DeviceCommands.remove("living room")))
+        assertNull(listedDevice("living room"))
+    }
+
+    fun `test explains why a device cannot be added twice`() {
+        if (!cliAvailable) return
+        val settings = DeviceSettings("tv", "192.168.0.10")
+        run(DeviceCommands.add(settings))
+
+        val output = run(DeviceCommands.add(settings))
+
+        assertTrue(output.exitCode != 0)
+        assertEquals("The specified value already exists <DEVICE_NAME> : tv", AresOutput.errorMessage(output))
+    }
+
+    /** Serves a key on the port the Developer Mode app uses; skipped when that port is taken. */
+    fun `test fetches the key of a tv and answers the passphrase prompt`() {
+        if (!cliAvailable) return
+        val keyServer = try {
+            HttpServer.create(InetSocketAddress("127.0.0.1", KEY_SERVER_PORT), 0)
+        } catch (e: IOException) {
+            return
+        }
+        keyServer.createContext("/webos_rsa") { exchange ->
+            val key = "-----BEGIN RSA PRIVATE KEY-----\nstand-in\n-----END RSA PRIVATE KEY-----\n".toByteArray()
+            exchange.sendResponseHeaders(200, key.size.toLong())
+            exchange.responseBody.use { it.write(key) }
+        }
+        keyServer.start()
+        try {
+            run(DeviceCommands.add(DeviceSettings("local-tv", "127.0.0.1")))
+
+            val output = run(DeviceCommands.fetchKey("local-tv", "ABC123"))
+
+            assertSucceeds(output)
+            assertTrue(Files.isRegularFile(cliHome.resolve(".ssh/local-tv_webos")))
+        } finally {
+            keyServer.stop(0)
+        }
+    }
+
+    private fun listedDevice(name: String): Device? =
+        DeviceListParser.parse(run(DeviceCommands.list()).stdout).find { it.name == name }
+
+    private fun assertSucceeds(output: ProcessOutput) = assertEquals(output.stderr + output.stdout, 0, output.exitCode)
+
+    private fun run(command: DeviceCommand): ProcessOutput = run(command.command, command.arguments, command.prompt)
+
     private fun generate(appDirectory: Path, properties: AppProperties): ProcessOutput =
         run(AresCommand.GENERATE, properties.toArguments() + appDirectory.toString())
 
-    private fun run(command: AresCommand, arguments: List<String>): ProcessOutput {
+    private fun run(command: AresCommand, arguments: List<String>, prompt: AresPrompt? = null): ProcessOutput {
         val commandLine = AresCli.getInstance().commandLine(command, arguments, workspace)
             .withEnvironment(mapOf("HOME" to cliHome.toString(), "APPDATA" to cliHome.toString()))
-        return CapturingProcessHandler(commandLine).runProcess(TIMEOUT_MS)
+        val processHandler = CapturingProcessHandler(commandLine)
+        prompt?.answerOn(processHandler)
+        return processHandler.runProcess(TIMEOUT_MS)
     }
 
     private companion object {
         const val TIMEOUT_MS = 60_000
+        const val KEY_SERVER_PORT = 9991
     }
 }
