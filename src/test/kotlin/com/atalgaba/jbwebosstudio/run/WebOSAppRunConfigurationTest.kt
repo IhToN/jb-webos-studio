@@ -37,6 +37,9 @@ class WebOSAppRunConfigurationTest : BasePlatformTestCase() {
             deviceName = "tv"
             launchAfterInstall = false
             inspectAfterLaunch = true
+            runInSimulator = true
+            simulatorVersion = " 24 "
+            simulatorDirectory = "/sdk/simulators"
         }
         val element = Element("configuration")
         saved.writeExternal(element)
@@ -48,6 +51,9 @@ class WebOSAppRunConfigurationTest : BasePlatformTestCase() {
         assertEquals("tv", loaded.deviceName)
         assertFalse(loaded.launchAfterInstall)
         assertTrue(loaded.inspectAfterLaunch)
+        assertTrue(loaded.runInSimulator)
+        assertEquals("24", loaded.simulatorVersion)
+        assertEquals("/sdk/simulators", loaded.simulatorDirectory)
     }
 
     fun `test is invalid without an app folder`() {
@@ -66,6 +72,22 @@ class WebOSAppRunConfigurationTest : BasePlatformTestCase() {
         configuration.checkConfiguration()
 
         assertEquals("com.domain.app", configuration.requireApp().second.id)
+    }
+
+    fun `test runs on a device unless told otherwise`() {
+        assertFalse(createConfiguration().runInSimulator)
+    }
+
+    fun `test is invalid for the simulator without a webos tv version`() {
+        val configuration = createConfiguration().apply {
+            appDirectory = createAppDirectory().toString()
+            runInSimulator = true
+        }
+
+        assertInvalid(configuration)
+
+        configuration.simulatorVersion = "24"
+        configuration.checkConfiguration()
     }
 
     fun `test is named after the app folder`() {
