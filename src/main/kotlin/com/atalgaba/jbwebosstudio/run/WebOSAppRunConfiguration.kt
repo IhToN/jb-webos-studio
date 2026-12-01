@@ -40,6 +40,13 @@ internal class WebOSAppRunConfiguration(project: Project, factory: Configuration
             options.launchAfterInstall = value
         }
 
+    /** Opens the Web Inspector once the app is launched; has no effect unless [launchAfterInstall] is set. */
+    var inspectAfterLaunch: Boolean
+        get() = options.inspectAfterLaunch
+        set(value) {
+            options.inspectAfterLaunch = value
+        }
+
     override fun getConfigurationEditor(): SettingsEditor<out RunConfiguration> = WebOSAppSettingsEditor()
 
     override fun suggestedName(): String? = appDirectoryPath()?.fileName?.toString()

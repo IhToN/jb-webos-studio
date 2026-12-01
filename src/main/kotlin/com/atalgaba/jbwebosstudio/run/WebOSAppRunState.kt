@@ -8,6 +8,7 @@ import com.atalgaba.jbwebosstudio.cli.AresCliConfigurationException
 import com.atalgaba.jbwebosstudio.cli.AresCommand
 import com.atalgaba.jbwebosstudio.cli.AresStep
 import com.atalgaba.jbwebosstudio.cli.AresStepsProcessHandler
+import com.atalgaba.jbwebosstudio.inspect.WebInspector
 import com.intellij.execution.ExecutionException
 import com.intellij.execution.configurations.CommandLineState
 import com.intellij.execution.configurations.GeneralCommandLine
@@ -20,7 +21,10 @@ import com.intellij.execution.runners.ExecutionEnvironment
 import com.intellij.openapi.vfs.VfsUtil
 import java.nio.file.Path
 
-/** Packages the app next to its folder, installs the package and, if asked, launches the app. */
+/**
+ * Packages the app next to its folder, installs the package and, if asked, launches the app or opens its Web
+ * Inspector. An inspector session keeps the run alive until the user stops it.
+ */
 internal class WebOSAppRunState(
     environment: ExecutionEnvironment,
     private val configuration: WebOSAppRunConfiguration,
@@ -38,6 +42,7 @@ internal class WebOSAppRunState(
 
         val processHandler = AresStepsProcessHandler(createSteps(appDirectory, outputDirectory, appInfo))
         ProcessTerminatedListener.attach(processHandler)
+        if (inspects()) processHandler.addProcessListener(WebInspector.urlListener())
         processHandler.addProcessListener(object : ProcessListener {
             override fun processTerminated(event: ProcessEvent) {
                 VfsUtil.markDirtyAndRefresh(true, false, true, outputDirectory.toFile())
@@ -58,13 +63,19 @@ internal class WebOSAppRunState(
                 commandLine(AresCommand.INSTALL, deviceArguments + appPackage.toString())
             },
         )
-        if (configuration.launchAfterInstall) {
-            steps += AresStep(WebOSStudioBundle.message("run.step.launch", appInfo.id)) {
+        when {
+            inspects() -> steps += AresStep(WebOSStudioBundle.message("run.step.inspect", appInfo.id)) {
+                commandLine(AresCommand.INSPECT, WebInspector.arguments(appInfo.id, configuration.deviceName))
+            }
+            configuration.launchAfterInstall -> steps += AresStep(WebOSStudioBundle.message("run.step.launch", appInfo.id)) {
                 commandLine(AresCommand.LAUNCH, deviceArguments + appInfo.id)
             }
         }
         return steps
     }
+
+    /** The inspector command launches the app itself, so it replaces the launch step. */
+    private fun inspects(): Boolean = configuration.launchAfterInstall && configuration.inspectAfterLaunch
 
     private fun commandLine(command: AresCommand, arguments: List<String>): GeneralCommandLine =
         try {

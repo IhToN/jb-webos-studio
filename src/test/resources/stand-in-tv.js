@@ -1,4 +1,5 @@
-// A stand-in webOS TV for the tests: an SSH server that answers the luna-send calls @webos-tools/cli makes.
+// A stand-in webOS TV for the tests: an SSH server that answers the luna-send calls @webos-tools/cli makes and
+// serves the page list of the Web Inspector on any port the CLI forwards.
 // Usage: node stand-in-tv.js <folder of @webos-tools/cli> <port>
 const { generateKeyPairSync } = require('crypto');
 const { Server } = require(require.resolve('ssh2', { paths: [process.argv[2]] }));
@@ -38,6 +39,14 @@ function answer(command) {
   }
 }
 
+/** What the Web Inspector of a TV lists at /json/list: one page for every running app. */
+function inspectablePages() {
+  return [...running].map(id => ({
+    url: `file:///media/developer/apps/usr/palm/applications/${id}/index.html`,
+    devtoolsFrontendUrl: `/devtools/inspector.html?ws=localhost/devtools/page/${id}`,
+  }));
+}
+
 const hostKey = generateKeyPairSync('rsa', {
   modulusLength: 2048,
   publicKeyEncoding: { type: 'pkcs1', format: 'pem' },
@@ -47,6 +56,14 @@ const hostKey = generateKeyPairSync('rsa', {
 new Server({ hostKeys: [hostKey] }, client => {
   client.on('authentication', context => context.accept());
   client.on('error', () => {});
+  client.on('tcpip', accept => {
+    const stream = accept();
+    stream.once('data', request => {
+      const found = request.toString().split(' ')[1] === '/json/list';
+      const body = found ? JSON.stringify(inspectablePages()) : '';
+      stream.end(`HTTP/1.1 ${found ? '200 OK' : '404 Not Found'}\r\nContent-Length: ${Buffer.byteLength(body)}\r\nConnection: close\r\n\r\n${body}`);
+    });
+  });
   client.on('ready', () => client.on('session', accept => {
     accept().on('exec', (acceptExec, reject, info) => {
       const stream = acceptExec();

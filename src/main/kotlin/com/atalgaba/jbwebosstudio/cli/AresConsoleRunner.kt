@@ -23,8 +23,15 @@ internal object AresConsoleRunner {
      * Must be called on the EDT.
      *
      * @param outputDirectory folder the command writes to; it is refreshed once the command ends
+     * @param outputListener gets what the command prints, for commands whose output the IDE acts on
      */
-    fun run(project: Project, title: @Nls String, commandLine: GeneralCommandLine, outputDirectory: Path?) {
+    fun run(
+        project: Project,
+        title: @Nls String,
+        commandLine: GeneralCommandLine,
+        outputDirectory: Path?,
+        outputListener: ProcessListener? = null,
+    ) {
         val processHandler = try {
             ColoredProcessHandler(commandLine)
         } catch (e: ExecutionException) {
@@ -36,40 +43,40 @@ internal object AresConsoleRunner {
             )
             return
         }
-        val stoppedByUser = AtomicBoolean(false)
         ProcessTerminatedListener.attach(processHandler)
-        processHandler.addProcessListener(CompletionListener(project, title, outputDirectory, stoppedByUser))
+        processHandler.addProcessListener(ConsoleCommandCompletionListener(project, title, outputDirectory))
+        outputListener?.let(processHandler::addProcessListener)
 
         RunContentExecutor(project, processHandler)
             .withTitle(title)
             .withActivateToolWindow(true)
             .withFocusToolWindow(false)
-            .withStop(
-                {
-                    stoppedByUser.set(true)
-                    processHandler.destroyProcess()
-                },
-                { !processHandler.isProcessTerminated },
-            )
+            .withStop(processHandler::destroyProcess) { !processHandler.isProcessTerminated }
             .run()
     }
+}
 
-    private class CompletionListener(
-        private val project: Project,
-        private val title: @Nls String,
-        private val outputDirectory: Path?,
-        private val stoppedByUser: AtomicBoolean,
-    ) : ProcessListener {
+/** Refreshes what a finished console command wrote and reports it when it failed by itself. */
+internal class ConsoleCommandCompletionListener(
+    private val project: Project,
+    private val title: @Nls String,
+    private val outputDirectory: Path?,
+) : ProcessListener {
+    private val stoppedFromIde = AtomicBoolean(false)
 
-        override fun processTerminated(event: ProcessEvent) {
-            outputDirectory?.let { VfsUtil.markDirtyAndRefresh(true, true, true, it.toFile()) }
-            if (event.exitCode != 0 && !stoppedByUser.get()) {
-                WebOSNotifier.error(
-                    project,
-                    WebOSStudioBundle.message("notification.command.failed.title", title),
-                    WebOSStudioBundle.message("notification.command.failed.content", event.exitCode),
-                )
-            }
+    /** The IDE ends the command when the user presses Stop, closes its tab or closes the project. */
+    override fun processWillTerminate(event: ProcessEvent, willBeDestroyed: Boolean) {
+        if (willBeDestroyed) stoppedFromIde.set(true)
+    }
+
+    override fun processTerminated(event: ProcessEvent) {
+        outputDirectory?.let { VfsUtil.markDirtyAndRefresh(true, true, true, it.toFile()) }
+        if (event.exitCode != 0 && !stoppedFromIde.get()) {
+            WebOSNotifier.error(
+                project,
+                WebOSStudioBundle.message("notification.command.failed.title", title),
+                WebOSStudioBundle.message("notification.command.failed.content", event.exitCode),
+            )
         }
     }
 }
