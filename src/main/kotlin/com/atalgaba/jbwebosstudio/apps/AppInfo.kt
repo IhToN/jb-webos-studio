@@ -8,7 +8,7 @@ import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
 
-/** The parts of an app's `appinfo.json` that webOS Studio needs. */
+/** The parts of an app's `appinfo.json` that BigScreen Studio needs. */
 @Serializable
 internal data class AppInfo(
     val id: String,

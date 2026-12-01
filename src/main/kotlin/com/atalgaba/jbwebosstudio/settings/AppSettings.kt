@@ -9,7 +9,7 @@ import com.intellij.openapi.components.Storage
 import com.intellij.openapi.components.service
 
 /**
- * Application-level webOS Studio settings.
+ * Application-level BigScreen Studio settings.
  *
  * Both values are paths on this machine, so they are not shared through Settings Sync.
  * The state name and option names match the ones used before 0.2.0 to keep existing settings.

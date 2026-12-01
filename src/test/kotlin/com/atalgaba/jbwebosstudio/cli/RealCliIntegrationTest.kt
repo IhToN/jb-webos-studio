@@ -34,7 +34,7 @@ import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
 
 /**
- * Runs the commands webOS Studio builds against a real `@webos-tools/cli`.
+ * Runs the commands the plugin builds against a real `@webos-tools/cli`.
  *
  * Skipped unless the `WEBOS_CLI_DIR` environment variable points at an installed package and Node.js is on the
  * `PATH`. The CLI gets a temporary home folder, so the device list of the machine is not read or changed.

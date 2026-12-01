@@ -1,6 +1,6 @@
 package com.atalgaba.jbwebosstudio.cli
 
-/** The `@webos-tools/cli` commands webOS Studio runs. */
+/** The `@webos-tools/cli` commands BigScreen Studio runs. */
 internal enum class AresCommand(val commandName: String) {
     GENERATE("ares-generate"),
     PACKAGE("ares-package"),

@@ -100,7 +100,7 @@ class WebOSProjectGeneratorTest : BasePlatformTestCase() {
         WebOSProjectGenerator().generateProject(project, projectFolder, WebOSProjectSettings(), module)
 
         assertEquals(1, notifications.size)
-        assertTrue(notifications.single().content, notifications.single().content.contains("Settings | Tools | webOS Studio"))
+        assertTrue(notifications.single().content, notifications.single().content.contains("Settings | Tools | BigScreen Studio"))
     }
 
     /** The generator opens `appinfo.json` once the IDE is idle; its editor must be released before the test ends. */
