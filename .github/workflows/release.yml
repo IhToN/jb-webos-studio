@@ -30,6 +30,11 @@ jobs:
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # The changelog action runs git as root inside a container, which leaves root-owned folders in .git.
+      # Without this, the "Create Pull Request" step cannot create its branch.
+      - name: Restore Ownership of the Git Folder
+        run: sudo chown -R "$(id -u):$(id -g)" .git
+
       # Set up Java environment for the next steps
       - name: Setup Java
         uses: actions/setup-java@v5
