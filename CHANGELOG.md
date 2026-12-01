@@ -7,9 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Unreleased changes
 
 ### Continuous Integration
+- list dependency updates in the release notes [`fab0741`](https://github.com/IhToN/jb-webos-studio/commit/fab0741)
+- list only features and fixes in the release notes [`19bd6eb`](https://github.com/IhToN/jb-webos-studio/commit/19bd6eb)
 - let the release workflow create its changelog branch [`55e4359`](https://github.com/IhToN/jb-webos-studio/commit/55e4359)
 
+### Documentation
+- update changelog - 0.2.0 [`8fde12b`](https://github.com/IhToN/jb-webos-studio/commit/8fde12b)
+
+### Build
+- bump the version to 0.2.1 [`5e4b310`](https://github.com/IhToN/jb-webos-studio/commit/5e4b310)
+
 ### Other
+- Merge pull request #101 from IhToN/ci/user-facing-release-notes [`cdafdef`](https://github.com/IhToN/jb-webos-studio/commit/cdafdef)
 - Merge pull request #100 from IhToN/ci/release-changelog-pr [`51a73e4`](https://github.com/IhToN/jb-webos-studio/commit/51a73e4)
 
 ## v0.2.0 (2026-12-01)
