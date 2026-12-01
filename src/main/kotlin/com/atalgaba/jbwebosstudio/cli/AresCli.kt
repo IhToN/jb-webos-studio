@@ -31,7 +31,7 @@ internal class AresCli {
     /**
      * Runs [command] to completion and returns what it printed. Blocks, so call it from a background thread.
      *
-     * @param input text written to the command's standard input, for the commands that ask a question
+     * @param prompt a question the command asks on its output, and the answer to type when it does
      * @param indicator lets the user cancel the command; without one it runs until it ends or times out
      * @throws ExecutionException when the command cannot be started, times out or exits with an error
      */
@@ -39,11 +39,11 @@ internal class AresCli {
     fun execute(
         command: AresCommand,
         arguments: List<String>,
-        input: String? = null,
+        prompt: AresPrompt? = null,
         indicator: ProgressIndicator? = null,
     ): ProcessOutput {
         val processHandler = CapturingProcessHandler(commandLine(command, arguments))
-        processHandler.processInput.use { stdin -> input?.let { stdin.write(it.toByteArray(Charsets.UTF_8)) } }
+        prompt?.answerOn(processHandler)
         val output = when (indicator) {
             null -> processHandler.runProcess(TIMEOUT_MS)
             else -> processHandler.runProcessWithProgressIndicator(indicator, TIMEOUT_MS)

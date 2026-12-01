@@ -3,6 +3,7 @@ package com.atalgaba.jbwebosstudio.devices
 import com.atalgaba.jbwebosstudio.cli.AresCli
 import com.atalgaba.jbwebosstudio.cli.AresCliConfigurationException
 import com.atalgaba.jbwebosstudio.cli.AresCommand
+import com.atalgaba.jbwebosstudio.cli.AresPrompt
 import com.intellij.execution.ExecutionException
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.components.service
@@ -50,7 +51,11 @@ internal class DeviceManager {
      */
     @Throws(AresCliConfigurationException::class, ExecutionException::class)
     fun fetchKey(deviceName: String, passphrase: String) {
-        AresCli.getInstance().execute(AresCommand.NOVACOM, listOf("--device", deviceName, "--getkey"), input = passphrase + "\n")
+        AresCli.getInstance().execute(
+            AresCommand.NOVACOM,
+            listOf("--device", deviceName, "--getkey"),
+            prompt = AresPrompt(PASSPHRASE_QUESTION, passphrase),
+        )
     }
 
     private fun setupDevice(arguments: List<String>) {
@@ -58,6 +63,9 @@ internal class DeviceManager {
     }
 
     companion object {
+        /** What `ares-novacom --getkey` prints once it has downloaded the key and waits for the passphrase. */
+        private const val PASSPHRASE_QUESTION = "input passphrase:"
+
         fun getInstance(): DeviceManager = service()
     }
 }
