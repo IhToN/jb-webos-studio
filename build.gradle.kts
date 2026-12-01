@@ -130,7 +130,15 @@ intellijPlatform {
 
     pluginVerification {
         ides {
-            recommended()
+            // Every recommended IDE means downloading about ten of them, which takes most of the time of the check.
+            // Pull requests are verified against the oldest supported IDE, which the plugin is built with, and the
+            // newest one; the build of the main branch passes -PverifyAllIdes to verify against all of them.
+            if (providers.gradleProperty("verifyAllIdes").isPresent) {
+                recommended()
+            } else {
+                current()
+                latest { }
+            }
         }
     }
 }
