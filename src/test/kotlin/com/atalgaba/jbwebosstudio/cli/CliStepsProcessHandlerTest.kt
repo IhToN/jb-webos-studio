@@ -10,7 +10,7 @@ import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import java.util.Collections
 
 /** Runs small scripts with the Node.js found on this machine; the tests are skipped when there is none. */
-class AresStepsProcessHandlerTest : BasePlatformTestCase() {
+class CliStepsProcessHandlerTest : BasePlatformTestCase() {
     private val nodePath: String? = PathEnvironmentVariableUtil.findInPath("node")?.absolutePath
 
     fun `test runs every step in order`() {
@@ -31,7 +31,7 @@ class AresStepsProcessHandlerTest : BasePlatformTestCase() {
 
     fun `test reports a step that cannot be started`() {
         if (nodePath == null) return
-        val unstartable = AresStep("Install") { throw ExecutionException("No package was created") }
+        val unstartable = CliStep("Install") { throw ExecutionException("No package was created") }
 
         val result = run(unstartable, nodeStep("Launch", "console.log('launched')"))
 
@@ -42,11 +42,11 @@ class AresStepsProcessHandlerTest : BasePlatformTestCase() {
     fun `test creates a command line only when its step starts`() {
         if (nodePath == null) return
         val created = Collections.synchronizedList(mutableListOf<String>())
-        val first = AresStep("First") {
+        val first = CliStep("First") {
             created += "first"
             nodeCommandLine("process.exit(1)")
         }
-        val second = AresStep("Second") {
+        val second = CliStep("Second") {
             created += "second"
             nodeCommandLine("")
         }
@@ -56,13 +56,13 @@ class AresStepsProcessHandlerTest : BasePlatformTestCase() {
         assertEquals(listOf("first"), created)
     }
 
-    private fun nodeStep(title: String, script: String) = AresStep(title) { nodeCommandLine(script) }
+    private fun nodeStep(title: String, script: String) = CliStep(title) { nodeCommandLine(script) }
 
     private fun nodeCommandLine(script: String) = GeneralCommandLine(nodePath!!, "-e", script)
 
-    private fun run(vararg steps: AresStep): Result {
+    private fun run(vararg steps: CliStep): Result {
         val lines = Collections.synchronizedList(mutableListOf<String>())
-        val handler = AresStepsProcessHandler(steps.toList())
+        val handler = CliStepsProcessHandler(steps.toList())
         handler.addProcessListener(object : ProcessListener {
             override fun onTextAvailable(event: ProcessEvent, outputType: Key<*>) {
                 event.text.lines().filter { it.isNotBlank() }.forEach { lines += it.trim() }

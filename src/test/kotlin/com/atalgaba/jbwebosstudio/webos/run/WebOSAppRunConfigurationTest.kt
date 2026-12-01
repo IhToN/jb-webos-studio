@@ -4,9 +4,9 @@ import com.intellij.execution.RunManager
 import com.intellij.execution.actions.ConfigurationContext
 import com.intellij.execution.configurations.RuntimeConfigurationError
 import com.intellij.execution.configurations.runConfigurationType
+import com.intellij.openapi.project.DumbService
 import com.intellij.openapi.util.JDOMUtil
 import com.intellij.psi.PsiElement
-import com.intellij.openapi.project.DumbService
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import org.jdom.Element
 import java.nio.file.Files

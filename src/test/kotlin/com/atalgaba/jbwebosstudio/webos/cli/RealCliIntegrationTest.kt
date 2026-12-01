@@ -1,6 +1,6 @@
 package com.atalgaba.jbwebosstudio.webos.cli
 
-import com.atalgaba.jbwebosstudio.cli.AresPrompt
+import com.atalgaba.jbwebosstudio.cli.CliPrompt
 import com.atalgaba.jbwebosstudio.webos.actions.AppProperties
 import com.atalgaba.jbwebosstudio.webos.apps.AppInfo
 import com.atalgaba.jbwebosstudio.webos.apps.AppPackages
@@ -271,7 +271,7 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
     private fun generate(appDirectory: Path, properties: AppProperties): ProcessOutput =
         run(AresCommand.GENERATE, properties.toArguments() + appDirectory.toString())
 
-    private fun run(command: AresCommand, arguments: List<String>, prompt: AresPrompt? = null): ProcessOutput {
+    private fun run(command: AresCommand, arguments: List<String>, prompt: CliPrompt? = null): ProcessOutput {
         val commandLine = AresCli.getInstance().commandLine(command, arguments, workspace)
             .withEnvironment(mapOf("HOME" to cliHome.toString(), "APPDATA" to cliHome.toString()))
         val processHandler = CapturingProcessHandler(commandLine)
