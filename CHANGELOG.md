@@ -6,7 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased changes
 
+### Continuous Integration
+- shorten the pull request checks [`0d14131`](https://github.com/IhToN/jb-webos-studio/commit/0d14131)
+
 ### Documentation
+- update changelog - 0.2.2 [`49aaa93`](https://github.com/IhToN/jb-webos-studio/commit/49aaa93)
 - describe where platform code lives [`d733d95`](https://github.com/IhToN/jb-webos-studio/commit/d733d95)
 - update changelog - 0.2.1 [`0510932`](https://github.com/IhToN/jb-webos-studio/commit/0510932)
 - update changelog - v0.2.1 [`e920c9b`](https://github.com/IhToN/jb-webos-studio/commit/e920c9b)
@@ -17,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - move the webOS tests next to the code they cover [`aa0bda9`](https://github.com/IhToN/jb-webos-studio/commit/aa0bda9)
 
 ### Build
+- verify the plugin against two ides unless asked for all [`b5b6d36`](https://github.com/IhToN/jb-webos-studio/commit/b5b6d36)
 - bump the version to 0.2.2 [`9529500`](https://github.com/IhToN/jb-webos-studio/commit/9529500)
 
 ### Refactor
@@ -25,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - move the webOS code into its own package [`3ba2d3c`](https://github.com/IhToN/jb-webos-studio/commit/3ba2d3c)
 
 ### Other
+- Merge pull request #105 from IhToN/ci/faster-checks [`e74ecd4`](https://github.com/IhToN/jb-webos-studio/commit/e74ecd4)
 - Merge pull request #104 from IhToN/refactor/platforms [`35001d3`](https://github.com/IhToN/jb-webos-studio/commit/35001d3)
 - Merge pull request #103 from IhToN/changelog-update-v0.2.1 [`818030a`](https://github.com/IhToN/jb-webos-studio/commit/818030a)
 
