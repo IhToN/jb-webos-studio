@@ -14,12 +14,15 @@ import com.atalgaba.jbwebosstudio.devices.DeviceListParser
 import com.atalgaba.jbwebosstudio.devices.DeviceSettings
 import com.atalgaba.jbwebosstudio.inspect.InspectorUrlListener
 import com.atalgaba.jbwebosstudio.inspect.WebInspector
+import com.atalgaba.jbwebosstudio.project.WebOSProjectGenerator
+import com.atalgaba.jbwebosstudio.project.WebOSProjectSettings
 import com.atalgaba.jbwebosstudio.settings.AppSettings
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.process.CapturingProcessHandler
 import com.intellij.execution.process.OSProcessHandler
 import com.intellij.execution.process.ProcessOutput
+import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import com.sun.net.httpserver.HttpServer
 import java.io.IOException
@@ -69,6 +72,22 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
 
         assertEquals(output.stderr, 0, output.exitCode)
         assertEquals(AppInfo("com.domain.app", "1.2.0"), AppInfo.read(appDirectory))
+    }
+
+    fun `test creates a project in the folder the wizard made and keeps its other files`() {
+        if (!cliAvailable) return
+        val projectFolder = Files.createDirectories(workspace.resolve("my tv app/.idea")).parent
+        Files.writeString(projectFolder.resolve(".idea/workspace.xml"), "<project/>")
+        val baseDir = LocalFileSystem.getInstance().refreshAndFindFileByNioFile(projectFolder)!!
+
+        val output = run(
+            AresCommand.GENERATE,
+            WebOSProjectGenerator.arguments(baseDir, WebOSProjectSettings("com.acme.tv", "Acme TV", "2.0.1")),
+        )
+
+        assertSucceeds(output)
+        assertEquals(AppInfo("com.acme.tv", "2.0.1"), AppInfo.read(projectFolder))
+        assertEquals("<project/>", Files.readString(projectFolder.resolve(".idea/workspace.xml")))
     }
 
     fun `test packages an app under the name the run configuration looks for`() {

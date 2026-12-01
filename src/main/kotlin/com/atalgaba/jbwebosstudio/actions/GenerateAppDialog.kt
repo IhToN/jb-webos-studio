@@ -13,9 +13,9 @@ import com.intellij.ui.dsl.builder.panel
 /** Asks for the properties of a new app created inside [parentDirectory]. */
 internal class GenerateAppDialog(project: Project, private val parentDirectory: VirtualFile) : DialogWrapper(project) {
     private var directoryName = DEFAULT_DIRECTORY_NAME
-    private var id = DEFAULT_ID
-    private var appTitle = DEFAULT_TITLE
-    private var version = DEFAULT_VERSION
+    private var id = AppProperties.DEFAULT_ID
+    private var appTitle = AppProperties.DEFAULT_TITLE
+    private var version = AppProperties.DEFAULT_VERSION
 
     val properties: AppProperties
         get() = AppProperties(directoryName.trim(), id.trim(), appTitle.trim(), version.trim())
@@ -73,8 +73,5 @@ internal class GenerateAppDialog(project: Project, private val parentDirectory: 
 
     private companion object {
         const val DEFAULT_DIRECTORY_NAME = "app"
-        const val DEFAULT_ID = "com.domain.app"
-        const val DEFAULT_TITLE = "New App"
-        const val DEFAULT_VERSION = "1.0.0"
     }
 }
