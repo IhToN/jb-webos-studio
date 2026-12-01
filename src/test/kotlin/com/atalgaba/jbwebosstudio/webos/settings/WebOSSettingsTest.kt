@@ -1,15 +1,15 @@
 package com.atalgaba.jbwebosstudio.webos.settings
 
-import com.atalgaba.jbwebosstudio.settings.AppSettingsConfigurable
+import com.atalgaba.jbwebosstudio.settings.PluginSettingsConfigurable
 import com.intellij.openapi.util.JDOMUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import com.intellij.util.xmlb.XmlSerializer
 
-class AppSettingsTest : BasePlatformTestCase() {
+class WebOSSettingsTest : BasePlatformTestCase() {
 
     override fun tearDown() {
         try {
-            AppSettings.getInstance().loadState(AppSettings.State())
+            WebOSSettings.getInstance().loadState(WebOSSettings.State())
         } finally {
             super.tearDown()
         }
@@ -25,14 +25,14 @@ class AppSettingsTest : BasePlatformTestCase() {
             """.trimIndent()
         )
 
-        val state = XmlSerializer.deserialize(saved, AppSettings.State::class.java)
+        val state = XmlSerializer.deserialize(saved, WebOSSettings.State::class.java)
 
         assertEquals("/opt/webos-cli", state.aresCliPath)
         assertEquals("/usr/bin/node", state.nodeExePath)
     }
 
     fun `test blank paths are stored as not set`() {
-        val settings = AppSettings.getInstance()
+        val settings = WebOSSettings.getInstance()
 
         settings.cliPath = "   "
         settings.nodeInterpreterRefName = ""
@@ -42,9 +42,9 @@ class AppSettingsTest : BasePlatformTestCase() {
     }
 
     fun `test settings page shows and applies the CLI folder`() {
-        val settings = AppSettings.getInstance()
+        val settings = WebOSSettings.getInstance()
         settings.cliPath = "/opt/webos-cli"
-        val configurable = AppSettingsConfigurable()
+        val configurable = PluginSettingsConfigurable()
         try {
             configurable.createComponent()
             configurable.reset()

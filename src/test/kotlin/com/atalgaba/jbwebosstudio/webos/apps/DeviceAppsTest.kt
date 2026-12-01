@@ -2,7 +2,7 @@ package com.atalgaba.jbwebosstudio.webos.apps
 
 import com.atalgaba.jbwebosstudio.webos.cli.AresCliDirectory
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
-import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
+import com.atalgaba.jbwebosstudio.webos.settings.WebOSSettings
 import com.intellij.execution.ExecutionException
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
@@ -25,13 +25,13 @@ class DeviceAppsTest : BasePlatformTestCase() {
         argumentsFile = cliPath.resolve("arguments.json")
         Files.createDirectories(cliPath.resolve("bin"))
         AresCommand.entries.forEach { Files.writeString(AresCliDirectory(cliPath).script(it), "") }
-        AppSettings.getInstance().nodeInterpreterRefName = nodePath
-        AppSettings.getInstance().cliPath = cliPath.toString()
+        WebOSSettings.getInstance().nodeInterpreterRefName = nodePath
+        WebOSSettings.getInstance().cliPath = cliPath.toString()
     }
 
     override fun tearDown() {
         try {
-            AppSettings.getInstance().loadState(AppSettings.State())
+            WebOSSettings.getInstance().loadState(WebOSSettings.State())
         } finally {
             super.tearDown()
         }

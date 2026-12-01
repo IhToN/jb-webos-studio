@@ -4,7 +4,7 @@ import com.atalgaba.jbwebosstudio.webos.cli.AresCliDirectory
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
 import com.atalgaba.jbwebosstudio.webos.run.WebOSAppConfigurationType
 import com.atalgaba.jbwebosstudio.webos.run.WebOSAppRunConfiguration
-import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
+import com.atalgaba.jbwebosstudio.webos.settings.WebOSSettings
 import com.intellij.execution.RunManager
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.configurations.runConfigurationType
@@ -47,7 +47,7 @@ class WebOSProjectGeneratorTest : BasePlatformTestCase() {
             closeOpenedFiles()
             val runManager = RunManager.getInstance(project)
             runManager.allSettings.forEach(runManager::removeConfiguration)
-            AppSettings.getInstance().loadState(AppSettings.State())
+            WebOSSettings.getInstance().loadState(WebOSSettings.State())
         } finally {
             super.tearDown()
         }
@@ -115,8 +115,8 @@ class WebOSProjectGeneratorTest : BasePlatformTestCase() {
         Files.createDirectories(cliPath.resolve("bin"))
         AresCommand.entries.forEach { Files.writeString(AresCliDirectory(cliPath).script(it), "") }
         Files.writeString(AresCliDirectory(cliPath).script(AresCommand.GENERATE), generateScript)
-        AppSettings.getInstance().nodeInterpreterRefName = nodePath
-        AppSettings.getInstance().cliPath = cliPath.toString()
+        WebOSSettings.getInstance().nodeInterpreterRefName = nodePath
+        WebOSSettings.getInstance().cliPath = cliPath.toString()
     }
 
     private companion object {

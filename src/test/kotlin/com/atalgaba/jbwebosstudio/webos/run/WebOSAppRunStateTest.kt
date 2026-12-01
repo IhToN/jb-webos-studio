@@ -2,7 +2,7 @@ package com.atalgaba.jbwebosstudio.webos.run
 
 import com.atalgaba.jbwebosstudio.webos.cli.AresCliDirectory
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
-import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
+import com.atalgaba.jbwebosstudio.webos.settings.WebOSSettings
 import com.intellij.execution.RunManager
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.configurations.runConfigurationType
@@ -33,12 +33,12 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
         workspace = Files.createTempDirectory("workspace").toRealPath()
         appDirectory = Files.createDirectories(workspace.resolve("first-app"))
         Files.writeString(appDirectory.resolve("appinfo.json"), """{"id": "com.domain.app", "version": "1.0.0"}""")
-        AppSettings.getInstance().nodeInterpreterRefName = nodePath
+        WebOSSettings.getInstance().nodeInterpreterRefName = nodePath
     }
 
     override fun tearDown() {
         try {
-            AppSettings.getInstance().loadState(AppSettings.State())
+            WebOSSettings.getInstance().loadState(WebOSSettings.State())
         } finally {
             super.tearDown()
         }
@@ -148,7 +148,7 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
             val script = if (command == AresCommand.PACKAGE) printCommand + packageScript else printCommand
             Files.writeString(directory.script(command), script)
         }
-        AppSettings.getInstance().cliPath = cliPath.toString()
+        WebOSSettings.getInstance().cliPath = cliPath.toString()
     }
 
     private fun run(

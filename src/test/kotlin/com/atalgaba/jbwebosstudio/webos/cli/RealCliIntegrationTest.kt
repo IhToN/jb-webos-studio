@@ -17,7 +17,7 @@ import com.atalgaba.jbwebosstudio.webos.inspect.InspectorUrlListener
 import com.atalgaba.jbwebosstudio.webos.inspect.WebInspector
 import com.atalgaba.jbwebosstudio.webos.project.WebOSProjectGenerator
 import com.atalgaba.jbwebosstudio.webos.project.WebOSProjectSettings
-import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
+import com.atalgaba.jbwebosstudio.webos.settings.WebOSSettings
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.process.CapturingProcessHandler
@@ -51,15 +51,15 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
         val node = PathEnvironmentVariableUtil.findInPath("node")
         cliAvailable = cliDirectory != null && node != null
         if (!cliAvailable) return
-        AppSettings.getInstance().cliPath = cliDirectory
-        AppSettings.getInstance().nodeInterpreterRefName = node!!.absolutePath
+        WebOSSettings.getInstance().cliPath = cliDirectory
+        WebOSSettings.getInstance().nodeInterpreterRefName = node!!.absolutePath
         cliHome = Files.createTempDirectory("cli-home")
         workspace = Files.createTempDirectory("work space").toRealPath()
     }
 
     override fun tearDown() {
         try {
-            AppSettings.getInstance().loadState(AppSettings.State())
+            WebOSSettings.getInstance().loadState(WebOSSettings.State())
         } finally {
             super.tearDown()
         }
@@ -250,9 +250,9 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
         javaClass.getResourceAsStream("/stand-in-tv.js")!!.use { Files.write(script, it.readAllBytes()) }
         val port = ServerSocket(0).use { it.localPort }
         val tv = GeneralCommandLine(
-            AppSettings.getInstance().nodeInterpreterRefName,
+            WebOSSettings.getInstance().nodeInterpreterRefName,
             script.toString(),
-            AppSettings.getInstance().cliPath,
+            WebOSSettings.getInstance().cliPath,
             port.toString(),
         ).createProcess()
         assertEquals("ready", tv.inputStream.bufferedReader().readLine())
