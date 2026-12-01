@@ -11,9 +11,11 @@ import com.intellij.execution.configurations.runConfigurationType
 import com.intellij.notification.Notification
 import com.intellij.notification.Notifications
 import com.intellij.openapi.extensions.ExtensionPointName
+import com.intellij.openapi.fileEditor.FileEditorManager
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.platform.DirectoryProjectGenerator
+import com.intellij.testFramework.PlatformTestUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import java.nio.file.Files
 
@@ -42,6 +44,7 @@ class WebOSProjectGeneratorTest : BasePlatformTestCase() {
 
     override fun tearDown() {
         try {
+            closeOpenedFiles()
             val runManager = RunManager.getInstance(project)
             runManager.allSettings.forEach(runManager::removeConfiguration)
             AppSettings.getInstance().loadState(AppSettings.State())
@@ -79,6 +82,8 @@ class WebOSProjectGeneratorTest : BasePlatformTestCase() {
         assertEquals("my tv app", configuration.name)
         assertEquals(projectFolder.path, configuration.appDirectory)
         assertEquals(0, notifications.size)
+        PlatformTestUtil.dispatchAllEventsInIdeEventQueue()
+        assertEquals(listOf("appinfo.json"), FileEditorManager.getInstance(project).openFiles.map { it.name })
     }
 
     fun `test says why the app could not be created`() {
@@ -96,6 +101,13 @@ class WebOSProjectGeneratorTest : BasePlatformTestCase() {
 
         assertEquals(1, notifications.size)
         assertTrue(notifications.single().content, notifications.single().content.contains("Settings | Tools | webOS Studio"))
+    }
+
+    /** The generator opens `appinfo.json` once the IDE is idle; its editor must be released before the test ends. */
+    private fun closeOpenedFiles() {
+        PlatformTestUtil.dispatchAllEventsInIdeEventQueue()
+        val editors = FileEditorManager.getInstance(project)
+        editors.openFiles.forEach(editors::closeFile)
     }
 
     private fun useFakeCli(generateScript: String) {
