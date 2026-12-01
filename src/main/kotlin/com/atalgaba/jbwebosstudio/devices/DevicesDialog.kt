@@ -30,6 +30,8 @@ import javax.swing.ListSelectionModel
  *
  * Every change is applied by the CLI right away, so the dialog only has a Close button.
  */
+// The titles start with the product name, which begins with a lowercase letter.
+@Suppress("DialogTitleCapitalization")
 internal class DevicesDialog(project: Project) : DialogWrapper(project) {
     private val model = ListTableModel<Device>(
         column("dialog.devices.column.name") { if (it.default) WebOSStudioBundle.message("popup.choose.device.default", it.name) else it.name },
