@@ -1,5 +1,7 @@
 package com.atalgaba.jbwebosstudio.actions
 
+import com.intellij.util.PathUtil
+
 /** The values `ares-generate` needs to create an app without asking questions. */
 internal data class AppProperties(
     val directoryName: String,
@@ -14,6 +16,10 @@ internal data class AppProperties(
     companion object {
         private val APP_ID = Regex("[a-z0-9][a-z0-9+.-]*")
         private val VERSION = Regex("\\d+\\.\\d+\\.\\d+")
+
+        /** A single path segment the file system accepts; spaces are fine, as the CLI gets the path as one argument. */
+        fun isValidDirectoryName(name: String): Boolean =
+            name.isNotBlank() && name != "." && name != ".." && PathUtil.isValidFileName(name)
 
         /** webOS app IDs are reverse-domain style: lowercase letters, digits, `+`, `-` and `.`. */
         fun isValidId(id: String): Boolean = APP_ID.matches(id)
