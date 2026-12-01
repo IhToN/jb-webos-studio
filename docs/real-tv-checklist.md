@@ -41,6 +41,12 @@ answers. Go through this list on a TV in Developer Mode before publishing a rele
 - [ ] Stopping the run, or closing its tab, ends the session without a failure notification.
 - [ ] **Inspect in Browser** in the apps dialog does the same for an installed app.
 
+## Simulator (no TV needed)
+
+- [ ] A run configuration with **Run on: Simulator**, the webOS TV version and the simulator folder starts the app in
+      the simulator, and the run ends with exit code 0.
+- [ ] With an empty or wrong simulator folder, the run fails with a readable reason.
+
 ## Project view actions
 
 - [ ] **webOS Studio | Create Package (.ipk)** on the app folder creates the package next to it.
