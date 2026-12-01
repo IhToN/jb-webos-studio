@@ -8,8 +8,8 @@ answers. Go through this list on a TV in Developer Mode before publishing a rele
 - [ ] The TV and the computer are on the same network.
 - [ ] The Developer Mode app is installed on the TV, Developer Mode is on, and its session has not expired.
 - [ ] The plugin under test is installed: build it with `./gradlew buildPlugin` and install
-      `build/distributions/webOS Studio-<version>.zip` from disk, or start a test IDE with `./gradlew runIde`.
-- [ ] **Settings | Tools | webOS Studio** has the Node interpreter and the `@webos-tools/cli` folder.
+      `build/distributions/BigScreen Studio-<version>.zip` from disk, or start a test IDE with `./gradlew runIde`.
+- [ ] **Settings | Tools | BigScreen Studio** has the Node interpreter and the `@webos-tools/cli` folder.
 
 ## Devices (Tools | webOS Devices…)
 
@@ -49,8 +49,8 @@ answers. Go through this list on a TV in Developer Mode before publishing a rele
 
 ## Project view actions
 
-- [ ] **webOS Studio | Create Package (.ipk)** on the app folder creates the package next to it.
-- [ ] **webOS Studio | Install Package on Device…** on the package offers the TV and installs it.
+- [ ] **BigScreen Studio | Create Package (.ipk)** on the app folder creates the package next to it.
+- [ ] **BigScreen Studio | Install Package on Device…** on the package offers the TV and installs it.
 
 ## What to note down when something fails
 

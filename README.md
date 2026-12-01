@@ -1,11 +1,11 @@
-# webOS Studio
+# BigScreen Studio
 
 ![Build](https://github.com/IhToN/jb-webos-studio/workflows/Build/badge.svg)
 [![Version](https://img.shields.io/jetbrains/plugin/v/com.atalgaba.jbwebosstudio.svg)](https://plugins.jetbrains.com/plugin/24375-webos-studio/)
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/com.atalgaba.jbwebosstudio.svg)](https://plugins.jetbrains.com/plugin/24375-webos-studio/)
 
 <!-- Plugin description -->
-Build, run and manage webOS TV apps from your JetBrains IDE. webOS Studio drives the
+Build, run and manage smart TV apps from your JetBrains IDE. BigScreen Studio currently supports LG webOS TV: it drives the
 [@webos-tools/cli](https://www.npmjs.com/package/@webos-tools/cli) commands for you, so you do not need a terminal.
 
 - **New Project wizard**: create a webOS app, ready to run.
@@ -15,7 +15,7 @@ Build, run and manage webOS TV apps from your JetBrains IDE. webOS Studio drives
 - **appinfo.json**: completion, documentation and validation.
 - **Project view actions**: create a web app, create a package (.ipk) and install a package on a device.
 
-Requires Node.js and the `@webos-tools/cli` package. Set both in **Settings | Tools | webOS Studio**.
+Requires Node.js and the `@webos-tools/cli` package. Set both in **Settings | Tools | BigScreen Studio**.
 <!-- Plugin description end -->
 
 ## Requirements
@@ -31,11 +31,11 @@ Requires Node.js and the `@webos-tools/cli` package. Set both in **Settings | To
 ## Installation
 
 1. Install the plugin:
-   - from the IDE: <kbd>Settings</kbd> > <kbd>Plugins</kbd> > <kbd>Marketplace</kbd>, search for "webOS Studio" and
+   - from the IDE: <kbd>Settings</kbd> > <kbd>Plugins</kbd> > <kbd>Marketplace</kbd>, search for "BigScreen Studio" and
      press <kbd>Install</kbd>; or
    - from disk: download the [latest release](https://github.com/IhToN/jb-webos-studio/releases/latest) and use
      <kbd>Settings</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install Plugin from Disk…</kbd>.
-2. Open <kbd>Settings</kbd> > <kbd>Tools</kbd> > <kbd>webOS Studio</kbd> and set:
+2. Open <kbd>Settings</kbd> > <kbd>Tools</kbd> > <kbd>BigScreen Studio</kbd> and set:
    - the **Node interpreter**;
    - the **@webos-tools/cli folder**. For a global install it is the folder `npm root -g` prints, followed by
      `/@webos-tools/cli`.
@@ -46,7 +46,7 @@ Requires Node.js and the `@webos-tools/cli` package. Set both in **Settings | To
 
 - **New project**: <kbd>File</kbd> > <kbd>New Project…</kbd> > **webOS App**. Enter the app ID, title and version. The
   project gets a run configuration for the app.
-- **Inside a project**: right-click a folder > <kbd>webOS Studio</kbd> > <kbd>Create Web App…</kbd>.
+- **Inside a project**: right-click a folder > <kbd>BigScreen Studio</kbd> > <kbd>Create Web App…</kbd>.
 
 ### Run an app on a device
 
@@ -84,8 +84,8 @@ From there you can launch, close, inspect or uninstall an app.
 
 ### Package and install by hand
 
-Right-click an app folder > <kbd>webOS Studio</kbd> > <kbd>Create Package (.ipk)</kbd>, then right-click the package >
-<kbd>webOS Studio</kbd> > <kbd>Install Package on Device…</kbd>.
+Right-click an app folder > <kbd>BigScreen Studio</kbd> > <kbd>Create Package (.ipk)</kbd>, then right-click the package >
+<kbd>BigScreen Studio</kbd> > <kbd>Install Package on Device…</kbd>.
 
 ## Development
 
