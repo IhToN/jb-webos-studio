@@ -1,5 +1,6 @@
-package com.atalgaba.jbwebosstudio.settings
+package com.atalgaba.jbwebosstudio.webos.settings
 
+import com.atalgaba.jbwebosstudio.settings.AppSettingsConfigurable
 import com.intellij.openapi.util.JDOMUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import com.intellij.util.xmlb.XmlSerializer

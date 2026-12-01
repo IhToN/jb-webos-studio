@@ -1,10 +1,10 @@
-package com.atalgaba.jbwebosstudio.project
+package com.atalgaba.jbwebosstudio.webos.project
 
-import com.atalgaba.jbwebosstudio.cli.AresCliDirectory
-import com.atalgaba.jbwebosstudio.cli.AresCommand
-import com.atalgaba.jbwebosstudio.run.WebOSAppConfigurationType
-import com.atalgaba.jbwebosstudio.run.WebOSAppRunConfiguration
-import com.atalgaba.jbwebosstudio.settings.AppSettings
+import com.atalgaba.jbwebosstudio.webos.cli.AresCliDirectory
+import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
+import com.atalgaba.jbwebosstudio.webos.run.WebOSAppConfigurationType
+import com.atalgaba.jbwebosstudio.webos.run.WebOSAppRunConfiguration
+import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
 import com.intellij.execution.RunManager
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.configurations.runConfigurationType

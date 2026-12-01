@@ -1,7 +1,7 @@
-package com.atalgaba.jbwebosstudio.cli
+package com.atalgaba.jbwebosstudio.webos.cli
 
-import com.atalgaba.jbwebosstudio.devices.DeviceManager
-import com.atalgaba.jbwebosstudio.settings.AppSettings
+import com.atalgaba.jbwebosstudio.webos.devices.DeviceManager
+import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import java.nio.file.Files

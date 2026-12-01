@@ -1,4 +1,4 @@
-package com.atalgaba.jbwebosstudio.schema
+package com.atalgaba.jbwebosstudio.webos.schema
 
 import com.intellij.lang.annotation.HighlightSeverity
 import com.intellij.testFramework.fixtures.BasePlatformTestCase

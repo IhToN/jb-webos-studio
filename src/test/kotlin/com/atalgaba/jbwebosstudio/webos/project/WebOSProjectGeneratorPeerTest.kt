@@ -1,4 +1,4 @@
-package com.atalgaba.jbwebosstudio.project
+package com.atalgaba.jbwebosstudio.webos.project
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import com.intellij.ui.components.JBTextField

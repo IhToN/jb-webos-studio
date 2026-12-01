@@ -1,4 +1,4 @@
-package com.atalgaba.jbwebosstudio.actions
+package com.atalgaba.jbwebosstudio.webos.actions
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

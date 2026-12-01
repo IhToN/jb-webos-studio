@@ -1,8 +1,8 @@
-package com.atalgaba.jbwebosstudio.apps
+package com.atalgaba.jbwebosstudio.webos.apps
 
-import com.atalgaba.jbwebosstudio.cli.AresCliDirectory
-import com.atalgaba.jbwebosstudio.cli.AresCommand
-import com.atalgaba.jbwebosstudio.settings.AppSettings
+import com.atalgaba.jbwebosstudio.webos.cli.AresCliDirectory
+import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
+import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
 import com.intellij.execution.ExecutionException
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase

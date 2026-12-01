@@ -1,4 +1,4 @@
-package com.atalgaba.jbwebosstudio.run
+package com.atalgaba.jbwebosstudio.webos.run
 
 import com.intellij.execution.RunManager
 import com.intellij.execution.actions.ConfigurationContext

@@ -1,4 +1,4 @@
-package com.atalgaba.jbwebosstudio.inspect
+package com.atalgaba.jbwebosstudio.webos.inspect
 
 import com.intellij.execution.process.NopProcessHandler
 import com.intellij.execution.process.ProcessEvent

@@ -1,4 +1,4 @@
-package com.atalgaba.jbwebosstudio.cli
+package com.atalgaba.jbwebosstudio.webos.cli
 
 import com.intellij.execution.process.ProcessOutput
 import org.junit.Assert.assertEquals

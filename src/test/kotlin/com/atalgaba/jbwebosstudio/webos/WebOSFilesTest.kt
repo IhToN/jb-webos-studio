@@ -1,4 +1,4 @@
-package com.atalgaba.jbwebosstudio
+package com.atalgaba.jbwebosstudio.webos
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 

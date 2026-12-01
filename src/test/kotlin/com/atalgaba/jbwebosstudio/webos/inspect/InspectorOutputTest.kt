@@ -1,4 +1,4 @@
-package com.atalgaba.jbwebosstudio.inspect
+package com.atalgaba.jbwebosstudio.webos.inspect
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
