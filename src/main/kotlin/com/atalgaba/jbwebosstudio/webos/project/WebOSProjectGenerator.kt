@@ -13,7 +13,7 @@ import com.intellij.execution.RunManager
 import com.intellij.execution.configurations.runConfigurationType
 import com.intellij.ide.util.projectWizard.WebProjectTemplate
 import com.intellij.openapi.application.ApplicationManager
-import com.intellij.openapi.fileEditor.FileEditorManager
+import com.intellij.openapi.fileEditor.OpenFileDescriptor
 import com.intellij.openapi.module.Module
 import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.project.Project
@@ -75,7 +75,7 @@ internal class WebOSProjectGenerator : WebProjectTemplate<WebOSProjectSettings>(
     private fun openAppInfo(project: Project, baseDir: VirtualFile) {
         val appInfo = baseDir.findChild(WebOSFiles.APP_INFO_FILE_NAME) ?: return
         ApplicationManager.getApplication().invokeLater(
-            { FileEditorManager.getInstance(project).openFile(appInfo, true) },
+            { OpenFileDescriptor(project, appInfo).navigate(true) },
             project.disposed,
         )
     }
