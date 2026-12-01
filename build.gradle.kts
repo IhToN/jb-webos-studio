@@ -58,6 +58,11 @@ dependencies {
     }
 }
 
+// The changelog sections shown to users as the plugin's "What's New" text. The generated changelog also has sections
+// for tests, builds, refactorings and merge commits, which say nothing to them. The release notes on GitHub keep the
+// same sections, see .github/scripts/release-notes.awk.
+val userFacingSections = setOf("Feature", "Bug Fixes", "Performance")
+
 // Configure IntelliJ Platform Gradle Plugin - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-extension.html
 intellijPlatform {
     pluginConfiguration {
@@ -81,8 +86,16 @@ intellijPlatform {
         // Get the latest available change notes from the changelog file
         changeNotes = properties("pluginVersion").map { pluginVersion ->
             with(changelog) {
+                val item = getOrNull(pluginVersion) ?: getUnreleased()
                 renderItem(
-                    (getOrNull(pluginVersion) ?: getUnreleased())
+                    item
+                        .copy(
+                            item.version,
+                            item.header,
+                            item.summary,
+                            item.isUnreleased,
+                            item.sections.filterKeys { it in userFacingSections },
+                        )
                         .withHeader(false)
                         .withEmptySections(false),
                     Changelog.OutputType.HTML,
