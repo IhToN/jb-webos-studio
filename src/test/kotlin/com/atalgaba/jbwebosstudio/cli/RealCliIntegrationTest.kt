@@ -9,7 +9,6 @@ import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.process.CapturingProcessHandler
 import com.intellij.execution.process.ProcessOutput
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
-import org.junit.Assume.assumeNotNull
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -22,12 +21,14 @@ import java.nio.file.Path
 class RealCliIntegrationTest : BasePlatformTestCase() {
     private lateinit var cliHome: Path
     private lateinit var workspace: Path
+    private var cliAvailable = false
 
     override fun setUp() {
         super.setUp()
         val cliDirectory = System.getenv("WEBOS_CLI_DIR")
         val node = PathEnvironmentVariableUtil.findInPath("node")
-        assumeNotNull(cliDirectory, node)
+        cliAvailable = cliDirectory != null && node != null
+        if (!cliAvailable) return
         AppSettings.getInstance().cliPath = cliDirectory
         AppSettings.getInstance().nodeInterpreterRefName = node!!.absolutePath
         cliHome = Files.createTempDirectory("cli-home")
@@ -43,6 +44,7 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
     }
 
     fun `test creates an app from the dialog properties in a folder with spaces`() {
+        if (!cliAvailable) return
         val appDirectory = workspace.resolve("first app")
 
         val output = generate(appDirectory, AppProperties("first app", "com.domain.app", "First App", "1.2.0"))
@@ -52,6 +54,7 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
     }
 
     fun `test packages an app under the name the run configuration looks for`() {
+        if (!cliAvailable) return
         val appDirectory = workspace.resolve("app")
         generate(appDirectory, AppProperties("app", "com.domain.app", "First App", "1.2.0"))
 
@@ -65,6 +68,7 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
     }
 
     fun `test lists devices in the format the parser reads`() {
+        if (!cliAvailable) return
         val output = run(AresCommand.SETUP_DEVICE, listOf("--listfull"))
 
         assertEquals(output.stderr, 0, output.exitCode)
@@ -72,6 +76,7 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
     }
 
     fun `test fails with a non-zero exit code for an unknown device`() {
+        if (!cliAvailable) return
         val output = run(AresCommand.LAUNCH, listOf("--device", "no-such-device", "com.domain.app"))
 
         assertTrue(output.exitCode != 0)

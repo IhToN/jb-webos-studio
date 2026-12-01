@@ -7,21 +7,14 @@ import com.intellij.execution.process.ProcessEvent
 import com.intellij.execution.process.ProcessListener
 import com.intellij.openapi.util.Key
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
-import org.junit.Assume.assumeNotNull
 import java.util.Collections
 
 /** Runs small scripts with the Node.js found on this machine; the tests are skipped when there is none. */
 class AresStepsProcessHandlerTest : BasePlatformTestCase() {
-    private lateinit var nodePath: String
-
-    override fun setUp() {
-        super.setUp()
-        val node = PathEnvironmentVariableUtil.findInPath("node")
-        assumeNotNull(node)
-        nodePath = node!!.absolutePath
-    }
+    private val nodePath: String? = PathEnvironmentVariableUtil.findInPath("node")?.absolutePath
 
     fun `test runs every step in order`() {
+        if (nodePath == null) return
         val result = run(nodeStep("First", "console.log('one')"), nodeStep("Second", "console.log('two')"))
 
         assertEquals(0, result.exitCode)
@@ -29,6 +22,7 @@ class AresStepsProcessHandlerTest : BasePlatformTestCase() {
     }
 
     fun `test stops at the first failing step and reports its exit code`() {
+        if (nodePath == null) return
         val result = run(nodeStep("First", "process.exit(3)"), nodeStep("Second", "console.log('two')"))
 
         assertEquals(3, result.exitCode)
@@ -36,6 +30,7 @@ class AresStepsProcessHandlerTest : BasePlatformTestCase() {
     }
 
     fun `test reports a step that cannot be started`() {
+        if (nodePath == null) return
         val unstartable = AresStep("Install") { throw ExecutionException("No package was created") }
 
         val result = run(unstartable, nodeStep("Launch", "console.log('launched')"))
@@ -45,6 +40,7 @@ class AresStepsProcessHandlerTest : BasePlatformTestCase() {
     }
 
     fun `test creates a command line only when its step starts`() {
+        if (nodePath == null) return
         val created = Collections.synchronizedList(mutableListOf<String>())
         val first = AresStep("First") {
             created += "first"
@@ -62,7 +58,7 @@ class AresStepsProcessHandlerTest : BasePlatformTestCase() {
 
     private fun nodeStep(title: String, script: String) = AresStep(title) { nodeCommandLine(script) }
 
-    private fun nodeCommandLine(script: String) = GeneralCommandLine(nodePath, "-e", script)
+    private fun nodeCommandLine(script: String) = GeneralCommandLine(nodePath!!, "-e", script)
 
     private fun run(vararg steps: AresStep): Result {
         val lines = Collections.synchronizedList(mutableListOf<String>())

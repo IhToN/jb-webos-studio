@@ -4,7 +4,6 @@ import com.atalgaba.jbwebosstudio.settings.AppSettings
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.openapi.progress.EmptyProgressIndicator
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
-import org.junit.Assume.assumeNotNull
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -32,10 +31,9 @@ class AresCliTest : BasePlatformTestCase() {
 
     /** Runs a stand-in `ares-setup-device` script with the Node.js found on this machine; skipped when there is none. */
     fun `test loads devices by running the CLI with the configured interpreter`() {
-        val node = PathEnvironmentVariableUtil.findInPath("node")
-        assumeNotNull(node)
+        val node = PathEnvironmentVariableUtil.findInPath("node") ?: return
         val settings = AppSettings.getInstance()
-        settings.nodeInterpreterRefName = node!!.absolutePath
+        settings.nodeInterpreterRefName = node.absolutePath
         settings.cliPath = createFakeCli(
             """console.log(JSON.stringify([{name: "tv", default: true, deviceinfo: {ip: "10.0.0.2", port: "9922", user: "prisoner"}}], null, 4));"""
         ).toString()

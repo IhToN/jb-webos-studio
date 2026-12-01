@@ -14,7 +14,6 @@ import com.intellij.execution.runners.ProgramRunner
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.util.Key
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
-import org.junit.Assume.assumeNotNull
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.Collections
@@ -26,15 +25,15 @@ import java.util.Collections
 class WebOSAppRunStateTest : BasePlatformTestCase() {
     private lateinit var workspace: Path
     private lateinit var appDirectory: Path
+    private val nodePath: String? = PathEnvironmentVariableUtil.findInPath("node")?.absolutePath
 
     override fun setUp() {
         super.setUp()
-        val node = PathEnvironmentVariableUtil.findInPath("node")
-        assumeNotNull(node)
+        if (nodePath == null) return
         workspace = Files.createTempDirectory("workspace").toRealPath()
         appDirectory = Files.createDirectories(workspace.resolve("first-app"))
         Files.writeString(appDirectory.resolve("appinfo.json"), """{"id": "com.domain.app", "version": "1.0.0"}""")
-        AppSettings.getInstance().nodeInterpreterRefName = node!!.absolutePath
+        AppSettings.getInstance().nodeInterpreterRefName = nodePath
     }
 
     override fun tearDown() {
@@ -46,6 +45,7 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
     }
 
     fun `test packages installs and launches on the chosen device`() {
+        if (nodePath == null) return
         useFakeCli(packageScript = CREATE_PACKAGE_SCRIPT)
 
         val result = run(deviceName = "tv", launchAfterInstall = true)
@@ -63,6 +63,7 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
     }
 
     fun `test uses the default device and skips launching when not asked to`() {
+        if (nodePath == null) return
         useFakeCli(packageScript = CREATE_PACKAGE_SCRIPT)
 
         val result = run(deviceName = null, launchAfterInstall = false)
@@ -78,6 +79,7 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
     }
 
     fun `test does not install when packaging fails`() {
+        if (nodePath == null) return
         useFakeCli(packageScript = "process.exit(255);")
 
         val result = run(deviceName = "tv", launchAfterInstall = true)
@@ -87,6 +89,7 @@ class WebOSAppRunStateTest : BasePlatformTestCase() {
     }
 
     fun `test fails when packaging leaves no package`() {
+        if (nodePath == null) return
         useFakeCli(packageScript = "")
 
         val result = run(deviceName = "tv", launchAfterInstall = true)
