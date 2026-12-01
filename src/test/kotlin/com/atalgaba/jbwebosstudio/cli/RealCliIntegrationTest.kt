@@ -3,12 +3,17 @@ package com.atalgaba.jbwebosstudio.cli
 import com.atalgaba.jbwebosstudio.actions.AppProperties
 import com.atalgaba.jbwebosstudio.apps.AppInfo
 import com.atalgaba.jbwebosstudio.apps.AppPackages
+import com.atalgaba.jbwebosstudio.apps.DeviceAppCommands
+import com.atalgaba.jbwebosstudio.apps.InstalledApp
+import com.atalgaba.jbwebosstudio.apps.InstalledAppListParser
+import com.atalgaba.jbwebosstudio.apps.RunningAppListParser
 import com.atalgaba.jbwebosstudio.devices.Device
 import com.atalgaba.jbwebosstudio.devices.DeviceCommand
 import com.atalgaba.jbwebosstudio.devices.DeviceCommands
 import com.atalgaba.jbwebosstudio.devices.DeviceListParser
 import com.atalgaba.jbwebosstudio.devices.DeviceSettings
 import com.atalgaba.jbwebosstudio.settings.AppSettings
+import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.execution.configurations.PathEnvironmentVariableUtil
 import com.intellij.execution.process.CapturingProcessHandler
 import com.intellij.execution.process.ProcessOutput
@@ -16,6 +21,7 @@ import com.intellij.testFramework.fixtures.BasePlatformTestCase
 import com.sun.net.httpserver.HttpServer
 import java.io.IOException
 import java.net.InetSocketAddress
+import java.net.ServerSocket
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -144,6 +150,69 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
         }
     }
 
+    fun `test lists, launches, closes and uninstalls the apps of a tv`() {
+        if (!cliAvailable) return
+        val tv = startStandInTv()
+        try {
+            assertEquals(
+                listOf(InstalledApp("com.domain.app", "First App", "1.2.0"), InstalledApp("com.example.weather", "Weather", "0.4.1")),
+                installedApps(),
+            )
+            assertEquals(setOf("com.example.weather"), runningApps())
+
+            assertSucceeds(run(DeviceAppCommands.launch("com.domain.app", STAND_IN_TV)))
+            assertEquals(setOf("com.example.weather", "com.domain.app"), runningApps())
+
+            assertSucceeds(run(DeviceAppCommands.close("com.domain.app", STAND_IN_TV)))
+            assertEquals(setOf("com.example.weather"), runningApps())
+
+            assertSucceeds(run(DeviceAppCommands.remove("com.example.weather", STAND_IN_TV)))
+            assertEquals(listOf("com.domain.app"), installedApps().map { it.id })
+        } finally {
+            tv.destroy()
+        }
+    }
+
+    fun `test explains why an app cannot be closed`() {
+        if (!cliAvailable) return
+        val tv = startStandInTv()
+        try {
+            val output = run(DeviceAppCommands.close("com.domain.app", STAND_IN_TV))
+
+            assertTrue(output.exitCode != 0)
+            assertEquals(
+                "luna-send command failed <com.domain.app is not running>\n" +
+                    "Please check the list of running apps using ares-launch -r",
+                AresOutput.errorMessage(output),
+            )
+        } finally {
+            tv.destroy()
+        }
+    }
+
+    private fun installedApps(): List<InstalledApp> =
+        InstalledAppListParser.parse(run(DeviceAppCommands.listInstalled(STAND_IN_TV)).stdout)
+
+    private fun runningApps(): Set<String> =
+        RunningAppListParser.parse(run(DeviceAppCommands.listRunning(STAND_IN_TV)).stdout)
+
+    /** Starts an SSH server that answers like a TV and registers it in the CLI under [STAND_IN_TV]. */
+    private fun startStandInTv(): Process {
+        val script = Files.createTempFile("stand-in-tv", ".js")
+        javaClass.getResourceAsStream("/stand-in-tv.js")!!.use { Files.write(script, it.readAllBytes()) }
+        val port = ServerSocket(0).use { it.localPort }
+        val tv = GeneralCommandLine(
+            AppSettings.getInstance().nodeInterpreterRefName,
+            script.toString(),
+            AppSettings.getInstance().cliPath,
+            port.toString(),
+        ).createProcess()
+        assertEquals("ready", tv.inputStream.bufferedReader().readLine())
+        val connection = listOf("host=127.0.0.1", "port=$port", "username=prisoner", "password=stand-in")
+        assertSucceeds(run(AresCommand.SETUP_DEVICE, listOf("--add", STAND_IN_TV) + connection.flatMap { listOf("--info", it) }))
+        return tv
+    }
+
     private fun listedDevice(name: String): Device? =
         DeviceListParser.parse(run(DeviceCommands.list()).stdout).find { it.name == name }
 
@@ -165,5 +234,6 @@ class RealCliIntegrationTest : BasePlatformTestCase() {
     private companion object {
         const val TIMEOUT_MS = 60_000
         const val KEY_SERVER_PORT = 9991
+        const val STAND_IN_TV = "stand-in-tv"
     }
 }

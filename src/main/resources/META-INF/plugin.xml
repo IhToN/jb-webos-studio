@@ -8,6 +8,7 @@
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.lang</depends>
     <depends>JavaScript</depends>
+    <depends>com.intellij.modules.json</depends>
 
     <resource-bundle>messages.WebOSStudio</resource-bundle>
 
@@ -27,9 +28,18 @@
         <runConfigurationProducer implementation="com.atalgaba.jbwebosstudio.run.WebOSAppRunConfigurationProducer"/>
     </extensions>
 
+    <extensions defaultExtensionNs="JavaScript.JsonSchema">
+        <ProviderFactory implementation="com.atalgaba.jbwebosstudio.schema.AppInfoSchemaProviderFactory"/>
+    </extensions>
+
     <actions>
         <action id="webos.devices.manage"
                 class="com.atalgaba.jbwebosstudio.actions.ManageDevicesAction"
+                icon="/icons/wOS.svg">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+        <action id="webos.apps.manage"
+                class="com.atalgaba.jbwebosstudio.actions.ManageDeviceAppsAction"
                 icon="/icons/wOS.svg">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
         </action>
@@ -46,6 +56,7 @@
                     icon="AllIcons.Actions.Install"/>
             <separator/>
             <reference ref="webos.devices.manage"/>
+            <reference ref="webos.apps.manage"/>
         </group>
     </actions>
 </idea-plugin>

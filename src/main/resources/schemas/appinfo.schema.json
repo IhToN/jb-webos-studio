@@ -1,0 +1,192 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/IhToN/jb-webos-studio/schemas/appinfo.schema.json",
+  "title": "webOS TV appinfo.json",
+  "description": "Metadata the webOS TV platform reads to identify, install and run an app. Reference: https://webostv.developer.lge.com/develop/references/appinfo-json",
+  "type": "object",
+  "required": ["id", "title", "type", "main", "icon", "version"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique app ID in reverse DNS form, for example com.mycompany.app.myapp. Only lowercase letters, digits, minus signs and periods; it cannot change once the app is published. Avoid minus signs when the app has JS services.",
+      "pattern": "^[a-z0-9][a-z0-9.-]+$",
+      "not": { "pattern": "^com\\.(palm|webos|lge|palmdts)(\\.|$)" }
+    },
+    "title": {
+      "type": "string",
+      "description": "App title shown on the Launcher and in the app window."
+    },
+    "type": {
+      "type": "string",
+      "description": "App type. Only web is allowed.",
+      "enum": ["web"],
+      "default": "web"
+    },
+    "main": {
+      "type": "string",
+      "description": "HTML file the app starts with, relative to appinfo.json.",
+      "default": "index.html"
+    },
+    "icon": {
+      "type": "string",
+      "description": "Small app icon, an 80x80 PNG file, relative to appinfo.json."
+    },
+    "largeIcon": {
+      "type": "string",
+      "description": "Large app icon, a 130x130 PNG file, relative to appinfo.json."
+    },
+    "version": {
+      "type": "string",
+      "description": "App version: three numbers separated by periods, without leading zeroes, for example 2.1.0. Each number has at most nine digits.",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$",
+      "default": "1.0.0"
+    },
+    "vendor": {
+      "type": "string",
+      "description": "App owner, shown in the Launcher and in device information dialogs."
+    },
+    "appDescription": {
+      "type": "string",
+      "description": "Short tagline for the app, at most 60 characters.",
+      "maxLength": 60
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Screen resolution the app draws in. UHD is not supported for web apps.",
+      "enum": ["1920x1080", "1280x720"],
+      "default": "1920x1080"
+    },
+    "bgColor": {
+      "type": "string",
+      "description": "Launcher background color of the app, as a hex value or an HTML color name. Used only by webOS TV 1.x and 2.x."
+    },
+    "bgImage": {
+      "type": "string",
+      "description": "Launcher background image, a 1920x1080 PNG file relative to appinfo.json. Used only by webOS TV 1.x and 2.x."
+    },
+    "iconColor": {
+      "type": "string",
+      "description": "Background color of the app tile.",
+      "default": "white"
+    },
+    "splashBackground": {
+      "type": "string",
+      "description": "Image shown while the app loads, a 1920x1080 PNG file relative to appinfo.json."
+    },
+    "splashColor": {
+      "type": "string",
+      "description": "Background color of the splash image, as a hex value or an HTML color name. StanbyME only.",
+      "default": "gray"
+    },
+    "splashFitModeOnPortrait": {
+      "type": "string",
+      "description": "How the splash image fits the screen in portrait mode. StanbyME only.",
+      "enum": ["none", "width"],
+      "default": "none"
+    },
+    "closeOnRotation": {
+      "type": "boolean",
+      "description": "Whether the app is closed when the screen is rotated to vertical. StanbyME only.",
+      "default": false
+    },
+    "supportPortraitMode": {
+      "type": "boolean",
+      "description": "Whether the app supports portrait mode. StanbyME only.",
+      "default": false
+    },
+    "supportTouchMode": {
+      "type": "string",
+      "description": "How touch input is handled: not at all, by the app through the standard web API, or converted by the platform into keyboard and mouse events. StanbyME only.",
+      "enum": ["none", "full", "virtual"],
+      "default": "none"
+    },
+    "virtualTouch": {
+      "type": "object",
+      "description": "Thresholds for converting touch input into keyboard and mouse events. Applies when supportTouchMode is virtual. StanbyME only.",
+      "properties": {
+        "verticalThreshold": {
+          "type": "number",
+          "description": "Vertical drag distance in pixels that triggers a key event.",
+          "minimum": 10,
+          "maximum": 100,
+          "default": 40
+        },
+        "horizontalThreshold": {
+          "type": "number",
+          "description": "Horizontal drag distance in pixels that triggers a key event.",
+          "minimum": 10,
+          "maximum": 100,
+          "default": 40
+        },
+        "positionEventOnPress": {
+          "type": "boolean",
+          "description": "Whether a short touch press is sent to the app as a mouse position event.",
+          "default": false
+        },
+        "shortTouchThreshold": {
+          "type": "number",
+          "description": "Drag distance in pixels below which a touch counts as a click.",
+          "minimum": 10,
+          "maximum": 50,
+          "default": 10
+        }
+      }
+    },
+    "disableBackHistoryAPI": {
+      "type": "boolean",
+      "description": "Whether the app handles the back button of the remote itself instead of the platform using the HTML history API.",
+      "default": false
+    },
+    "handlesRelaunch": {
+      "type": "boolean",
+      "description": "Whether the app handles the webOSRelaunch event itself when it is launched again.",
+      "default": false
+    },
+    "enablePigScreenSaver": {
+      "type": "boolean",
+      "description": "Whether the picture-in-graphics screensaver is used while a video plays in part of the screen.",
+      "default": true
+    },
+    "cloudgame_active": {
+      "type": "boolean",
+      "description": "Whether the app reads gamepad input events directly. webOS TV 23 or higher.",
+      "default": false
+    },
+    "requiredMemory": {
+      "type": "number",
+      "description": "Minimum memory the app needs to run, in megabytes.",
+      "minimum": 0
+    },
+    "transparent": {
+      "type": "boolean",
+      "description": "Whether the system background shows clearly behind the app.",
+      "default": false
+    },
+    "useGalleryMode": {
+      "type": "boolean",
+      "description": "Whether the picture setting changes to Gallery mode. Must be true when screenSaverProperties.preferredType is 3."
+    },
+    "screenSaverProperties": {
+      "type": "object",
+      "description": "Selects a screensaver that dims gradually and has a longer timeout.",
+      "properties": {
+        "preferredType": {
+          "type": "number",
+          "description": "2 extends the timeout to 30 minutes and dims the on-screen display gradually; 3 extends the timeout to 30 minutes and needs useGalleryMode set to true.",
+          "enum": [2, 3]
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "description": "Accessibility support of the app.",
+      "properties": {
+        "supportsAudioGuidance": {
+          "type": "boolean",
+          "description": "Whether the app supports audio guidance. webOS TV 3.0 or higher.",
+          "default": false
+        }
+      }
+    }
+  }
+}

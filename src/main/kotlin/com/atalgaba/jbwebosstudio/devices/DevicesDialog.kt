@@ -1,14 +1,12 @@
 package com.atalgaba.jbwebosstudio.devices
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
-import com.atalgaba.jbwebosstudio.cli.AresCliConfigurationException
-import com.intellij.execution.ExecutionException
+import com.atalgaba.jbwebosstudio.cli.AresFailure
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.application.ModalityState
-import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.project.DumbAwareAction
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.DialogWrapper
@@ -121,37 +119,24 @@ internal class DevicesDialog(project: Project) : DialogWrapper(project) {
         setBusy(true)
         ApplicationManager.getApplication().executeOnPooledThread {
             val manager = DeviceManager.getInstance()
-            val failure = attempt { operation(manager) }
-            val devices = try {
-                manager.list()
-            } catch (e: AresCliConfigurationException) {
-                null
-            } catch (e: ExecutionException) {
-                null
-            }
+            val failure = AresFailure.of { operation(manager) }
+            var devices: List<Device>? = null
+            val listFailure = AresFailure.of { devices = manager.list() }
             ApplicationManager.getApplication().invokeLater(
                 {
                     setBusy(false)
                     devices?.let { model.items = it }
-                    if (failure == null) onSuccess() else showError(failure)
+                    when {
+                        failure != null -> showError(failure)
+                        listFailure != null -> showError(listFailure)
+                        else -> onSuccess()
+                    }
                 },
                 ModalityState.stateForComponent(table),
                 { isDisposed },
             )
         }
     }
-
-    /** Returns why [operation] failed, or `null` when it succeeded. */
-    private fun attempt(operation: () -> Unit): @Nls String? =
-        try {
-            operation()
-            null
-        } catch (e: AresCliConfigurationException) {
-            WebOSStudioBundle.message("dialog.devices.error.not.configured", e.localizedMessage)
-        } catch (e: ExecutionException) {
-            thisLogger().warn("A webOS device command failed", e)
-            e.localizedMessage
-        }
 
     private fun setBusy(value: Boolean) {
         busy = value
