@@ -4,7 +4,6 @@ import com.atalgaba.jbwebosstudio.WebOSStudioBundle
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.DialogPanel
 import com.intellij.openapi.ui.DialogWrapper
-import com.intellij.openapi.util.io.FileUtil
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.ui.dsl.builder.COLUMNS_MEDIUM
 import com.intellij.ui.dsl.builder.bindText
@@ -65,7 +64,7 @@ internal class GenerateAppDialog(project: Project, private val parentDirectory: 
     }
 
     private fun validateDirectoryName(name: String): String? = when {
-        name.isEmpty() || FileUtil.sanitizeFileName(name, true) != name ->
+        !AppProperties.isValidDirectoryName(name) ->
             WebOSStudioBundle.message("dialog.generate.directory.invalid")
         parentDirectory.findChild(name) != null ->
             WebOSStudioBundle.message("dialog.generate.directory.exists", name)

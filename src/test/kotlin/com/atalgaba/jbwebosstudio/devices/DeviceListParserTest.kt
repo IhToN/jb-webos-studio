@@ -18,6 +18,11 @@ class DeviceListParserTest {
     }
 
     @Test
+    fun `reads the description`() {
+        assertEquals("Living room", DeviceListParser.parse(LIST_FULL_OUTPUT).first().details.description)
+    }
+
+    @Test
     fun `puts the default device first`() {
         assertEquals("tv", DeviceListParser.parse(LIST_FULL_OUTPUT).first().name)
     }

@@ -2,18 +2,17 @@ package com.atalgaba.jbwebosstudio.settings
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
 import com.atalgaba.jbwebosstudio.cli.AresCliDirectory
+import com.atalgaba.jbwebosstudio.ui.FolderFields
 import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterField
 import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterRef
-import com.intellij.openapi.fileChooser.FileChooser
-import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory
 import com.intellij.openapi.options.BoundConfigurable
 import com.intellij.openapi.project.ProjectManager
 import com.intellij.openapi.ui.DialogPanel
-import com.intellij.openapi.ui.TextFieldWithBrowseButton
 import com.intellij.ui.dsl.builder.AlignX
 import com.intellij.ui.dsl.builder.MutableProperty
 import com.intellij.ui.dsl.builder.bindText
 import com.intellij.ui.dsl.builder.panel
+import com.intellij.util.ui.UIUtil
 import java.nio.file.InvalidPathException
 import java.nio.file.Path
 
@@ -26,7 +25,7 @@ internal class AppSettingsConfigurable : BoundConfigurable(WebOSStudioBundle.mes
         val interpreterField = NodeJsInterpreterField(ProjectManager.getInstance().defaultProject, false)
 
         return panel {
-            row(NodeJsInterpreterField.getLabelTextForComponent()) {
+            row(nodeInterpreterLabel()) {
                 cell(interpreterField)
                     .align(AlignX.FILL)
                     .bind(
@@ -36,7 +35,7 @@ internal class AppSettingsConfigurable : BoundConfigurable(WebOSStudioBundle.mes
                     )
             }
             row(WebOSStudioBundle.message("settings.cli.folder.label")) {
-                cell(createCliFolderField())
+                cell(FolderFields.create(WebOSStudioBundle.message("settings.cli.folder.chooser.title")))
                     .align(AlignX.FILL)
                     .bindText({ settings.cliPath.orEmpty() }, { settings.cliPath = it })
                     .comment(WebOSStudioBundle.message("settings.cli.folder.comment"))
@@ -48,15 +47,9 @@ internal class AppSettingsConfigurable : BoundConfigurable(WebOSStudioBundle.mes
         }
     }
 
-    private fun createCliFolderField(): TextFieldWithBrowseButton {
-        val field = TextFieldWithBrowseButton()
-        field.addActionListener {
-            val descriptor = FileChooserDescriptorFactory.createSingleFolderDescriptor()
-                .withTitle(WebOSStudioBundle.message("settings.cli.folder.chooser.title"))
-            FileChooser.chooseFile(descriptor, field, null, null)?.let { field.text = it.presentableUrl }
-        }
-        return field
-    }
+    /** The JavaScript plugin marks the label's mnemonic with a control character; the UI DSL expects `&`. */
+    private fun nodeInterpreterLabel(): String =
+        NodeJsInterpreterField.getLabelTextForComponent().replace(UIUtil.MNEMONIC, '&')
 
     private fun isCliDirectory(path: String): Boolean =
         try {

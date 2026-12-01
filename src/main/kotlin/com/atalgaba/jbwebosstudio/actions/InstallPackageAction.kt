@@ -2,10 +2,10 @@ package com.atalgaba.jbwebosstudio.actions
 
 import com.atalgaba.jbwebosstudio.WebOSFiles
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
-import com.atalgaba.jbwebosstudio.cli.AresCli
 import com.atalgaba.jbwebosstudio.cli.AresCliConfigurationException
 import com.atalgaba.jbwebosstudio.cli.AresCommand
 import com.atalgaba.jbwebosstudio.devices.Device
+import com.atalgaba.jbwebosstudio.devices.DeviceManager
 import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
 import com.intellij.execution.ExecutionException
 import com.intellij.openapi.diagnostic.thisLogger
@@ -68,7 +68,7 @@ internal class InstallPackageAction : WebOSFileAction() {
 
         override fun run(indicator: ProgressIndicator) {
             indicator.isIndeterminate = true
-            devices = AresCli.getInstance().loadDevices(indicator)
+            devices = DeviceManager.getInstance().list(indicator)
         }
 
         override fun onSuccess() = onLoaded(devices)

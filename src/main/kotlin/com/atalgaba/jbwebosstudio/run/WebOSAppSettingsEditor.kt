@@ -1,0 +1,75 @@
+package com.atalgaba.jbwebosstudio.run
+
+import com.atalgaba.jbwebosstudio.WebOSStudioBundle
+import com.atalgaba.jbwebosstudio.cli.AresCliConfigurationException
+import com.atalgaba.jbwebosstudio.devices.DeviceManager
+import com.atalgaba.jbwebosstudio.ui.FolderFields
+import com.intellij.execution.ExecutionException
+import com.intellij.openapi.application.ApplicationManager
+import com.intellij.openapi.application.ModalityState
+import com.intellij.openapi.diagnostic.thisLogger
+import com.intellij.openapi.options.SettingsEditor
+import com.intellij.openapi.ui.ComboBox
+import com.intellij.openapi.util.io.FileUtil
+import com.intellij.ui.components.JBCheckBox
+import com.intellij.ui.dsl.builder.AlignX
+import com.intellij.ui.dsl.builder.panel
+import javax.swing.JComponent
+
+internal class WebOSAppSettingsEditor : SettingsEditor<WebOSAppRunConfiguration>() {
+    private val appDirectoryField = FolderFields.create(WebOSStudioBundle.message("run.editor.app.folder.chooser.title"))
+    private val deviceComboBox = ComboBox<String>().apply { isEditable = true }
+    private val launchCheckBox = JBCheckBox(WebOSStudioBundle.message("run.editor.launch.checkbox"))
+
+    override fun createEditor(): JComponent {
+        loadDeviceNames()
+        return panel {
+            row(WebOSStudioBundle.message("run.editor.app.folder.label")) {
+                cell(appDirectoryField)
+                    .align(AlignX.FILL)
+                    .comment(WebOSStudioBundle.message("run.editor.app.folder.comment"))
+            }
+            row(WebOSStudioBundle.message("run.editor.device.label")) {
+                cell(deviceComboBox)
+                    .align(AlignX.FILL)
+                    .comment(WebOSStudioBundle.message("run.editor.device.comment"))
+            }
+            row {
+                cell(launchCheckBox)
+            }
+        }
+    }
+
+    override fun resetEditorFrom(configuration: WebOSAppRunConfiguration) {
+        appDirectoryField.text = configuration.appDirectory?.let(FileUtil::toSystemDependentName).orEmpty()
+        deviceComboBox.editor.item = configuration.deviceName.orEmpty()
+        launchCheckBox.isSelected = configuration.launchAfterInstall
+    }
+
+    override fun applyEditorTo(configuration: WebOSAppRunConfiguration) {
+        configuration.appDirectory = appDirectoryField.text
+        configuration.deviceName = deviceComboBox.editor.item as? String
+        configuration.launchAfterInstall = launchCheckBox.isSelected
+    }
+
+    /** Fills the device suggestions in the background; the field stays usable, as a name can also be typed. */
+    private fun loadDeviceNames() {
+        ApplicationManager.getApplication().executeOnPooledThread {
+            val names = try {
+                DeviceManager.getInstance().list().map { it.name }
+            } catch (e: AresCliConfigurationException) {
+                emptyList()
+            } catch (e: ExecutionException) {
+                thisLogger().warn("Cannot load webOS devices for the run configuration editor", e)
+                emptyList()
+            }
+            ApplicationManager.getApplication().invokeLater({ showDeviceNames(names) }, ModalityState.any())
+        }
+    }
+
+    private fun showDeviceNames(names: List<String>) {
+        val typedName = deviceComboBox.editor.item
+        names.forEach(deviceComboBox::addItem)
+        deviceComboBox.editor.item = typedName
+    }
+}
