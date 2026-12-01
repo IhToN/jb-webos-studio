@@ -14,7 +14,7 @@
 
     <extensions defaultExtensionNs="com.intellij">
         <applicationConfigurable id="com.atalgaba.ApplicationSettingsConfigurable"
-                                 instance="com.atalgaba.jbwebosstudio.settings.AppSettingsConfigurable"
+                                 instance="com.atalgaba.jbwebosstudio.settings.PluginSettingsConfigurable"
                                  parentId="tools"
                                  bundle="messages.WebOSStudio"
                                  key="settings.display.name"/>

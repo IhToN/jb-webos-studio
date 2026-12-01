@@ -2,7 +2,7 @@ package com.atalgaba.jbwebosstudio.webos.cli
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
 import com.atalgaba.jbwebosstudio.cli.CliPrompt
-import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
+import com.atalgaba.jbwebosstudio.webos.settings.WebOSSettings
 import com.intellij.execution.ExecutionException
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.execution.process.CapturingProcessHandler
@@ -57,7 +57,7 @@ internal class AresCli {
     }
 
     private fun resolveCliDirectory(): AresCliDirectory {
-        val configuredPath = AppSettings.getInstance().cliPath
+        val configuredPath = WebOSSettings.getInstance().cliPath
             ?: throw AresCliConfigurationException(WebOSStudioBundle.message("cli.error.folder.not.set"))
         val directory = try {
             AresCliDirectory(Path.of(configuredPath))
@@ -71,7 +71,7 @@ internal class AresCli {
     }
 
     private fun resolveNodePath(): String {
-        val interpreterRef = NodeJsInterpreterRef.create(AppSettings.getInstance().nodeInterpreterRefName)
+        val interpreterRef = NodeJsInterpreterRef.create(WebOSSettings.getInstance().nodeInterpreterRefName)
         val interpreter = NodeJsLocalInterpreter.tryCast(interpreterRef.resolve(ProjectManager.getInstance().defaultProject))
             ?: throw AresCliConfigurationException(WebOSStudioBundle.message("cli.error.node.not.set"))
         return interpreter.interpreterSystemDependentPath

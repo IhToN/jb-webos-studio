@@ -9,7 +9,7 @@ import com.intellij.openapi.components.Storage
 import com.intellij.openapi.components.service
 
 /**
- * Application-level BigScreen Studio settings.
+ * The webOS settings of the plugin, kept for the whole IDE.
  *
  * Both values are paths on this machine, so they are not shared through Settings Sync.
  * The state name and option names match the ones used before 0.2.0 to keep existing settings.
@@ -19,7 +19,7 @@ import com.intellij.openapi.components.service
     name = "com.atalgaba.jbwebosstudio.settings.AppSettingsState",
     storages = [Storage("WebOSStudioSettingsPlugin.xml", roamingType = RoamingType.DISABLED)],
 )
-internal class AppSettings : SimplePersistentStateComponent<AppSettings.State>(State()) {
+internal class WebOSSettings : SimplePersistentStateComponent<WebOSSettings.State>(State()) {
 
     class State : BaseState() {
         var aresCliPath by string()
@@ -41,6 +41,6 @@ internal class AppSettings : SimplePersistentStateComponent<AppSettings.State>(S
         }
 
     companion object {
-        fun getInstance(): AppSettings = service()
+        fun getInstance(): WebOSSettings = service()
     }
 }

@@ -1,29 +1,27 @@
-package com.atalgaba.jbwebosstudio.settings
+package com.atalgaba.jbwebosstudio.webos.settings
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
 import com.atalgaba.jbwebosstudio.ui.FolderFields
 import com.atalgaba.jbwebosstudio.webos.cli.AresCliDirectory
-import com.atalgaba.jbwebosstudio.webos.settings.AppSettings
 import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterField
 import com.intellij.javascript.nodejs.interpreter.NodeJsInterpreterRef
-import com.intellij.openapi.options.BoundConfigurable
 import com.intellij.openapi.project.ProjectManager
-import com.intellij.openapi.ui.DialogPanel
 import com.intellij.ui.dsl.builder.AlignX
 import com.intellij.ui.dsl.builder.MutableProperty
+import com.intellij.ui.dsl.builder.Panel
 import com.intellij.ui.dsl.builder.bindText
-import com.intellij.ui.dsl.builder.panel
 import com.intellij.util.ui.UIUtil
 import java.nio.file.InvalidPathException
 import java.nio.file.Path
 
-internal class AppSettingsConfigurable : BoundConfigurable(WebOSStudioBundle.message("settings.display.name")) {
-
-    override fun createPanel(): DialogPanel {
-        val settings = AppSettings.getInstance()
+/** The webOS part of the plugin's settings page: the Node.js interpreter and the `@webos-tools/cli` folder. */
+internal object WebOSSettingsSection {
+    // The section is titled after the platform, whose name starts with a lowercase letter.
+    @Suppress("DialogTitleCapitalization")
+    fun addTo(panel: Panel) {
+        val settings = WebOSSettings.getInstance()
         val interpreterField = NodeJsInterpreterField(ProjectManager.getInstance().defaultProject, false)
-
-        return panel {
+        panel.group(WebOSStudioBundle.message("settings.webos.group")) {
             row(nodeInterpreterLabel()) {
                 cell(interpreterField)
                     .align(AlignX.FILL)

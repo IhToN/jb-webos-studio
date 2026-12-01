@@ -1,7 +1,7 @@
 package com.atalgaba.jbwebosstudio.notifications
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
-import com.atalgaba.jbwebosstudio.settings.AppSettingsConfigurable
+import com.atalgaba.jbwebosstudio.settings.PluginSettingsConfigurable
 import com.intellij.notification.Notification
 import com.intellij.notification.NotificationAction
 import com.intellij.notification.NotificationType
@@ -29,7 +29,7 @@ internal object WebOSNotifier {
             NotificationType.ERROR,
         ).addAction(
             NotificationAction.createSimpleExpiring(WebOSStudioBundle.message("notification.action.configure")) {
-                ShowSettingsUtil.getInstance().showSettingsDialog(project, AppSettingsConfigurable::class.java)
+                ShowSettingsUtil.getInstance().showSettingsDialog(project, PluginSettingsConfigurable::class.java)
             }
         ).notify(project)
     }
