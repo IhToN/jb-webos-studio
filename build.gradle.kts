@@ -58,11 +58,6 @@ dependencies {
     }
 }
 
-// The changelog sections shown to users as the plugin's "What's New" text. The generated changelog also has sections
-// for tests, builds, refactorings and merge commits, which say nothing to them. The release notes on GitHub keep the
-// same sections, see .github/scripts/release-notes.awk.
-val userFacingSections = setOf("Feature", "Bug Fixes", "Performance")
-
 // Configure IntelliJ Platform Gradle Plugin - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-extension.html
 intellijPlatform {
     pluginConfiguration {
@@ -83,19 +78,27 @@ intellijPlatform {
         }
 
         val changelog = project.changelog // local variable for configuration cache compatibility
+
+        // What users see as the plugin's "What's New" text: these changelog sections, plus the dependency updates of
+        // the Build section. The generated changelog also has sections for tests, builds, refactorings and merge
+        // commits, which say nothing to them. The release notes on GitHub keep the same parts, see
+        // .github/scripts/release-notes.awk. Local variables for configuration cache compatibility.
+        val userFacingSections = setOf("Feature", "Bug Fixes", "Performance")
+        // How Dependabot starts its commit subjects; the project's own commits are written in lower case.
+        val dependencyUpdatePrefix = "Bump "
+
         // Get the latest available change notes from the changelog file
         changeNotes = properties("pluginVersion").map { pluginVersion ->
             with(changelog) {
                 val item = getOrNull(pluginVersion) ?: getUnreleased()
+                val dependencies = item.sections["Build"].orEmpty()
+                    .filter { it.removePrefix("- ").startsWith(dependencyUpdatePrefix) }
+                    .toSet()
+                val sections = item.sections.filterKeys { it in userFacingSections } +
+                    if (dependencies.isEmpty()) emptyMap() else mapOf("Dependencies" to dependencies)
                 renderItem(
                     item
-                        .copy(
-                            item.version,
-                            item.header,
-                            item.summary,
-                            item.isUnreleased,
-                            item.sections.filterKeys { it in userFacingSections },
-                        )
+                        .copy(item.version, item.header, item.summary, item.isUnreleased, sections)
                         .withHeader(false)
                         .withEmptySections(false),
                     Changelog.OutputType.HTML,
