@@ -178,5 +178,27 @@ intellijPlatformTesting {
                 robotServerPlugin()
             }
         }
+
+        // Runs the plugin in an IDE installed on this machine, with the UI test robot server enabled:
+        // ./gradlew runLocalIde -PlocalIdePath=/path/to/IDE [-PlocalIdeProject=/path/to/project]
+        providers.gradleProperty("localIdePath").orNull?.let { idePath ->
+            register("runLocalIde") {
+                localPath = file(idePath)
+                task {
+                    providers.gradleProperty("localIdeProject").orNull?.let { args(it) }
+                    jvmArgumentProviders += CommandLineArgumentProvider {
+                        listOf(
+                            "-Drobot-server.port=8082",
+                            "-Dide.mac.message.dialogs.as.sheets=false",
+                            "-Didea.trust.all.projects=true",
+                            "-Dide.show.tips.on.startup.default.value=false",
+                        )
+                    }
+                }
+                plugins {
+                    robotServerPlugin()
+                }
+            }
+        }
     }
 }
