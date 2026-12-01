@@ -156,6 +156,14 @@ tasks {
     publishPlugin {
         dependsOn(patchChangelog)
     }
+
+    test {
+        // Folder of an installed @webos-tools/cli; when set, the tests that need the real CLI run instead of being
+        // skipped. Declared as an input so a cached or up-to-date result is not reused when it changes.
+        val webosCliDir = providers.environmentVariable("WEBOS_CLI_DIR")
+        inputs.property("webosCliDir", webosCliDir.orElse(""))
+        webosCliDir.orNull?.let { environment("WEBOS_CLI_DIR", it) }
+    }
 }
 
 // Configure UI tests plugin
