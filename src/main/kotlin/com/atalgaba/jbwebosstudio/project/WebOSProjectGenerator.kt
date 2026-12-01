@@ -30,6 +30,8 @@ import javax.swing.Icon
  * The app is created by `ares-generate` from the default template of the CLI, in the project folder.
  */
 internal class WebOSProjectGenerator : WebProjectTemplate<WebOSProjectSettings>() {
+    // The name starts with the product name, which begins with a lowercase letter.
+    @Suppress("DialogTitleCapitalization")
     override fun getName(): String = WebOSStudioBundle.message("project.generator.name")
 
     override fun getDescription(): String = WebOSStudioBundle.message("project.generator.description")
@@ -83,7 +85,10 @@ internal class WebOSProjectGenerator : WebProjectTemplate<WebOSProjectSettings>(
          * The arguments of `ares-generate` for a project folder. The wizard has already created the folder, so the
          * CLI is told to write into it instead of asking; files it does not generate are left alone.
          */
-        fun arguments(baseDir: VirtualFile, settings: WebOSProjectSettings): List<String> =
-            listOf("--overwrite") + settings.toAppProperties(baseDir.name).toArguments() + baseDir.path
+        fun arguments(baseDir: VirtualFile, settings: WebOSProjectSettings): List<String> = buildList {
+            add("--overwrite")
+            addAll(settings.toAppProperties(baseDir.name).toArguments())
+            add(baseDir.path)
+        }
     }
 }
