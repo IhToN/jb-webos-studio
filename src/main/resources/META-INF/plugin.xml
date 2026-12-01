@@ -8,6 +8,7 @@
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.lang</depends>
     <depends>JavaScript</depends>
+    <depends>com.intellij.modules.json</depends>
 
     <resource-bundle>messages.WebOSStudio</resource-bundle>
 
@@ -25,6 +26,10 @@
 
         <configurationType implementation="com.atalgaba.jbwebosstudio.run.WebOSAppConfigurationType"/>
         <runConfigurationProducer implementation="com.atalgaba.jbwebosstudio.run.WebOSAppRunConfigurationProducer"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="JavaScript.JsonSchema">
+        <ProviderFactory implementation="com.atalgaba.jbwebosstudio.schema.AppInfoSchemaProviderFactory"/>
     </extensions>
 
     <actions>
