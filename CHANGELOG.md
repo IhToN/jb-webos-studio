@@ -6,11 +6,39 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased changes
 
+### Feature
+- manage devices from a dialog [`7d2424b`](https://github.com/IhToN/jb-webos-studio/commit/7d2424b)
+- add, change, remove and set the default device [`8a610ff`](https://github.com/IhToN/jb-webos-studio/commit/8a610ff)
+- run an app from its folder or appinfo.json [`45a2d8a`](https://github.com/IhToN/jb-webos-studio/commit/45a2d8a)
+- add the webOS App run configuration [`23e1839`](https://github.com/IhToN/jb-webos-studio/commit/23e1839)
+- read appinfo.json and locate built packages [`74a2df9`](https://github.com/IhToN/jb-webos-studio/commit/74a2df9)
+- run several cli commands as one process [`7cd7039`](https://github.com/IhToN/jb-webos-studio/commit/7cd7039)
+
+### Bug Fixes
+- answer the passphrase prompt only when it appears [`869123c`](https://github.com/IhToN/jb-webos-studio/commit/869123c)
+- show the node interpreter label without its mnemonic marker [`a59e641`](https://github.com/IhToN/jb-webos-studio/commit/a59e641)
+- accept folder names with spaces and hyphens [`4dce2fc`](https://github.com/IhToN/jb-webos-studio/commit/4dce2fc)
+
 ### Documentation
+- update changelog - 0.1.7 [`335dfdd`](https://github.com/IhToN/jb-webos-studio/commit/335dfdd)
 - update changelog - 0.1.7 [`66a27af`](https://github.com/IhToN/jb-webos-studio/commit/66a27af)
 - update changelog - 0.1.7 [`afc4363`](https://github.com/IhToN/jb-webos-studio/commit/afc4363)
 
+### Test
+- check device operations and key retrieval on a real cli [`94f0445`](https://github.com/IhToN/jb-webos-studio/commit/94f0445)
+- cover device settings, operations and the passphrase prompt [`5cbb2c6`](https://github.com/IhToN/jb-webos-studio/commit/5cbb2c6)
+- list devices through the device manager [`ed92d16`](https://github.com/IhToN/jb-webos-studio/commit/ed92d16)
+- skip node and cli dependent tests instead of failing them [`cc7ae2b`](https://github.com/IhToN/jb-webos-studio/commit/cc7ae2b)
+- check the built commands against a real cli install [`efdad37`](https://github.com/IhToN/jb-webos-studio/commit/efdad37)
+- run the package, install and launch chain [`bf515a7`](https://github.com/IhToN/jb-webos-studio/commit/bf515a7)
+- cover settings, validation and creation from context [`ce438a7`](https://github.com/IhToN/jb-webos-studio/commit/ce438a7)
+- cover appinfo.json reading and package lookup [`c899ffc`](https://github.com/IhToN/jb-webos-studio/commit/c899ffc)
+- cover running cli commands in sequence [`6c54703`](https://github.com/IhToN/jb-webos-studio/commit/6c54703)
+- cover folder name validation [`f3dc4bd`](https://github.com/IhToN/jb-webos-studio/commit/f3dc4bd)
+
 ### Build
+- rerun the tests when the real cli folder changes [`73ee516`](https://github.com/IhToN/jb-webos-studio/commit/73ee516)
+- add a task to run the plugin in a locally installed ide [`6139751`](https://github.com/IhToN/jb-webos-studio/commit/6139751)
 - use multi-dollar interpolation in changelog header regex [`638ec31`](https://github.com/IhToN/jb-webos-studio/commit/638ec31)
 - migrate to IntelliJ Platform Gradle Plugin 2.x [`8baa9ae`](https://github.com/IhToN/jb-webos-studio/commit/8baa9ae)
 - Bump org.jetbrains:marketplace-zip-signer [`6b01746`](https://github.com/IhToN/jb-webos-studio/commit/6b01746)
@@ -25,10 +53,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Bump org.gradle.toolchains.foojay-resolver-convention [`c6da519`](https://github.com/IhToN/jb-webos-studio/commit/c6da519)
 
 ### Refactor
+- silence the title capitalization check for the product name [`43c45b2`](https://github.com/IhToN/jb-webos-studio/commit/43c45b2)
+- name the cli command behind each device operation [`3365737`](https://github.com/IhToN/jb-webos-studio/commit/3365737)
+- run a command to completion in one place [`6ea7076`](https://github.com/IhToN/jb-webos-studio/commit/6ea7076)
+- extract the folder chooser field [`c0ec85f`](https://github.com/IhToN/jb-webos-studio/commit/c0ec85f)
 - address Qodana capitalization and operator findings [`4189048`](https://github.com/IhToN/jb-webos-studio/commit/4189048)
 - run the CLI through Node in the Run tool window [`7b89bf7`](https://github.com/IhToN/jb-webos-studio/commit/7b89bf7)
 
 ### Other
+- Merge pull request #91 from IhToN/feat/run-configuration [`69713e8`](https://github.com/IhToN/jb-webos-studio/commit/69713e8)
 - Merge pull request #90 from IhToN/refactor/phase-1-foundations [`05b46bd`](https://github.com/IhToN/jb-webos-studio/commit/05b46bd)
 - Merge pull request #89 from IhToN/build/intellij-platform-gradle-plugin-2 [`784384b`](https://github.com/IhToN/jb-webos-studio/commit/784384b)
 - Merge remote-tracking branch 'origin/main' into build/intellij-platform-gradle-plugin-2 [`c7bb9dd`](https://github.com/IhToN/jb-webos-studio/commit/c7bb9dd)
