@@ -1,7 +1,9 @@
 package com.atalgaba.jbwebosstudio.tizen.sdk
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -18,7 +20,7 @@ class TizenSdkTest {
         val extensionFolder = temporaryFolder.root.toPath()
         val tz = createFile(extensionFolder.resolve("server/sdktools/data/tools/tizen-core/tz"))
 
-        val sdk = TizenSdk.find(extensionFolder, windows = false)
+        val sdk = TizenSdk.find(extensionFolder, SdkHost.LINUX)
 
         assertEquals(tz, sdk?.tz)
     }
@@ -28,7 +30,7 @@ class TizenSdkTest {
         val sdkFolder = temporaryFolder.root.toPath()
         val tz = createFile(sdkFolder.resolve("data/tools/tizen-core/tz"))
 
-        val sdk = TizenSdk.find(sdkFolder, windows = false)
+        val sdk = TizenSdk.find(sdkFolder, SdkHost.LINUX)
 
         assertEquals(tz, sdk?.tz)
     }
@@ -39,7 +41,7 @@ class TizenSdkTest {
         createFile(sdkFolder.resolve("data/tools/tizen-core/tz"))
         val tz = createFile(sdkFolder.resolve("data/tools/tizen-core/tz.exe"))
 
-        val sdk = TizenSdk.find(sdkFolder, windows = true)
+        val sdk = TizenSdk.find(sdkFolder, SdkHost.WINDOWS)
 
         assertEquals(tz, sdk?.tz)
     }
@@ -49,7 +51,7 @@ class TizenSdkTest {
         val folder = temporaryFolder.root.toPath()
         Files.createDirectories(folder.resolve("data/tools/tizen-core/tz"))
 
-        assertNull(TizenSdk.find(folder, windows = false))
+        assertNull(TizenSdk.find(folder, SdkHost.LINUX))
     }
 
     @Test
@@ -58,6 +60,58 @@ class TizenSdkTest {
             Path.of("/home/me/.tizen-extension-platform"),
             TizenSdk.defaultFolder(Path.of("/home/me")),
         )
+    }
+
+    @Test
+    fun `a tool is an application bundle on macOS`() {
+        val sdk = createSdk(SdkHost.MAC)
+        val bundle = Files.createDirectories(sdkFolder().resolve("data/tools/package-manager/package-manager.app"))
+
+        assertEquals(bundle, sdk.tool(TizenTool.PACKAGE_MANAGER))
+    }
+
+    @Test
+    fun `a tool is an executable named after its folder elsewhere`() {
+        val linux = createFile(sdkFolder().resolve("data/tools/device-manager/device-manager"))
+        val windows = createFile(sdkFolder().resolve("data/tools/device-manager/device-manager.exe"))
+
+        assertEquals(linux, createSdk(SdkHost.LINUX).tool(TizenTool.DEVICE_MANAGER))
+        assertEquals(windows, createSdk(SdkHost.WINDOWS).tool(TizenTool.DEVICE_MANAGER))
+    }
+
+    @Test
+    fun `a tool that is not installed is not found`() {
+        assertNull(createSdk(SdkHost.MAC).tool(TizenTool.EMULATOR_MANAGER))
+    }
+
+    @Test
+    fun `the service runs when the process it recorded is alive`() {
+        val sdk = createSdk(SdkHost.LINUX)
+        Files.writeString(temporaryFolder.root.toPath().resolve("server/conn.json"), """{"port": 54503, "pid": 4242}""")
+
+        assertTrue(sdk.isServiceRunning { pid -> pid == 4242L })
+        assertFalse(sdk.isServiceRunning { false })
+    }
+
+    @Test
+    fun `the service does not run without a readable connection file`() {
+        val sdk = createSdk(SdkHost.LINUX)
+        assertFalse(sdk.isServiceRunning { true })
+
+        Files.writeString(temporaryFolder.root.toPath().resolve("server/conn.json"), "not json")
+        assertFalse(sdk.isServiceRunning { true })
+
+        Files.writeString(temporaryFolder.root.toPath().resolve("server/conn.json"), """{"port": 54503}""")
+        assertFalse(sdk.isServiceRunning { true })
+    }
+
+    private fun sdkFolder(): Path = temporaryFolder.root.toPath().resolve("server/sdktools")
+
+    /** An SDK laid out the way the Visual Studio Code extension installs it. */
+    private fun createSdk(host: SdkHost): TizenSdk {
+        val tz = sdkFolder().resolve("data/tools/tizen-core").resolve(if (host == SdkHost.WINDOWS) "tz.exe" else "tz")
+        if (!Files.exists(tz)) createFile(tz)
+        return TizenSdk.find(temporaryFolder.root.toPath(), host)!!
     }
 
     private fun createFile(path: Path): Path {
