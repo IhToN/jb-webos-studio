@@ -89,7 +89,8 @@ internal class TizenAppSettingsEditor : SettingsEditor<TizenAppRunConfiguration>
      */
     private fun loadSuggestions() {
         ApplicationManager.getApplication().executeOnPooledThread {
-            val serials = suggestions { TizenDevices.getInstance().list().map { it.serial } }
+            // A device that is offline cannot take an app, so it is not suggested.
+            val serials = suggestions { TizenDevices.getInstance().list().filter { it.isReady }.map { it.serial } }
             val profiles = suggestions {
                 val output = TizenCli.getInstance().execute(TzCommand.SECURITY_PROFILES, TzArguments.listSigningProfiles())
                 SigningProfileListParser.parse(output)
