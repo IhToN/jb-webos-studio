@@ -23,6 +23,10 @@ internal class TizenSdk private constructor(private val root: Path, private val 
     val tz: Path
         get() = tools.resolve(TZ_DIRECTORY).resolve(executableName(TZ_NAME))
 
+    /** The `sdb` command, which lists and connects devices. It is a single file among the tool folders. */
+    val sdb: Path
+        get() = tools.resolve(executableName(SDB_NAME))
+
     /** The program of [tool], or `null` when that tool is not installed. On macOS it is an application bundle. */
     fun tool(tool: TizenTool): Path? {
         val name = tool.directoryName
@@ -61,6 +65,7 @@ internal class TizenSdk private constructor(private val root: Path, private val 
     companion object {
         private const val TZ_DIRECTORY = "tizen-core"
         private const val TZ_NAME = "tz"
+        private const val SDB_NAME = "sdb"
         private const val SERVICE_CONNECTION_FILE = "conn.json"
         private val TOOLS: Path = Path.of("data", "tools")
         private val SDK_IN_EXTENSION_FOLDER: Path = Path.of("server", "sdktools")
