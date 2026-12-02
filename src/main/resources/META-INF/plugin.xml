@@ -56,6 +56,9 @@
         </group>
         <group id="tizen.tools" icon="/icons/tizen.svg" popup="true">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="tizen.devices.manage"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.ManageTizenDevicesAction"/>
+            <separator/>
             <action id="tizen.tools.packageManager"
                     class="com.atalgaba.jbwebosstudio.tizen.actions.OpenPackageManagerAction"/>
             <action id="tizen.tools.certificateManager"
