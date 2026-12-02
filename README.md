@@ -117,8 +117,9 @@ The SDK writes `tizen_web_project.yaml` and a build folder into the app folder.
 and **Emulator Manager**. Use the Package Manager to install a TV version, the Certificate Manager to create the
 certificate profile that signs your packages and the Device Manager to connect a TV.
 
-The tools belong to the SDK and need its background service, which Visual Studio Code starts: keep Visual Studio Code
-open with the Tizen Extension while you use them. When no SDK is found, the menu points you to the extension.
+The tools belong to the SDK and need its background service. The plugin starts that service when it is not running
+and stops it when the IDE closes, so Visual Studio Code is only needed to install the SDK. When no SDK is found, the
+menu points you to the extension.
 
 ### Package and install by hand
 
