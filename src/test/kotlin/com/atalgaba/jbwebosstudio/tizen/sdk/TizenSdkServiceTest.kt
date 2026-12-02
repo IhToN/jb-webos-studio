@@ -14,12 +14,17 @@ import java.nio.file.attribute.PosixFilePermissions
 class TizenSdkServiceTest : BasePlatformTestCase() {
     private lateinit var extensionFolder: Path
     private lateinit var service: TizenSdkService
+    private val initialized = mutableListOf<ServiceConnection>()
+    private var initializationError: ExecutionException? = null
 
     override fun setUp() {
         super.setUp()
         extensionFolder = Files.createTempDirectory("tizen-extension")
         Files.createFile(Files.createDirectories(extensionFolder.resolve("server/sdktools/data/tools/tizen-core")).resolve("tz"))
-        service = TizenSdkService()
+        service = TizenSdkService { connection ->
+            initializationError?.let { throw it }
+            initialized += connection
+        }
     }
 
     override fun tearDown() {
@@ -42,15 +47,45 @@ class TizenSdkServiceTest : BasePlatformTestCase() {
         waitUntil { !sdk.isServiceRunning() }
     }
 
+    fun `test gives the service a port and initialises it once it is up`() {
+        if (SystemInfo.isWindows) return
+        val sdk = createSdk(RECORD_AND_STAY)
+
+        service.ensureRunning(sdk, TIMEOUT_MS)
+
+        val connection = initialized.single()
+        assertTrue(connection.port > 0)
+        assertEquals("secret", connection.token)
+        assertEquals(sdk.serviceConnection()!!.pid, connection.pid)
+    }
+
+    fun `test stops the service when it cannot be initialised`() {
+        if (SystemInfo.isWindows) return
+        val sdk = createSdk(RECORD_AND_STAY)
+        initializationError = ExecutionException("no such call")
+
+        try {
+            service.ensureRunning(sdk, TIMEOUT_MS)
+            fail("Expected an ExecutionException")
+        } catch (expected: ExecutionException) {
+            assertEquals("no such call", expected.message)
+        }
+        waitUntil { !sdk.isServiceRunning() }
+    }
+
     fun `test leaves a running service alone`() {
         if (SystemInfo.isWindows) return
         val sdk = createSdk("#!/bin/sh\necho started >> \"$(dirname \"$0\")/starts\"\n")
         // The test's own process stands in for a service somebody else started.
-        Files.writeString(extensionFolder.resolve("server/conn.json"), """{"pid": ${ProcessHandle.current().pid()}}""")
+        Files.writeString(
+            extensionFolder.resolve("server/conn.json"),
+            """{"port": 1, "token": "secret", "pid": ${ProcessHandle.current().pid()}}""",
+        )
 
         service.ensureRunning(sdk, TIMEOUT_MS)
 
         assertFalse(Files.exists(extensionFolder.resolve("server/starts")))
+        assertEmpty(initialized)
     }
 
     fun `test fails when the service stops before it is ready`() {
@@ -93,8 +128,12 @@ class TizenSdkServiceTest : BasePlatformTestCase() {
     private companion object {
         const val TIMEOUT_MS = 10_000L
 
-        /** Like the real service: records its process ID in `conn.json`, then keeps running until it is stopped. */
-        const val RECORD_AND_STAY =
-            "#!/bin/sh\necho \"{\\\"port\\\": 1, \\\"pid\\\": $$}\" > \"$(dirname \"$0\")/conn.json\"\nexec sleep 60\n"
+        /**
+         * Like the real service: records the port it was given and its process ID in `conn.json`, then keeps
+         * running until it is stopped.
+         */
+        const val RECORD_AND_STAY = "#!/bin/sh\n" +
+            "echo \"{\\\"port\\\": \$TIZEN_SERVER_PORT, \\\"token\\\": \\\"secret\\\", \\\"pid\\\": $$}\"" +
+            " > \"$(dirname \"$0\")/conn.json\"\nexec sleep 60\n"
     }
 }

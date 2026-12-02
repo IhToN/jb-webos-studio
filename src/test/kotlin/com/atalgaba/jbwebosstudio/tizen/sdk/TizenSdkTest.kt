@@ -87,7 +87,7 @@ class TizenSdkTest {
     @Test
     fun `the service runs when the process it recorded is alive`() {
         val sdk = createSdk(SdkHost.LINUX)
-        Files.writeString(temporaryFolder.root.toPath().resolve("server/conn.json"), """{"port": 54503, "pid": 4242}""")
+        Files.writeString(temporaryFolder.root.toPath().resolve("server/conn.json"), """{"port": 54503, "token": "secret", "pid": 4242}""")
 
         assertTrue(sdk.isServiceRunning { pid -> pid == 4242L })
         assertFalse(sdk.isServiceRunning { false })
@@ -103,6 +103,22 @@ class TizenSdkTest {
 
         Files.writeString(temporaryFolder.root.toPath().resolve("server/conn.json"), """{"port": 54503}""")
         assertFalse(sdk.isServiceRunning { true })
+    }
+
+    @Test
+    fun `reads how to reach the service without showing its token`() {
+        val sdk = createSdk(SdkHost.LINUX)
+        Files.writeString(
+            temporaryFolder.root.toPath().resolve("server/conn.json"),
+            """{"port": 54503, "token": "secret", "pid": 4242, "startedAt": "2026-12-02T08:45:37.537Z"}""",
+        )
+
+        val connection = sdk.serviceConnection()!!
+
+        assertEquals(54503, connection.port)
+        assertEquals("secret", connection.token)
+        assertEquals(4242L, connection.pid)
+        assertFalse("secret" in connection.toString())
     }
 
     @Test
