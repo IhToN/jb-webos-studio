@@ -22,7 +22,9 @@ class TizenServiceInitializerTest {
         server.createContext("/") { exchange ->
             val body = String(exchange.requestBody.readAllBytes(), Charsets.UTF_8)
             requests += "${exchange.requestMethod} ${exchange.requestURI} ${exchange.requestHeaders.getFirst("Authorization")} $body"
-            exchange.sendResponseHeaders(status, -1)
+            // The real service refuses a request that asks for an upgrade, as an HTTP/2 capable client does.
+            val refused = exchange.requestHeaders.containsKey("Upgrade")
+            exchange.sendResponseHeaders(if (refused) 405 else status, -1)
             exchange.close()
         }
         server.start()
