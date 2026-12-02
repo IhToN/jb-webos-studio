@@ -47,6 +47,17 @@
                 icon="/icons/wOS.svg">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
         </action>
+        <group id="tizen.tools" icon="/icons/tizen.svg" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="tizen.tools.packageManager"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenPackageManagerAction"/>
+            <action id="tizen.tools.certificateManager"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenCertificateManagerAction"/>
+            <action id="tizen.tools.deviceManager"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenDeviceManagerAction"/>
+            <action id="tizen.tools.emulatorManager"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenEmulatorManagerAction"/>
+        </group>
         <group id="com.atalgaba.jbwebosstudio.actions.GroupedActions" icon="/icons/wOS.svg" popup="true">
             <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
             <action id="webos.ares.generate"

@@ -14,9 +14,11 @@ internal class TizenCli {
 
     @Throws(TizenSdkConfigurationException::class)
     fun commandLine(command: TzCommand, arguments: List<String>, workingDirectory: Path? = null): GeneralCommandLine =
-        TzCommandLines.create(resolveSdk().tz, command, arguments, workingDirectory)
+        TzCommandLines.create(sdk().tz, command, arguments, workingDirectory)
 
-    private fun resolveSdk(): TizenSdk {
+    /** The SDK configured in Settings, or the one in the default folder when none is set. */
+    @Throws(TizenSdkConfigurationException::class)
+    fun sdk(): TizenSdk {
         val settings = TizenSettings.getInstance()
         val folder = settings.sdkFolder()
         return folder?.let(TizenSdk::find)
