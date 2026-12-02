@@ -21,6 +21,7 @@ webOS TV:
 Tizen TV:
 
 - **Run configuration**: build, sign and install a web app and launch it on a TV, optionally with the web inspector, or run it in the TV simulator of the Tizen SDK.
+- **SDK tools**: open the Package, Certificate, Device and Emulator Managers of the Tizen SDK from the Tools menu.
 
 webOS needs Node.js and the `@webos-tools/cli` package; set both in **Settings | Tools | BigScreen Studio**. Tizen
 needs the Tizen SDK that Samsung's Tizen Extension for Visual Studio Code installs.
@@ -109,6 +110,15 @@ configuration.
 - **Simulator** starts the app folder in the TV simulator of the SDK; nothing is packaged or installed.
 
 The SDK writes `tizen_web_project.yaml` and a build folder into the app folder.
+
+### Open the tools of the Tizen SDK
+
+<kbd>Tools</kbd> > <kbd>Tizen SDK</kbd> opens Samsung's **Package Manager**, **Certificate Manager**, **Device Manager**
+and **Emulator Manager**. Use the Package Manager to install a TV version, the Certificate Manager to create the
+certificate profile that signs your packages and the Device Manager to connect a TV.
+
+The tools belong to the SDK and need its background service, which Visual Studio Code starts: keep Visual Studio Code
+open with the Tizen Extension while you use them. When no SDK is found, the menu points you to the extension.
 
 ### Package and install by hand
 
