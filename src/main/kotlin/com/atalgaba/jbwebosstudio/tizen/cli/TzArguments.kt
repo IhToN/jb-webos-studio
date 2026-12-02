@@ -14,8 +14,11 @@ internal object TzArguments {
     fun install(appDirectory: Path, serial: String?): List<String> = device(serial) + project(appDirectory)
 
     /** @param debug launches the app in debug mode and opens the web inspector */
-    fun run(appDirectory: Path, serial: String?, debug: Boolean): List<String> =
-        (if (debug) listOf("--debug-mode") else emptyList()) + device(serial) + project(appDirectory)
+    fun run(appDirectory: Path, serial: String?, debug: Boolean): List<String> = buildList {
+        if (debug) add("--debug-mode")
+        addAll(device(serial))
+        addAll(project(appDirectory))
+    }
 
     /** The simulator runs the app folder as it is, so the app needs no build or package. */
     fun runInSimulator(appDirectory: Path): List<String> = listOf("--simulator") + project(appDirectory)
