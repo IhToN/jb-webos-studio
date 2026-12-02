@@ -1,6 +1,8 @@
 package com.atalgaba.jbwebosstudio
 
 import com.intellij.openapi.actionSystem.ActionManager
+import com.intellij.openapi.actionSystem.ActionPlaces
+import com.intellij.openapi.actionSystem.DefaultActionGroup
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 
 class PluginRegistrationTest : BasePlatformTestCase() {
@@ -12,6 +14,12 @@ class PluginRegistrationTest : BasePlatformTestCase() {
             "webos.ares.package" to "Create Package (.ipk)",
             "webos.ares.install" to "Install Package on Device…",
             "webos.devices.manage" to "webOS Devices…",
+            "webos.tools" to "webOS TV",
+            "tizen.tools" to "Tizen TV",
+            "tizen.tools.packageManager" to "Package Manager",
+            "tizen.tools.certificateManager" to "Certificate Manager",
+            "tizen.tools.deviceManager" to "Device Manager",
+            "tizen.tools.emulatorManager" to "Emulator Manager",
         )
 
         expectedTexts.forEach { (id, text) ->
@@ -19,5 +27,24 @@ class PluginRegistrationTest : BasePlatformTestCase() {
             assertNotNull("Action $id is not registered", action)
             assertEquals(text, action.templatePresentation.text)
         }
+    }
+
+    fun `test webos actions drop the platform name inside its tools submenu`() {
+        val expectedTexts = mapOf("webos.devices.manage" to "Devices…", "webos.apps.manage" to "Apps on Device…")
+
+        expectedTexts.forEach { (id, text) ->
+            val action = ActionManager.getInstance().getAction(id)
+            val presentation = action.templatePresentation.clone()
+            action.applyTextOverride(ActionPlaces.MAIN_MENU, presentation)
+            assertEquals(text, presentation.text)
+        }
+    }
+
+    fun `test each platform has one submenu in the tools menu`() {
+        val toolsMenu = ActionManager.getInstance().getAction("ToolsMenu") as DefaultActionGroup
+        val children = toolsMenu.getChildren(null).map { ActionManager.getInstance().getId(it) }
+
+        assertContainsElements(children, "webos.tools", "tizen.tools")
+        assertDoesntContain(children, "webos.devices.manage", "webos.apps.manage")
     }
 }

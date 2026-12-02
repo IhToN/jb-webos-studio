@@ -16,9 +16,17 @@ internal object WebOSNotifier {
         Notification(GROUP_ID, title, content, NotificationType.WARNING).notify(project)
     }
 
-    fun error(project: Project, title: @Nls String, content: @Nls String) {
-        Notification(GROUP_ID, title, content, NotificationType.ERROR).notify(project)
+    fun error(project: Project, title: @Nls String, content: @Nls String, actions: List<NotificationAction> = emptyList()) {
+        val notification = Notification(GROUP_ID, title, content, NotificationType.ERROR)
+        actions.forEach(notification::addAction)
+        notification.notify(project)
     }
+
+    /** An action that opens the plugin's settings page. */
+    fun configureAction(project: Project): NotificationAction =
+        NotificationAction.createSimpleExpiring(WebOSStudioBundle.message("notification.action.configure")) {
+            ShowSettingsUtil.getInstance().showSettingsDialog(project, PluginSettingsConfigurable::class.java)
+        }
 
     /** Reports a problem the user fixes in Settings, and offers to open them. */
     fun configurationError(project: Project, content: @Nls String) {
@@ -27,10 +35,6 @@ internal object WebOSNotifier {
             WebOSStudioBundle.message("notification.cli.not.configured.title"),
             content,
             NotificationType.ERROR,
-        ).addAction(
-            NotificationAction.createSimpleExpiring(WebOSStudioBundle.message("notification.action.configure")) {
-                ShowSettingsUtil.getInstance().showSettingsDialog(project, PluginSettingsConfigurable::class.java)
-            }
-        ).notify(project)
+        ).addAction(configureAction(project)).notify(project)
     }
 }

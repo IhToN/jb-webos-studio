@@ -26,6 +26,8 @@
 
         <configurationType implementation="com.atalgaba.jbwebosstudio.webos.run.WebOSAppConfigurationType"/>
         <runConfigurationProducer implementation="com.atalgaba.jbwebosstudio.webos.run.WebOSAppRunConfigurationProducer"/>
+        <configurationType implementation="com.atalgaba.jbwebosstudio.tizen.run.TizenAppConfigurationType"/>
+        <runConfigurationProducer implementation="com.atalgaba.jbwebosstudio.tizen.run.TizenAppRunConfigurationProducer"/>
 
         <directoryProjectGenerator implementation="com.atalgaba.jbwebosstudio.webos.project.WebOSProjectGenerator"/>
     </extensions>
@@ -38,13 +40,31 @@
         <action id="webos.devices.manage"
                 class="com.atalgaba.jbwebosstudio.webos.actions.ManageDevicesAction"
                 icon="/icons/wOS.svg">
-            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <override-text place="MainMenu"/>
         </action>
         <action id="webos.apps.manage"
                 class="com.atalgaba.jbwebosstudio.webos.actions.ManageDeviceAppsAction"
                 icon="/icons/wOS.svg">
-            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <override-text place="MainMenu"/>
         </action>
+        <!-- One entry per platform in the Tools menu. Inside it the actions drop the platform name, see the
+             MainMenu texts in the bundle. -->
+        <group id="webos.tools" icon="/icons/wOS.svg" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <reference ref="webos.devices.manage"/>
+            <reference ref="webos.apps.manage"/>
+        </group>
+        <group id="tizen.tools" icon="/icons/tizen.svg" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="tizen.tools.packageManager"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenPackageManagerAction"/>
+            <action id="tizen.tools.certificateManager"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenCertificateManagerAction"/>
+            <action id="tizen.tools.deviceManager"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenDeviceManagerAction"/>
+            <action id="tizen.tools.emulatorManager"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenEmulatorManagerAction"/>
+        </group>
         <group id="com.atalgaba.jbwebosstudio.actions.GroupedActions" icon="/icons/wOS.svg" popup="true">
             <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
             <action id="webos.ares.generate"

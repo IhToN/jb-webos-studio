@@ -1,0 +1,151 @@
+package com.atalgaba.jbwebosstudio.tizen.sdk
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import java.nio.file.Files
+import java.nio.file.Path
+
+class TizenSdkTest {
+
+    @get:Rule
+    val temporaryFolder = TemporaryFolder()
+
+    @Test
+    fun `finds the SDK in the folder of the Visual Studio Code extension`() {
+        val extensionFolder = temporaryFolder.root.toPath()
+        val tz = createFile(extensionFolder.resolve("server/sdktools/data/tools/tizen-core/tz"))
+
+        val sdk = TizenSdk.find(extensionFolder, SdkHost.LINUX)
+
+        assertEquals(tz, sdk?.tz)
+    }
+
+    @Test
+    fun `finds the SDK when its own folder is given`() {
+        val sdkFolder = temporaryFolder.root.toPath()
+        val tz = createFile(sdkFolder.resolve("data/tools/tizen-core/tz"))
+
+        val sdk = TizenSdk.find(sdkFolder, SdkHost.LINUX)
+
+        assertEquals(tz, sdk?.tz)
+    }
+
+    @Test
+    fun `looks for an exe file on Windows`() {
+        val sdkFolder = temporaryFolder.root.toPath()
+        createFile(sdkFolder.resolve("data/tools/tizen-core/tz"))
+        val tz = createFile(sdkFolder.resolve("data/tools/tizen-core/tz.exe"))
+
+        val sdk = TizenSdk.find(sdkFolder, SdkHost.WINDOWS)
+
+        assertEquals(tz, sdk?.tz)
+    }
+
+    @Test
+    fun `finds nothing in a folder without the tz command`() {
+        val folder = temporaryFolder.root.toPath()
+        Files.createDirectories(folder.resolve("data/tools/tizen-core/tz"))
+
+        assertNull(TizenSdk.find(folder, SdkHost.LINUX))
+    }
+
+    @Test
+    fun `the default folder is the one the extension uses in the user home`() {
+        assertEquals(
+            Path.of("/home/me/.tizen-extension-platform"),
+            TizenSdk.defaultFolder(Path.of("/home/me")),
+        )
+    }
+
+    @Test
+    fun `a tool is an application bundle on macOS`() {
+        val sdk = createSdk(SdkHost.MAC)
+        val bundle = Files.createDirectories(sdkFolder().resolve("data/tools/package-manager/package-manager.app"))
+
+        assertEquals(bundle, sdk.tool(TizenTool.PACKAGE_MANAGER))
+    }
+
+    @Test
+    fun `a tool is an executable named after its folder elsewhere`() {
+        val linux = createFile(sdkFolder().resolve("data/tools/device-manager/device-manager"))
+        val windows = createFile(sdkFolder().resolve("data/tools/device-manager/device-manager.exe"))
+
+        assertEquals(linux, createSdk(SdkHost.LINUX).tool(TizenTool.DEVICE_MANAGER))
+        assertEquals(windows, createSdk(SdkHost.WINDOWS).tool(TizenTool.DEVICE_MANAGER))
+    }
+
+    @Test
+    fun `a tool that is not installed is not found`() {
+        assertNull(createSdk(SdkHost.MAC).tool(TizenTool.EMULATOR_MANAGER))
+    }
+
+    @Test
+    fun `the service runs when the process it recorded is alive`() {
+        val sdk = createSdk(SdkHost.LINUX)
+        Files.writeString(temporaryFolder.root.toPath().resolve("server/conn.json"), """{"port": 54503, "token": "secret", "pid": 4242}""")
+
+        assertTrue(sdk.isServiceRunning { pid -> pid == 4242L })
+        assertFalse(sdk.isServiceRunning { false })
+    }
+
+    @Test
+    fun `the service does not run without a readable connection file`() {
+        val sdk = createSdk(SdkHost.LINUX)
+        assertFalse(sdk.isServiceRunning { true })
+
+        Files.writeString(temporaryFolder.root.toPath().resolve("server/conn.json"), "not json")
+        assertFalse(sdk.isServiceRunning { true })
+
+        Files.writeString(temporaryFolder.root.toPath().resolve("server/conn.json"), """{"port": 54503}""")
+        assertFalse(sdk.isServiceRunning { true })
+    }
+
+    @Test
+    fun `reads how to reach the service without showing its token`() {
+        val sdk = createSdk(SdkHost.LINUX)
+        Files.writeString(
+            temporaryFolder.root.toPath().resolve("server/conn.json"),
+            """{"port": 54503, "token": "secret", "pid": 4242, "startedAt": "2026-12-02T08:45:37.537Z"}""",
+        )
+
+        val connection = sdk.serviceConnection()!!
+
+        assertEquals(54503, connection.port)
+        assertEquals("secret", connection.token)
+        assertEquals(4242L, connection.pid)
+        assertFalse("secret" in connection.toString())
+    }
+
+    @Test
+    fun `the service launcher is the script next to the SDK`() {
+        val shell = createFile(temporaryFolder.root.toPath().resolve("server/run.sh"))
+        val batch = createFile(temporaryFolder.root.toPath().resolve("server/run.cmd"))
+
+        assertEquals(shell, createSdk(SdkHost.MAC).serviceLauncher)
+        assertEquals(batch, createSdk(SdkHost.WINDOWS).serviceLauncher)
+    }
+
+    @Test
+    fun `an SDK without the script has no service launcher`() {
+        assertNull(createSdk(SdkHost.LINUX).serviceLauncher)
+    }
+
+    private fun sdkFolder(): Path = temporaryFolder.root.toPath().resolve("server/sdktools")
+
+    /** An SDK laid out the way the Visual Studio Code extension installs it. */
+    private fun createSdk(host: SdkHost): TizenSdk {
+        val tz = sdkFolder().resolve("data/tools/tizen-core").resolve(if (host == SdkHost.WINDOWS) "tz.exe" else "tz")
+        if (!Files.exists(tz)) createFile(tz)
+        return TizenSdk.find(temporaryFolder.root.toPath(), host)!!
+    }
+
+    private fun createFile(path: Path): Path {
+        Files.createDirectories(path.parent)
+        return Files.createFile(path)
+    }
+}
