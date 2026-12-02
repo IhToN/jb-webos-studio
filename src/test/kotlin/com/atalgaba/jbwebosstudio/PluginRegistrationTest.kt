@@ -16,6 +16,7 @@ class PluginRegistrationTest : BasePlatformTestCase() {
             "webos.devices.manage" to "webOS Devices…",
             "webos.tools" to "webOS TV",
             "tizen.tools" to "Tizen TV",
+            "tizen.devices.manage" to "Devices…",
             "tizen.tools.packageManager" to "Package Manager",
             "tizen.tools.certificateManager" to "Certificate Manager",
             "tizen.tools.deviceManager" to "Device Manager",
