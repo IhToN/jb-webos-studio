@@ -1,6 +1,10 @@
 package com.atalgaba.jbwebosstudio.tizen.sdk
 
-import com.intellij.openapi.util.SystemInfo
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.longOrNull
+import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -10,15 +14,43 @@ import java.nio.file.Path
  * The extension keeps the SDK in `server/sdktools` under the folder the user chose for it, by default
  * [defaultFolder]. The command line tools are in `data/tools` of the SDK.
  */
-internal class TizenSdk private constructor(private val tools: Path, private val windows: Boolean) {
+internal class TizenSdk private constructor(private val root: Path, private val host: SdkHost) {
+    private val tools: Path = root.resolve(TOOLS)
 
     /** The `tz` command, which creates, builds, signs, installs and runs applications. */
     val tz: Path
-        get() = tools.resolve(TZ_DIRECTORY).resolve(executableName(TZ_NAME, windows))
+        get() = tools.resolve(TZ_DIRECTORY).resolve(executableName(TZ_NAME))
+
+    /** The program of [tool], or `null` when that tool is not installed. On macOS it is an application bundle. */
+    fun tool(tool: TizenTool): Path? {
+        val name = tool.directoryName
+        val program = tools.resolve(name).resolve(if (host == SdkHost.MAC) "$name.app" else executableName(name))
+        return program.takeIf { Files.exists(it) }
+    }
+
+    /**
+     * Whether the background service of the SDK runs. Visual Studio Code starts it and it writes its process ID
+     * into `conn.json` next to the SDK; the graphical tools show nothing without it.
+     */
+    fun isServiceRunning(isAlive: (Long) -> Boolean = { pid -> ProcessHandle.of(pid).map { it.isAlive }.orElse(false) }): Boolean {
+        val connection = root.resolveSibling(SERVICE_CONNECTION_FILE)
+        val pid = try {
+            Json.parseToJsonElement(Files.readString(connection)).jsonObject["pid"]?.jsonPrimitive?.longOrNull
+        } catch (e: IOException) {
+            null
+        } catch (e: IllegalArgumentException) {
+            // Not JSON, or not the object the service writes.
+            null
+        }
+        return pid != null && isAlive(pid)
+    }
+
+    private fun executableName(name: String): String = if (host == SdkHost.WINDOWS) "$name.exe" else name
 
     companion object {
         private const val TZ_DIRECTORY = "tizen-core"
         private const val TZ_NAME = "tz"
+        private const val SERVICE_CONNECTION_FILE = "conn.json"
         private val TOOLS: Path = Path.of("data", "tools")
         private val SDK_IN_EXTENSION_FOLDER: Path = Path.of("server", "sdktools")
 
@@ -31,11 +63,9 @@ internal class TizenSdk private constructor(private val tools: Path, private val
          *
          * @return `null` when neither has the `tz` command
          */
-        fun find(folder: Path, windows: Boolean = SystemInfo.isWindows): TizenSdk? =
+        fun find(folder: Path, host: SdkHost = SdkHost.current()): TizenSdk? =
             sequenceOf(folder, folder.resolve(SDK_IN_EXTENSION_FOLDER))
-                .map { TizenSdk(it.resolve(TOOLS), windows) }
+                .map { TizenSdk(it, host) }
                 .firstOrNull { Files.isRegularFile(it.tz) }
-
-        private fun executableName(name: String, windows: Boolean): String = if (windows) "$name.exe" else name
     }
 }
