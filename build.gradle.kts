@@ -1,6 +1,5 @@
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
-import org.jetbrains.changelog.date
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 fun properties(key: String) = providers.gradleProperty(key)
@@ -79,26 +78,11 @@ intellijPlatform {
 
         val changelog = project.changelog // local variable for configuration cache compatibility
 
-        // What users see as the plugin's "What's New" text: these changelog sections, plus the dependency updates of
-        // the Build section. The generated changelog also has sections for tests, builds, refactorings and merge
-        // commits, which say nothing to them. The release notes on GitHub keep the same parts, see
-        // .github/scripts/release-notes.awk. Local variables for configuration cache compatibility.
-        val userFacingSections = setOf("Feature", "Bug Fixes", "Performance")
-        // How Dependabot starts its commit subjects; the project's own commits are written in lower case.
-        val dependencyUpdatePrefix = "Bump "
-
-        // Get the latest available change notes from the changelog file
+        // The plugin's "What's New" text: the section of this version in CHANGELOG.md, or what is unreleased.
         changeNotes = properties("pluginVersion").map { pluginVersion ->
             with(changelog) {
-                val item = getOrNull(pluginVersion) ?: getUnreleased()
-                val dependencies = item.sections["Build"].orEmpty()
-                    .filter { it.removePrefix("- ").startsWith(dependencyUpdatePrefix) }
-                    .toSet()
-                val sections = item.sections.filterKeys { it in userFacingSections } +
-                    if (dependencies.isEmpty()) emptyMap() else mapOf("Dependencies" to dependencies)
                 renderItem(
-                    item
-                        .copy(item.version, item.header, item.summary, item.isUnreleased, sections)
+                    (getOrNull(pluginVersion) ?: getUnreleased())
                         .withHeader(false)
                         .withEmptySections(false),
                     Changelog.OutputType.HTML,
@@ -147,8 +131,6 @@ intellijPlatform {
 changelog {
     groups.empty()
     repositoryUrl = properties("pluginRepositoryUrl")
-    header.set(provider { "[${version.get()}] - ${date()}" })
-    headerParserRegex.set($$"""^v?((0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?)$""".toRegex())
 }
 
 // Configure Gradle Kover Plugin - read more: https://github.com/Kotlin/kotlinx-kover#configuration
