@@ -20,7 +20,8 @@ import com.intellij.openapi.vfs.VfsUtil
 import java.nio.file.Path
 
 /**
- * Builds the app, packages and signs it, installs the package and launches the app on a device.
+ * Builds the app, packages and signs it, installs the package and launches the app on a device. A certificate
+ * profile chosen in the configuration is recorded in the project file of the app first.
  *
  * When the configuration targets the simulator, the app folder is started there as it is.
  */
@@ -54,7 +55,13 @@ internal class TizenAppRunState(
 
     private fun deviceSteps(appDirectory: Path): List<CliStep> {
         val serial = configuration.deviceSerial
-        return listOf(
+        val signingStep = configuration.signingProfile?.let { profile ->
+            CliStep(WebOSStudioBundle.message("tizen.run.step.signing.profile", profile)) {
+                commandLine(TzCommand.SET, TzArguments.setSigningProfile(appDirectory, profile))
+            }
+        }
+        return listOfNotNull(
+            signingStep,
             step("tizen.run.step.build", appDirectory, TzCommand.BUILD, TzArguments.build(appDirectory)),
             step("tizen.run.step.package", appDirectory, TzCommand.PACK, TzArguments.pack(appDirectory)),
             step("tizen.run.step.install", appDirectory, TzCommand.INSTALL, TzArguments.install(appDirectory, serial)),

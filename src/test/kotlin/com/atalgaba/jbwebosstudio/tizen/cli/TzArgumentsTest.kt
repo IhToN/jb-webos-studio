@@ -36,6 +36,25 @@ class TzArgumentsTest {
     }
 
     @Test
+    fun `records the certificate profile in the project of the app`() {
+        assertEquals(
+            listOf("--signing-profile", "tv-samsung", "--proj-dir", appDirectory.toString()),
+            TzArguments.setSigningProfile(appDirectory, "tv-samsung"),
+        )
+    }
+
+    @Test
+    fun `creates a web app from a template in a parent folder`() {
+        assertEquals(
+            listOf(
+                "--template", "Basic_Empty", "--project-name", "Hello", "--type", "web",
+                "--profile", "tv-samsung-10.0", "--ws-dir", "apps",
+            ),
+            TzArguments.newWebApp(Path.of("apps"), "Hello", "Basic_Empty", "tv-samsung-10.0"),
+        )
+    }
+
+    @Test
     fun `starts the app folder in the simulator`() {
         assertEquals(
             listOf("--simulator", "--proj-dir", appDirectory.toString()),

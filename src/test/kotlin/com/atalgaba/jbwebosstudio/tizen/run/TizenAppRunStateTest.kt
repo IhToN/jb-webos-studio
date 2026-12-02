@@ -59,6 +59,17 @@ class TizenAppRunStateTest : BasePlatformTestCase() {
         )
     }
 
+    fun `test records the chosen certificate profile before building`() {
+        if (SystemInfo.isWindows) return
+        useFakeSdk()
+
+        val result = run(deviceSerial = null, signingProfile = "tv-samsung")
+
+        assertEquals(0, result.exitCode)
+        assertEquals("tz set --signing-profile tv-samsung --proj-dir $appDirectory", result.commands.first())
+        assertEquals(5, result.commands.size)
+    }
+
     fun `test launches in debug mode on the only connected device`() {
         if (SystemInfo.isWindows) return
         useFakeSdk()
@@ -108,12 +119,18 @@ class TizenAppRunStateTest : BasePlatformTestCase() {
         TizenSettings.getInstance().sdkPath = sdkFolder.toString()
     }
 
-    private fun run(deviceSerial: String?, openWebInspector: Boolean = false, runInSimulator: Boolean = false): Result {
+    private fun run(
+        deviceSerial: String?,
+        openWebInspector: Boolean = false,
+        runInSimulator: Boolean = false,
+        signingProfile: String? = null,
+    ): Result {
         val settings = RunManager.getInstance(project)
             .createConfiguration("hello", runConfigurationType<TizenAppConfigurationType>())
         val configuration = settings.configuration as TizenAppRunConfiguration
         configuration.appDirectory = appDirectory.toString()
         configuration.deviceSerial = deviceSerial
+        configuration.signingProfile = signingProfile
         configuration.openWebInspector = openWebInspector
         configuration.runInSimulator = runInSimulator
 

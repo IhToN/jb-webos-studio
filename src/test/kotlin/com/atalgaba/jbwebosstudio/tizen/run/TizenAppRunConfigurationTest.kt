@@ -26,15 +26,18 @@ class TizenAppRunConfigurationTest : BasePlatformTestCase() {
 
         configuration.appDirectory = "  "
         configuration.deviceSerial = ""
+        configuration.signingProfile = " "
 
         assertNull(configuration.appDirectory)
         assertNull(configuration.deviceSerial)
+        assertNull(configuration.signingProfile)
     }
 
     fun `test keeps its settings when saved and loaded`() {
         val saved = createConfiguration().apply {
             appDirectory = "/projects/app"
             deviceSerial = " 192.168.1.20:26101 "
+            signingProfile = " tv-samsung "
             openWebInspector = true
             runInSimulator = true
         }
@@ -46,6 +49,7 @@ class TizenAppRunConfigurationTest : BasePlatformTestCase() {
 
         assertEquals("/projects/app", loaded.appDirectory)
         assertEquals("192.168.1.20:26101", loaded.deviceSerial)
+        assertEquals("tv-samsung", loaded.signingProfile)
         assertTrue(loaded.openWebInspector)
         assertTrue(loaded.runInSimulator)
     }

@@ -34,6 +34,16 @@ internal class TizenAppRunConfiguration(project: Project, factory: Configuration
             options.deviceSerial = value?.trim()?.ifEmpty { null }
         }
 
+    /**
+     * Name of the certificate profile that signs the package, or `null` to leave the choice to the SDK: the
+     * profile recorded in the project file of the app, else the active one.
+     */
+    var signingProfile: String?
+        get() = options.signingProfile
+        set(value) {
+            options.signingProfile = value?.trim()?.ifEmpty { null }
+        }
+
     /** Launches the app in debug mode and opens the web inspector; has no effect in the simulator. */
     var openWebInspector: Boolean
         get() = options.openWebInspector
