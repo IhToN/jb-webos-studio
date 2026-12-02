@@ -36,6 +36,14 @@ class TzArgumentsTest {
     }
 
     @Test
+    fun `records the certificate profile in the project of the app`() {
+        assertEquals(
+            listOf("--signing-profile", "tv-samsung", "--proj-dir", appDirectory.toString()),
+            TzArguments.setSigningProfile(appDirectory, "tv-samsung"),
+        )
+    }
+
+    @Test
     fun `starts the app folder in the simulator`() {
         assertEquals(
             listOf("--simulator", "--proj-dir", appDirectory.toString()),
