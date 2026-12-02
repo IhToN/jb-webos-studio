@@ -8,6 +8,12 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    ignore:
+      # Version 1.13.0 is built with Kotlin 2.4: the project's Kotlin 2.2.x compiler cannot read its classes, and
+      # it brings a newer Kotlin standard library than the oldest supported IDE bundles. Take patch releases only
+      # until Kotlin is updated on purpose.
+      - dependency-name: "org.jetbrains.kotlinx:kotlinx-serialization-json"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
   # Maintain dependencies for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
