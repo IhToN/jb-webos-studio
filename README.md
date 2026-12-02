@@ -158,6 +158,18 @@ runs the tests. Some of them run the real CLI and are skipped unless `WEBOS_CLI_
 
 starts an IDE with the plugin.
 
+### Releasing
+
+[CHANGELOG.md](CHANGELOG.md) is written by hand, for users of the plugin. A pull request that changes what they see
+adds a line to the "Unreleased" section, under "Added", "Changed" or "Fixed". Tests, refactorings and build changes
+get no line.
+
+1. Every build of `main` turns the "Unreleased" section into a draft release for the version in `gradle.properties`.
+   There is no draft while the section is empty.
+2. Publishing the draft uploads the plugin to JetBrains Marketplace, with the notes of the draft as its "What's New"
+   text, and opens a pull request that moves the notes under the new version in `CHANGELOG.md`.
+3. After merging that pull request, raise `pluginVersion` in `gradle.properties` for the next release.
+
 ### Code layout
 
 Under `src/main/kotlin/com/atalgaba/jbwebosstudio`:
