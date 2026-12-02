@@ -33,8 +33,14 @@ internal object TizenServiceInitializer {
             .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(requestBody(host)))
             .build()
-        // The service is on this machine, so a proxy must not get the request.
-        val client = HttpClient.newBuilder().proxy(HttpClient.Builder.NO_PROXY).connectTimeout(CONNECT_TIMEOUT).build()
+        val client = HttpClient.newBuilder()
+            // The default asks to upgrade to HTTP/2, and the service answers any upgrade that is not a WebSocket
+            // with "405 Method Not Allowed".
+            .version(HttpClient.Version.HTTP_1_1)
+            // The service is on this machine, so a proxy must not get the request.
+            .proxy(HttpClient.Builder.NO_PROXY)
+            .connectTimeout(CONNECT_TIMEOUT)
+            .build()
         val status = try {
             send(client, request)
         } catch (e: IOException) {
