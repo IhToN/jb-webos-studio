@@ -105,6 +105,20 @@ class TizenSdkTest {
         assertFalse(sdk.isServiceRunning { true })
     }
 
+    @Test
+    fun `the service launcher is the script next to the SDK`() {
+        val shell = createFile(temporaryFolder.root.toPath().resolve("server/run.sh"))
+        val batch = createFile(temporaryFolder.root.toPath().resolve("server/run.cmd"))
+
+        assertEquals(shell, createSdk(SdkHost.MAC).serviceLauncher)
+        assertEquals(batch, createSdk(SdkHost.WINDOWS).serviceLauncher)
+    }
+
+    @Test
+    fun `an SDK without the script has no service launcher`() {
+        assertNull(createSdk(SdkHost.LINUX).serviceLauncher)
+    }
+
     private fun sdkFolder(): Path = temporaryFolder.root.toPath().resolve("server/sdktools")
 
     /** An SDK laid out the way the Visual Studio Code extension installs it. */
