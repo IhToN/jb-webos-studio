@@ -28,9 +28,13 @@ internal class TizenSdk private constructor(private val root: Path, private val 
         return program.takeIf { Files.exists(it) }
     }
 
+    /** The script that starts the background service of the SDK, or `null` when the SDK came without one. */
+    val serviceLauncher: Path?
+        get() = root.resolveSibling(if (host == SdkHost.WINDOWS) "run.cmd" else "run.sh").takeIf { Files.isRegularFile(it) }
+
     /**
-     * Whether the background service of the SDK runs. Visual Studio Code starts it and it writes its process ID
-     * into `conn.json` next to the SDK; the graphical tools show nothing without it.
+     * Whether the background service of the SDK runs. It writes its process ID into `conn.json` next to the SDK
+     * and removes the file when it stops; the graphical tools show nothing without it.
      */
     fun isServiceRunning(isAlive: (Long) -> Boolean = { pid -> ProcessHandle.of(pid).map { it.isAlive }.orElse(false) }): Boolean {
         val connection = root.resolveSibling(SERVICE_CONNECTION_FILE)

@@ -5,6 +5,7 @@ import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
 import com.atalgaba.jbwebosstudio.tizen.cli.TizenCli
 import com.atalgaba.jbwebosstudio.tizen.cli.TizenSdkConfigurationException
 import com.atalgaba.jbwebosstudio.tizen.sdk.TizenSdk
+import com.atalgaba.jbwebosstudio.tizen.sdk.TizenSdkService
 import com.atalgaba.jbwebosstudio.tizen.sdk.TizenTool
 import com.atalgaba.jbwebosstudio.tizen.sdk.TizenToolCommandLines
 import com.intellij.execution.ExecutionException
@@ -12,15 +13,16 @@ import com.intellij.ide.BrowserUtil
 import com.intellij.notification.NotificationAction
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
-import com.intellij.openapi.application.ApplicationManager
+import com.intellij.openapi.progress.ProgressIndicator
+import com.intellij.openapi.progress.Task
 import com.intellij.openapi.project.DumbAwareAction
 import com.intellij.openapi.project.Project
 
 /**
  * Opens a graphical tool of the Tizen SDK installed on this machine.
  *
- * The tools are Samsung's own programs; the plugin only starts them. When the SDK is missing, the user is pointed
- * to the Visual Studio Code extension that installs it.
+ * The tools are Samsung's own programs; the plugin only starts them, and the service of the SDK they depend on.
+ * When the SDK is missing, the user is pointed to the Visual Studio Code extension that installs it.
  */
 internal abstract class OpenTizenToolAction(private val tool: TizenTool) : DumbAwareAction() {
 
@@ -33,8 +35,10 @@ internal abstract class OpenTizenToolAction(private val tool: TizenTool) : DumbA
     override fun actionPerformed(event: AnActionEvent) {
         val project = event.project ?: return
         val toolName = templatePresentation.text
-        // Looking for the SDK and starting the tool read files and start a process.
-        ApplicationManager.getApplication().executeOnPooledThread { open(project, toolName) }
+        // Starting the service of the SDK can take a few seconds.
+        object : Task.Backgroundable(project, WebOSStudioBundle.message("tizen.service.progress.title")) {
+            override fun run(indicator: ProgressIndicator) = open(project, toolName)
+        }.queue()
     }
 
     private fun open(project: Project, toolName: String) {
@@ -51,11 +55,6 @@ internal abstract class OpenTizenToolAction(private val tool: TizenTool) : DumbA
                 WebOSStudioBundle.message("tizen.notification.tool.missing.title", toolName),
                 WebOSStudioBundle.message("tizen.notification.tool.missing.content"),
             )
-            is Problem.ServiceNotRunning -> WebOSNotifier.warning(
-                project,
-                WebOSStudioBundle.message("tizen.notification.service.not.running.title"),
-                WebOSStudioBundle.message("tizen.notification.service.not.running.content", toolName),
-            )
             is Problem.StartFailed -> WebOSNotifier.error(
                 project,
                 WebOSStudioBundle.message("tizen.notification.tool.failed.title", toolName),
@@ -66,8 +65,8 @@ internal abstract class OpenTizenToolAction(private val tool: TizenTool) : DumbA
 
     private fun start(sdk: TizenSdk): Problem? {
         val program = sdk.tool(tool) ?: return Problem.ToolMissing
-        if (!sdk.isServiceRunning()) return Problem.ServiceNotRunning
         return try {
+            TizenSdkService.getInstance().ensureRunning(sdk)
             TizenToolCommandLines.create(program).createProcess()
             null
         } catch (e: ExecutionException) {
@@ -91,7 +90,6 @@ internal abstract class OpenTizenToolAction(private val tool: TizenTool) : DumbA
 
     private sealed interface Problem {
         data object ToolMissing : Problem
-        data object ServiceNotRunning : Problem
         class StartFailed(val reason: String) : Problem
     }
 
