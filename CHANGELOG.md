@@ -6,13 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased changes
 
+### Feature
+- start the service of the sdk for its tools [`fb5314b`](https://github.com/IhToN/jb-webos-studio/commit/fb5314b)
+- give each platform one submenu in the tools menu [`1fb9c14`](https://github.com/IhToN/jb-webos-studio/commit/1fb9c14)
+- open the tools of the sdk from the tools menu [`40ea6a0`](https://github.com/IhToN/jb-webos-studio/commit/40ea6a0)
+- find the graphical tools of the sdk and its service [`544de15`](https://github.com/IhToN/jb-webos-studio/commit/544de15)
+- add the tizen app run configuration [`7603b63`](https://github.com/IhToN/jb-webos-studio/commit/7603b63)
+- add the tz arguments that take an app to a device [`427cbbb`](https://github.com/IhToN/jb-webos-studio/commit/427cbbb)
+- recognise the folder of a tizen web app [`49f0211`](https://github.com/IhToN/jb-webos-studio/commit/49f0211)
+- build command lines for the tz tool of the sdk [`fe86574`](https://github.com/IhToN/jb-webos-studio/commit/fe86574)
+- add the sdk folder to the settings page [`2bdad97`](https://github.com/IhToN/jb-webos-studio/commit/2bdad97)
+- locate the sdk that samsung's vs code extension installs [`4e61daf`](https://github.com/IhToN/jb-webos-studio/commit/4e61daf)
+
 ### Bug Fixes
+- use sentence case for the extension link [`c9e8538`](https://github.com/IhToN/jb-webos-studio/commit/c9e8538)
+- call the sdk service over http 1.1 [`7c5ce00`](https://github.com/IhToN/jb-webos-studio/commit/7c5ce00)
+- keep a started sdk service alive and initialise it [`28d2b35`](https://github.com/IhToN/jb-webos-studio/commit/28d2b35)
 - stop using platform methods that the next ide version removes [`53702d9`](https://github.com/IhToN/jb-webos-studio/commit/53702d9)
 
 ### Continuous Integration
 - shorten the pull request checks [`0d14131`](https://github.com/IhToN/jb-webos-studio/commit/0d14131)
 
 ### Documentation
+- update changelog - 0.2.2 [`3b3074a`](https://github.com/IhToN/jb-webos-studio/commit/3b3074a)
+- say the tizen tools no longer need visual studio code [`9c8f16b`](https://github.com/IhToN/jb-webos-studio/commit/9c8f16b)
+- point to the platform submenus of the tools menu [`f7ef711`](https://github.com/IhToN/jb-webos-studio/commit/f7ef711)
+- describe the tizen sdk menu [`659c7d9`](https://github.com/IhToN/jb-webos-studio/commit/659c7d9)
+- describe the tizen tv support [`95321dd`](https://github.com/IhToN/jb-webos-studio/commit/95321dd)
 - update changelog - 0.2.2 [`1db1c3e`](https://github.com/IhToN/jb-webos-studio/commit/1db1c3e)
 - update changelog - 0.2.2 [`49aaa93`](https://github.com/IhToN/jb-webos-studio/commit/49aaa93)
 - describe where platform code lives [`d733d95`](https://github.com/IhToN/jb-webos-studio/commit/d733d95)
@@ -20,6 +40,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - update changelog - v0.2.1 [`e920c9b`](https://github.com/IhToN/jb-webos-studio/commit/e920c9b)
 
 ### Test
+- refuse upgrade requests in the stand-in sdk service [`9769572`](https://github.com/IhToN/jb-webos-studio/commit/9769572)
+- cover initialising a started sdk service [`7bad3f7`](https://github.com/IhToN/jb-webos-studio/commit/7bad3f7)
+- cover starting the sdk service [`34d1e8f`](https://github.com/IhToN/jb-webos-studio/commit/34d1e8f)
+- check the platform submenus of the tools menu [`e6f41b4`](https://github.com/IhToN/jb-webos-studio/commit/e6f41b4)
+- check the tizen sdk menu is registered [`68a498f`](https://github.com/IhToN/jb-webos-studio/commit/68a498f)
+- cover the sdk tools and the service check [`3c67b01`](https://github.com/IhToN/jb-webos-studio/commit/3c67b01)
+- cover the tizen app run configuration [`9355cd9`](https://github.com/IhToN/jb-webos-studio/commit/9355cd9)
+- cover the tz arguments [`882b7a8`](https://github.com/IhToN/jb-webos-studio/commit/882b7a8)
+- cover the tz command lines [`0fc6bf1`](https://github.com/IhToN/jb-webos-studio/commit/0fc6bf1)
+- cover the sdk folder setting [`ff546b4`](https://github.com/IhToN/jb-webos-studio/commit/ff546b4)
+- cover finding the sdk folder [`102e922`](https://github.com/IhToN/jb-webos-studio/commit/102e922)
 - follow the renamed webOS settings [`889787d`](https://github.com/IhToN/jb-webos-studio/commit/889787d)
 - follow the renamed command-line helpers [`3ecf55b`](https://github.com/IhToN/jb-webos-studio/commit/3ecf55b)
 - move the webOS tests next to the code they cover [`aa0bda9`](https://github.com/IhToN/jb-webos-studio/commit/aa0bda9)
@@ -35,11 +66,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - bump the version to 0.2.2 [`9529500`](https://github.com/IhToN/jb-webos-studio/commit/9529500)
 
 ### Refactor
+- build the run arguments with a list builder [`347f14c`](https://github.com/IhToN/jb-webos-studio/commit/347f14c)
+- drop the tz commands nothing runs yet [`d0a84b8`](https://github.com/IhToN/jb-webos-studio/commit/d0a84b8)
 - give the webOS settings their own section [`d20d4ea`](https://github.com/IhToN/jb-webos-studio/commit/d20d4ea)
 - name the shared command-line helpers after what they do [`e29ad1f`](https://github.com/IhToN/jb-webos-studio/commit/e29ad1f)
 - move the webOS code into its own package [`3ba2d3c`](https://github.com/IhToN/jb-webos-studio/commit/3ba2d3c)
 
 ### Other
+- Merge pull request #114 from IhToN/feat/tizen-sdk [`6cb4c6b`](https://github.com/IhToN/jb-webos-studio/commit/6cb4c6b)
 - Merge pull request #113 from IhToN/dependabot/gradle/org.jetbrains.kotlin.jvm-2.4.21 [`340ccfd`](https://github.com/IhToN/jb-webos-studio/commit/340ccfd)
 - Merge pull request #111 from IhToN/dependabot/gradle/org.jetbrains-annotations-26.1.0 [`2869b13`](https://github.com/IhToN/jb-webos-studio/commit/2869b13)
 - Merge pull request #110 from IhToN/dependabot/gradle/gradle-wrapper-9.9.3 [`a3d2396`](https://github.com/IhToN/jb-webos-studio/commit/a3d2396)
