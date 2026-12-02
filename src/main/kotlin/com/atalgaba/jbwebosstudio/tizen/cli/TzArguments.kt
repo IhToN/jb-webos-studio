@@ -5,6 +5,23 @@ import java.nio.file.Path
 /** The arguments of the `tz` commands that take an app from its folder to a device or the simulator. */
 internal object TzArguments {
 
+    /** Lists the web app templates of every installed platform. */
+    fun listWebTemplates(): List<String> = listOf("templates", "--type", WEB_TYPE)
+
+    /**
+     * Creates a web app named [name] from [template] in a new folder of that name inside [parentDirectory].
+     * `tz` refuses a folder that exists and a name with anything but letters and digits.
+     *
+     * @param platform the platform and version the template belongs to, for example `tv-samsung-10.0`
+     */
+    fun newWebApp(parentDirectory: Path, name: String, template: String, platform: String): List<String> = listOf(
+        "--template", template,
+        "--project-name", name,
+        "--type", WEB_TYPE,
+        "--profile", platform,
+        "--ws-dir", parentDirectory.toString(),
+    )
+
     fun build(appDirectory: Path): List<String> = project(appDirectory)
 
     /**
@@ -32,6 +49,8 @@ internal object TzArguments {
 
     /** The simulator runs the app folder as it is, so the app needs no build or package. */
     fun runInSimulator(appDirectory: Path): List<String> = listOf("--simulator") + project(appDirectory)
+
+    private const val WEB_TYPE = "web"
 
     private fun project(appDirectory: Path): List<String> = listOf("--proj-dir", appDirectory.toString())
 
