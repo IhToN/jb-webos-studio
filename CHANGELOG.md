@@ -6,10 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased changes
 
+### Bug Fixes
+- stop using platform methods that the next ide version removes [`53702d9`](https://github.com/IhToN/jb-webos-studio/commit/53702d9)
+
 ### Continuous Integration
 - shorten the pull request checks [`0d14131`](https://github.com/IhToN/jb-webos-studio/commit/0d14131)
 
 ### Documentation
+- update changelog - 0.2.2 [`1db1c3e`](https://github.com/IhToN/jb-webos-studio/commit/1db1c3e)
 - update changelog - 0.2.2 [`49aaa93`](https://github.com/IhToN/jb-webos-studio/commit/49aaa93)
 - describe where platform code lives [`d733d95`](https://github.com/IhToN/jb-webos-studio/commit/d733d95)
 - update changelog - 0.2.1 [`0510932`](https://github.com/IhToN/jb-webos-studio/commit/0510932)
@@ -21,6 +25,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - move the webOS tests next to the code they cover [`aa0bda9`](https://github.com/IhToN/jb-webos-studio/commit/aa0bda9)
 
 ### Build
+- bump org.jetbrains.kotlin.jvm from 2.2.21 to 2.4.21 [`666e1a9`](https://github.com/IhToN/jb-webos-studio/commit/666e1a9)
+- bump org.jetbrains:annotations from 26.0.2 to 26.1.0 [`5dda22a`](https://github.com/IhToN/jb-webos-studio/commit/5dda22a)
+- bump gradle-wrapper from 9.7.1 to 9.9.3 [`661becc`](https://github.com/IhToN/jb-webos-studio/commit/661becc)
+- bump actions/checkout from 5 to 7 [`ab73a91`](https://github.com/IhToN/jb-webos-studio/commit/ab73a91)
+- bump jtalk/url-health-check-action from 4 to 5 [`8733bef`](https://github.com/IhToN/jb-webos-studio/commit/8733bef)
+- bump codecov/codecov-action from 5 to 7 [`1cbd30f`](https://github.com/IhToN/jb-webos-studio/commit/1cbd30f)
 - verify the plugin against two ides unless asked for all [`b5b6d36`](https://github.com/IhToN/jb-webos-studio/commit/b5b6d36)
 - bump the version to 0.2.2 [`9529500`](https://github.com/IhToN/jb-webos-studio/commit/9529500)
 
@@ -30,6 +40,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - move the webOS code into its own package [`3ba2d3c`](https://github.com/IhToN/jb-webos-studio/commit/3ba2d3c)
 
 ### Other
+- Merge pull request #113 from IhToN/dependabot/gradle/org.jetbrains.kotlin.jvm-2.4.21 [`340ccfd`](https://github.com/IhToN/jb-webos-studio/commit/340ccfd)
+- Merge pull request #111 from IhToN/dependabot/gradle/org.jetbrains-annotations-26.1.0 [`2869b13`](https://github.com/IhToN/jb-webos-studio/commit/2869b13)
+- Merge pull request #110 from IhToN/dependabot/gradle/gradle-wrapper-9.9.3 [`a3d2396`](https://github.com/IhToN/jb-webos-studio/commit/a3d2396)
+- Merge pull request #109 from IhToN/dependabot/github_actions/actions/checkout-7 [`eb23e82`](https://github.com/IhToN/jb-webos-studio/commit/eb23e82)
+- Merge pull request #108 from IhToN/dependabot/github_actions/jtalk/url-health-check-action-5 [`c0696b5`](https://github.com/IhToN/jb-webos-studio/commit/c0696b5)
+- Merge pull request #107 from IhToN/dependabot/github_actions/codecov/codecov-action-7 [`9cde8ab`](https://github.com/IhToN/jb-webos-studio/commit/9cde8ab)
+- Merge pull request #106 from IhToN/fix/removed-platform-api [`393bcf0`](https://github.com/IhToN/jb-webos-studio/commit/393bcf0)
 - Merge pull request #105 from IhToN/ci/faster-checks [`e74ecd4`](https://github.com/IhToN/jb-webos-studio/commit/e74ecd4)
 - Merge pull request #104 from IhToN/refactor/platforms [`35001d3`](https://github.com/IhToN/jb-webos-studio/commit/35001d3)
 - Merge pull request #103 from IhToN/changelog-update-v0.2.1 [`818030a`](https://github.com/IhToN/jb-webos-studio/commit/818030a)
