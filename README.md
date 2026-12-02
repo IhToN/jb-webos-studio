@@ -86,7 +86,7 @@ was started with.
 
 ### Manage devices
 
-<kbd>Tools</kbd> > <kbd>webOS Devices…</kbd> lists the devices registered in the CLI. To connect to a TV:
+<kbd>Tools</kbd> > <kbd>webOS TV</kbd> > <kbd>Devices…</kbd> lists the devices registered in the CLI. To connect to a TV:
 
 1. Install the Developer Mode app on the TV and turn Developer Mode on.
 2. Add the TV with its IP address. The defaults, port `9922` and user `prisoner`, are the ones Developer Mode uses.
@@ -95,7 +95,7 @@ was started with.
 
 ### Manage the apps on a device
 
-<kbd>Tools</kbd> > <kbd>webOS Apps on Device…</kbd> lists the installed apps of a device and whether each is running.
+<kbd>Tools</kbd> > <kbd>webOS TV</kbd> > <kbd>Apps on Device…</kbd> lists the installed apps of a device and whether each is running.
 From there you can launch, close, inspect or uninstall an app.
 
 ### Run a Tizen TV app
@@ -113,7 +113,7 @@ The SDK writes `tizen_web_project.yaml` and a build folder into the app folder.
 
 ### Open the tools of the Tizen SDK
 
-<kbd>Tools</kbd> > <kbd>Tizen SDK</kbd> opens Samsung's **Package Manager**, **Certificate Manager**, **Device Manager**
+<kbd>Tools</kbd> > <kbd>Tizen TV</kbd> opens Samsung's **Package Manager**, **Certificate Manager**, **Device Manager**
 and **Emulator Manager**. Use the Package Manager to install a TV version, the Certificate Manager to create the
 certificate profile that signs your packages and the Device Manager to connect a TV.
 
