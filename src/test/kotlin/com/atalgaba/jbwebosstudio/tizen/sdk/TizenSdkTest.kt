@@ -63,6 +63,12 @@ class TizenSdkTest {
     }
 
     @Test
+    fun `sdb is a file among the tool folders`() {
+        assertEquals(sdkFolder().resolve("data/tools/sdb"), createSdk(SdkHost.MAC).sdb)
+        assertEquals(sdkFolder().resolve("data/tools/sdb.exe"), createSdk(SdkHost.WINDOWS).sdb)
+    }
+
+    @Test
     fun `a tool is an application bundle on macOS`() {
         val sdk = createSdk(SdkHost.MAC)
         val bundle = Files.createDirectories(sdkFolder().resolve("data/tools/package-manager/package-manager.app"))
