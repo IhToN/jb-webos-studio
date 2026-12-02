@@ -5,8 +5,11 @@
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/com.atalgaba.jbwebosstudio.svg)](https://plugins.jetbrains.com/plugin/24375-webos-studio/)
 
 <!-- Plugin description -->
-Build, run and manage smart TV apps from your JetBrains IDE. BigScreen Studio currently supports LG webOS TV: it drives the
-[@webos-tools/cli](https://www.npmjs.com/package/@webos-tools/cli) commands for you, so you do not need a terminal.
+Build, run and manage smart TV apps from your JetBrains IDE. BigScreen Studio supports LG webOS TV, where it drives the
+[@webos-tools/cli](https://www.npmjs.com/package/@webos-tools/cli) commands for you, and has first support for Samsung
+Tizen TV, so you do not need a terminal.
+
+webOS TV:
 
 - **New Project wizard**: create a webOS app, ready to run.
 - **Run configuration**: package an app, install it on a device and launch it in one step, optionally with the web inspector, or run it in the webOS TV Simulator.
@@ -15,7 +18,12 @@ Build, run and manage smart TV apps from your JetBrains IDE. BigScreen Studio cu
 - **appinfo.json**: completion, documentation and validation.
 - **Project view actions**: create a web app, create a package (.ipk) and install a package on a device.
 
-Requires Node.js and the `@webos-tools/cli` package. Set both in **Settings | Tools | BigScreen Studio**.
+Tizen TV:
+
+- **Run configuration**: build, sign and install a web app and launch it on a TV, optionally with the web inspector, or run it in the TV simulator of the Tizen SDK.
+
+webOS needs Node.js and the `@webos-tools/cli` package; set both in **Settings | Tools | BigScreen Studio**. Tizen
+needs the Tizen SDK that Samsung's Tizen Extension for Visual Studio Code installs.
 <!-- Plugin description end -->
 
 ## Requirements
@@ -28,6 +36,10 @@ Requires Node.js and the `@webos-tools/cli` package. Set both in **Settings | To
   npm install -g @webos-tools/cli
   ```
 
+- For Tizen TV: the Tizen SDK with a TV version. Install Samsung's
+  [Tizen Extension](https://marketplace.visualstudio.com/items?itemName=tizen.vscode-tizen-csharp) in Visual Studio
+  Code, let it download the SDK and install a TV version from its Package Manager.
+
 ## Installation
 
 1. Install the plugin:
@@ -39,6 +51,9 @@ Requires Node.js and the `@webos-tools/cli` package. Set both in **Settings | To
    - the **Node interpreter**;
    - the **@webos-tools/cli folder**. For a global install it is the folder `npm root -g` prints, followed by
      `/@webos-tools/cli`.
+
+3. For Tizen TV nothing needs to be set when the SDK is in its default folder, `~/.tizen-extension-platform`.
+   Otherwise select the **Tizen SDK folder** under **Tizen TV**.
 
 ## Usage
 
@@ -82,6 +97,19 @@ was started with.
 <kbd>Tools</kbd> > <kbd>webOS Apps on Device…</kbd> lists the installed apps of a device and whether each is running.
 From there you can launch, close, inspect or uninstall an app.
 
+### Run a Tizen TV app
+
+Right-click the folder of a Tizen web app or its `config.xml` and choose <kbd>Run</kbd>, or add a **Tizen App** run
+configuration.
+
+- **Device** builds the app, packages and signs it, installs the package and launches the app. Enter the serial that
+  `sdb devices` lists, or leave it empty when only one TV is connected. **Open the web inspector** launches the app in
+  debug mode. The package is signed with the active certificate profile of the SDK; create it with the Certificate
+  Manager of the Tizen Extension. A real TV only accepts a Samsung certificate that includes its DUID.
+- **Simulator** starts the app folder in the TV simulator of the SDK; nothing is packaged or installed.
+
+The SDK writes `tizen_web_project.yaml` and a build folder into the app folder.
+
 ### Package and install by hand
 
 Right-click an app folder > <kbd>BigScreen Studio</kbd> > <kbd>Create Package (.ipk)</kbd>, then right-click the package >
@@ -110,6 +138,9 @@ Under `src/main/kotlin/com/atalgaba/jbwebosstudio`:
   configuration, the project wizard, the `appinfo.json` schema and the webOS settings.
 - `cli/`, `notifications/`, `ui/` and `settings/` do not depend on a platform: running commands in the Run window,
   notifications, form helpers and the plugin's settings page.
+
+- `tizen/` holds everything that is specific to Samsung Tizen TV: the SDK, the `tz` commands, the run configuration
+  and the Tizen settings.
 
 A new platform gets its own package next to `webos/` and adds a section to the settings page.
 
