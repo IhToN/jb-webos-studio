@@ -34,6 +34,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - shorten the pull request checks [`0d14131`](https://github.com/IhToN/jb-webos-studio/commit/0d14131)
 
 ### Documentation
+- update changelog - 0.2.2 [`a6b19e4`](https://github.com/IhToN/jb-webos-studio/commit/a6b19e4)
 - describe tizen devices, certificate profiles and the wizard [`671a97e`](https://github.com/IhToN/jb-webos-studio/commit/671a97e)
 - update changelog - 0.2.2 [`2c02ebb`](https://github.com/IhToN/jb-webos-studio/commit/2c02ebb)
 - update changelog - 0.2.2 [`3b3074a`](https://github.com/IhToN/jb-webos-studio/commit/3b3074a)
@@ -68,6 +69,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - move the webOS tests next to the code they cover [`aa0bda9`](https://github.com/IhToN/jb-webos-studio/commit/aa0bda9)
 
 ### Build
+- bump the version to 0.3.0 [`a97162f`](https://github.com/IhToN/jb-webos-studio/commit/a97162f)
 - bump org.jetbrains.kotlin.jvm from 2.2.21 to 2.4.21 [`666e1a9`](https://github.com/IhToN/jb-webos-studio/commit/666e1a9)
 - bump org.jetbrains:annotations from 26.0.2 to 26.1.0 [`5dda22a`](https://github.com/IhToN/jb-webos-studio/commit/5dda22a)
 - bump gradle-wrapper from 9.7.1 to 9.9.3 [`661becc`](https://github.com/IhToN/jb-webos-studio/commit/661becc)
@@ -88,6 +90,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - move the webOS code into its own package [`3ba2d3c`](https://github.com/IhToN/jb-webos-studio/commit/3ba2d3c)
 
 ### Other
+- Merge pull request #117 from IhToN/build/release-0.3.0 [`24765cb`](https://github.com/IhToN/jb-webos-studio/commit/24765cb)
 - Merge pull request #116 from IhToN/feat/tizen-devices [`2c64f40`](https://github.com/IhToN/jb-webos-studio/commit/2c64f40)
 - Merge pull request #114 from IhToN/feat/tizen-sdk [`6cb4c6b`](https://github.com/IhToN/jb-webos-studio/commit/6cb4c6b)
 - Merge pull request #113 from IhToN/dependabot/gradle/org.jetbrains.kotlin.jvm-2.4.21 [`340ccfd`](https://github.com/IhToN/jb-webos-studio/commit/340ccfd)
