@@ -8,17 +8,22 @@ import com.intellij.execution.process.ProcessHandler
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.components.service
+import com.intellij.util.net.NetUtils
 import java.nio.file.Path
 
 /**
  * Keeps the background service of the Tizen SDK running for the graphical tools.
  *
- * Visual Studio Code starts that service for itself and stops it when it closes. When none runs, this starts the
- * same script the extension does, so the tools also work without Visual Studio Code. A service started here is
- * stopped when the IDE closes; one that was already running is left alone.
+ * Visual Studio Code starts that service for itself. When none runs, this starts the same script the extension
+ * does and initialises the service like the extension, so the tools also work without Visual Studio Code. A
+ * service started here is stopped when the IDE closes; one that was already running is left alone.
+ *
+ * @param initialize makes a started service usable; replaced in tests, which have no real service
  */
 @Service(Service.Level.APP)
-internal class TizenSdkService : Disposable {
+internal class TizenSdkService(
+    private val initialize: (ServiceConnection) -> Unit = { TizenServiceInitializer.initialize(it) },
+) : Disposable {
     private var startedService: ProcessHandler? = null
 
     /**
@@ -50,6 +55,12 @@ internal class TizenSdkService : Disposable {
             }
             Thread.sleep(POLL_INTERVAL_MS)
         }
+        try {
+            sdk.serviceConnection()?.let(initialize)
+        } catch (e: ExecutionException) {
+            stop()
+            throw e
+        }
     }
 
     @Synchronized
@@ -66,10 +77,23 @@ internal class TizenSdkService : Disposable {
 
         fun getInstance(): TizenSdkService = service()
 
-        /** The service is started the way the extension does it: its launcher script, run from its own folder. */
-        fun commandLine(launcher: Path): GeneralCommandLine =
+        /**
+         * The variable that gives the service its port. A service started with it also keeps running when the
+         * last tool closes; without it the service stops as soon as no client is connected, and the extension
+         * keeps it alive by staying connected. Undocumented, seen in version 10.4.15.
+         */
+        const val PORT_VARIABLE = "TIZEN_SERVER_PORT"
+
+        /**
+         * The service is started the way the extension does it: its launcher script, run from its own folder.
+         *
+         * Started with a port, the service prints its token. Nothing listens to that output, so the token does
+         * not reach the IDE log.
+         */
+        fun commandLine(launcher: Path, port: Int = NetUtils.findAvailableSocketPort()): GeneralCommandLine =
             GeneralCommandLine(launcher.toString())
                 .withWorkDirectory(launcher.parent?.toFile())
+                .withEnvironment(PORT_VARIABLE, port.toString())
                 .withCharset(Charsets.UTF_8)
     }
 }

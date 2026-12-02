@@ -1,6 +1,8 @@
 package com.atalgaba.jbwebosstudio.tizen.sdk
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
@@ -33,21 +35,26 @@ internal class TizenSdk private constructor(private val root: Path, private val 
         get() = root.resolveSibling(if (host == SdkHost.WINDOWS) "run.cmd" else "run.sh").takeIf { Files.isRegularFile(it) }
 
     /**
-     * Whether the background service of the SDK runs. It writes its process ID into `conn.json` next to the SDK
-     * and removes the file when it stops; the graphical tools show nothing without it.
+     * The connection the background service of the SDK recorded in `conn.json` next to the SDK, or `null` when
+     * there is none. The service removes the file when it stops, but not when it is killed.
      */
-    fun isServiceRunning(isAlive: (Long) -> Boolean = { pid -> ProcessHandle.of(pid).map { it.isAlive }.orElse(false) }): Boolean {
-        val connection = root.resolveSibling(SERVICE_CONNECTION_FILE)
-        val pid = try {
-            Json.parseToJsonElement(Files.readString(connection)).jsonObject["pid"]?.jsonPrimitive?.longOrNull
+    fun serviceConnection(): ServiceConnection? =
+        try {
+            val json = Json.parseToJsonElement(Files.readString(root.resolveSibling(SERVICE_CONNECTION_FILE))).jsonObject
+            val port = json["port"]?.jsonPrimitive?.intOrNull
+            val pid = json["pid"]?.jsonPrimitive?.longOrNull
+            val token = json["token"]?.jsonPrimitive?.contentOrNull
+            if (port != null && pid != null && token != null) ServiceConnection(port, token, pid) else null
         } catch (e: IOException) {
             null
         } catch (e: IllegalArgumentException) {
             // Not JSON, or not the object the service writes.
             null
         }
-        return pid != null && isAlive(pid)
-    }
+
+    /** Whether the background service of the SDK runs; the graphical tools show nothing without it. */
+    fun isServiceRunning(isAlive: (Long) -> Boolean = { pid -> ProcessHandle.of(pid).map { it.isAlive }.orElse(false) }): Boolean =
+        serviceConnection()?.let { isAlive(it.pid) } == true
 
     private fun executableName(name: String): String = if (host == SdkHost.WINDOWS) "$name.exe" else name
 
