@@ -12,6 +12,11 @@ class PluginRegistrationTest : BasePlatformTestCase() {
             "webos.ares.package" to "Create Package (.ipk)",
             "webos.ares.install" to "Install Package on Device…",
             "webos.devices.manage" to "webOS Devices…",
+            "tizen.tools" to "Tizen SDK",
+            "tizen.tools.packageManager" to "Package Manager",
+            "tizen.tools.certificateManager" to "Certificate Manager",
+            "tizen.tools.deviceManager" to "Device Manager",
+            "tizen.tools.emulatorManager" to "Emulator Manager",
         )
 
         expectedTexts.forEach { (id, text) ->
