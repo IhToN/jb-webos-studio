@@ -1,6 +1,7 @@
 package com.atalgaba.jbwebosstudio.webos.apps
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
+import com.atalgaba.jbwebosstudio.ui.TextListCellRenderer
 import com.atalgaba.jbwebosstudio.webos.cli.AresFailure
 import com.atalgaba.jbwebosstudio.webos.devices.Device
 import com.atalgaba.jbwebosstudio.webos.devices.DeviceManager
@@ -17,7 +18,6 @@ import com.intellij.openapi.ui.DialogWrapper
 import com.intellij.openapi.ui.MessageDialogBuilder
 import com.intellij.openapi.ui.Messages
 import com.intellij.ui.CollectionComboBoxModel
-import com.intellij.ui.SimpleListCellRenderer
 import com.intellij.ui.ToolbarDecorator
 import com.intellij.ui.dsl.builder.panel
 import com.intellij.ui.table.TableView
@@ -41,7 +41,7 @@ import javax.swing.ListSelectionModel
 internal class DeviceAppsDialog(private val project: Project) : DialogWrapper(project) {
     private val deviceModel = CollectionComboBoxModel<Device>()
     private val deviceChooser = ComboBox(deviceModel).apply {
-        renderer = SimpleListCellRenderer.create("") { device ->
+        renderer = TextListCellRenderer { device ->
             if (device.default) WebOSStudioBundle.message("popup.choose.device.default", device.name) else device.name
         }
         addActionListener { if (!fillingDevices) showAppsOfSelectedDevice() }

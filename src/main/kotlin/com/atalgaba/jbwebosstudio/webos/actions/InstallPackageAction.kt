@@ -2,6 +2,7 @@ package com.atalgaba.jbwebosstudio.webos.actions
 
 import com.atalgaba.jbwebosstudio.WebOSStudioBundle
 import com.atalgaba.jbwebosstudio.notifications.WebOSNotifier
+import com.atalgaba.jbwebosstudio.ui.TextListCellRenderer
 import com.atalgaba.jbwebosstudio.webos.WebOSFiles
 import com.atalgaba.jbwebosstudio.webos.cli.AresCliConfigurationException
 import com.atalgaba.jbwebosstudio.webos.cli.AresCommand
@@ -14,7 +15,6 @@ import com.intellij.openapi.progress.Task
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.popup.JBPopupFactory
 import com.intellij.openapi.vfs.VirtualFile
-import com.intellij.ui.SimpleListCellRenderer
 import org.jetbrains.annotations.Nls
 
 /** Installs an `.ipk` file on a device the user picks from the ones registered in the CLI. */
@@ -38,7 +38,7 @@ internal class InstallPackageAction : WebOSFileAction() {
         JBPopupFactory.getInstance()
             .createPopupChooserBuilder(devices)
             .setTitle(WebOSStudioBundle.message("popup.choose.device.title"))
-            .setRenderer(SimpleListCellRenderer.create("", ::presentableName))
+            .setRenderer(TextListCellRenderer(::presentableName))
             .setNamerForFiltering(Device::name)
             .setItemChosenCallback(onChosen)
             .createPopup()
