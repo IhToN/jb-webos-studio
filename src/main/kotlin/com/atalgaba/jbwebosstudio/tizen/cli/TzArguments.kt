@@ -7,6 +7,16 @@ internal object TzArguments {
 
     fun build(appDirectory: Path): List<String> = project(appDirectory)
 
+    /**
+     * Records [profile] in the project file of the app as the certificate profile that signs its packages.
+     * `tz pack` has no option of its own for this.
+     */
+    fun setSigningProfile(appDirectory: Path, profile: String): List<String> =
+        listOf("--signing-profile", profile) + project(appDirectory)
+
+    /** Lists the certificate profiles of the SDK. */
+    fun listSigningProfiles(): List<String> = listOf("list")
+
     /** Creates the signed package in the build folder of the app. */
     fun pack(appDirectory: Path): List<String> = project(appDirectory)
 
