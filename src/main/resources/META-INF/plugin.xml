@@ -26,6 +26,8 @@
 
         <configurationType implementation="com.atalgaba.jbwebosstudio.webos.run.WebOSAppConfigurationType"/>
         <runConfigurationProducer implementation="com.atalgaba.jbwebosstudio.webos.run.WebOSAppRunConfigurationProducer"/>
+        <configurationType implementation="com.atalgaba.jbwebosstudio.tizen.run.TizenAppConfigurationType"/>
+        <runConfigurationProducer implementation="com.atalgaba.jbwebosstudio.tizen.run.TizenAppRunConfigurationProducer"/>
 
         <directoryProjectGenerator implementation="com.atalgaba.jbwebosstudio.webos.project.WebOSProjectGenerator"/>
     </extensions>
