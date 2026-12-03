@@ -36,12 +36,32 @@ internal class TizenSdk private constructor(
     val sdb: Path
         get() = tools.resolve(executableName(SDB_NAME))
 
-    /** The program of [tool], or `null` when that tool is not installed. On macOS it is an application bundle. */
+    /** Whether the graphical tools of the SDK need its background service; the ones of a standalone SDK do not. */
+    val hasService: Boolean
+        get() = serviceFolder != null
+
+    /**
+     * The program of [tool], or `null` when that tool is not installed. On macOS it is an application bundle.
+     *
+     * The SDK of the extension keeps every tool in a tool folder of its name. A standalone SDK keeps each
+     * where [TizenTool.standaloneFolder] says.
+     */
     fun tool(tool: TizenTool): Path? {
         val name = tool.directoryName
-        val program = tools.resolve(name).resolve(if (host == SdkHost.MAC) "$name.app" else executableName(name))
+        val program = if (hasService) {
+            tools.resolve(name).resolve(programName(name, name))
+        } else {
+            tools.resolveSibling(tool.standaloneFolder).resolve(programName(name, tool.standaloneLinuxName))
+        }
         return program.takeIf { Files.exists(it) }
     }
+
+    private fun programName(name: String, linuxName: String): String =
+        when (host) {
+            SdkHost.MAC -> "$name.app"
+            SdkHost.WINDOWS -> "$name.exe"
+            else -> linuxName
+        }
 
     /**
      * The command that starts the background service of the SDK, to be run from [serviceFolder], or `null` when
