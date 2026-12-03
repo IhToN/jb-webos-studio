@@ -160,15 +160,28 @@ starts an IDE with the plugin.
 
 ### Releasing
 
-[CHANGELOG.md](CHANGELOG.md) is written by hand, for users of the plugin. A pull request that changes what they see
-adds a line to the "Unreleased" section, under "Added", "Changed" or "Fixed". Tests, refactorings and build changes
-get no line.
+The release notes are written automatically, from the titles of the pull requests merged since the latest release.
+A title follows [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and its type decides where
+the pull request appears:
 
-1. Every build of `main` turns the "Unreleased" section into a draft release for the version in `gradle.properties`.
-   There is no draft while the section is empty.
-2. Publishing the draft uploads the plugin to JetBrains Marketplace, with the notes of the draft as its "What's New"
-   text, and opens a pull request that moves the notes under the new version in `CHANGELOG.md`.
-3. After merging that pull request, raise `pluginVersion` in `gradle.properties` for the next release.
+| Title starts with | Section of the notes                              |
+|-------------------|---------------------------------------------------|
+| `feat`            | Added                                             |
+| `perf`            | Changed                                           |
+| `fix`             | Fixed                                             |
+| `build(deps)`     | Dependencies (libraries only, not GitHub Actions) |
+| anything else     | not listed                                        |
+
+So a pull request title says what changes for users of the plugin, such as
+`feat(tizen): add a devices dialog`. The commits inside a pull request are not listed.
+
+1. Every build of `main` makes a draft release with those notes, for the version in `gradle.properties`. There is no
+   draft while the notes are empty. The notes of a draft can be edited before publishing it.
+2. Publishing the draft uploads the plugin to JetBrains Marketplace, with the notes as its "What's New" text, and
+   opens a pull request that adds them to [CHANGELOG.md](CHANGELOG.md) and starts the next patch version.
+3. Merge that pull request. For a minor or major release, set `pluginVersion` in `gradle.properties` by hand.
+
+`.github/scripts/release-notes.sh` prints the notes of the next release.
 
 ### Code layout
 

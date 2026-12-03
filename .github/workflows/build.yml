@@ -59,11 +59,15 @@ jobs:
       - name: Export Properties
         id: properties
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The merge commit that a pull request is built from exists only for that build
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           PROPERTIES="$(./gradlew properties --console=plain -q)"
           VERSION="$(echo "$PROPERTIES" | grep "^version:" | cut -f2- -d ' ')"
-          # The release notes are the hand-written "Unreleased" section of CHANGELOG.md
-          CHANGELOG="$(./gradlew getChangelog --unreleased --no-header --console=plain -q)"
+          # The release notes list the pull requests merged since the latest release, by their titles
+          CHANGELOG="$(.github/scripts/release-notes.sh "" "$HEAD_SHA")"
 
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
@@ -206,7 +210,7 @@ jobs:
 
   # Prepare a draft release for GitHub Releases page for the manual verification
   # If accepted and published, release workflow would be triggered
-  # Skipped while the "Unreleased" section of CHANGELOG.md is empty: there is nothing to tell users about yet
+  # Skipped while the release notes are empty: nothing that users notice was merged since the latest release
   releaseDraft:
     name: Release draft
     if: github.event_name != 'pull_request' && needs.build.outputs.changelog != ''
