@@ -1,8 +1,9 @@
 package com.atalgaba.jbwebosstudio.tizen.settings
 
 import com.atalgaba.jbwebosstudio.settings.PluginSettingsConfigurable
-import com.atalgaba.jbwebosstudio.tizen.sdk.TizenSdk
+import com.intellij.openapi.util.SystemInfo
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import java.nio.file.Files
 import java.nio.file.Path
 
 class TizenSettingsTest : BasePlatformTestCase() {
@@ -23,13 +24,29 @@ class TizenSettingsTest : BasePlatformTestCase() {
         assertNull(settings.sdkPath)
     }
 
-    fun `test looks for the SDK in the default folder when none is set`() {
+    fun `test looks for the SDK in the first default folder that has one when none is set`() {
         val settings = TizenSettings.getInstance()
-
         settings.sdkPath = null
+        val home = Files.createTempDirectory("home")
+        val extensionFolder = home.resolve(".tizen-extension-platform")
+        val standaloneFolder = home.resolve("tizen-sdk")
+        Files.createFile(Files.createDirectories(standaloneFolder.resolve("tools/tizen-core")).resolve(tzName()))
 
-        assertEquals(TizenSdk.defaultFolder(), settings.sdkFolder())
+        assertEquals(standaloneFolder, settings.sdkFolder(listOf(extensionFolder, standaloneFolder)))
     }
+
+    fun `test looks for the SDK in the folder of the extension when no default folder has one`() {
+        val settings = TizenSettings.getInstance()
+        settings.sdkPath = null
+        val home = Files.createTempDirectory("home")
+
+        assertEquals(
+            home.resolve(".tizen-extension-platform"),
+            settings.sdkFolder(listOf(home.resolve(".tizen-extension-platform"), home.resolve("tizen-sdk"))),
+        )
+    }
+
+    private fun tzName(): String = if (SystemInfo.isWindows) "tz.exe" else "tz"
 
     fun `test looks for the SDK in the configured folder`() {
         val settings = TizenSettings.getInstance()

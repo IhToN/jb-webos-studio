@@ -27,7 +27,8 @@ Tizen TV:
 - **SDK tools**: open the Package, Certificate, Device and Emulator Managers of the Tizen SDK from the Tools menu.
 
 webOS needs Node.js and the `@webos-tools/cli` package; set both in **Settings | Tools | BigScreen Studio**. Tizen
-needs the Tizen SDK that Samsung's Tizen Extension for Visual Studio Code installs.
+needs a Tizen SDK with the `tz` command, installed with Samsung's Tizen Extension for Visual Studio Code or without
+an IDE.
 <!-- Plugin description end -->
 
 ## Requirements
@@ -40,9 +41,16 @@ needs the Tizen SDK that Samsung's Tizen Extension for Visual Studio Code instal
   npm install -g @webos-tools/cli
   ```
 
-- For Tizen TV: the Tizen SDK with a TV version. Install Samsung's
-  [Tizen Extension](https://marketplace.visualstudio.com/items?itemName=tizen.vscode-tizen-csharp) in Visual Studio
-  Code, let it download the SDK and install a TV version from its Package Manager.
+- For Tizen TV: a Tizen SDK that has the `tz` command and a TV version. Either:
+  - install Samsung's
+    [Tizen Extension](https://marketplace.visualstudio.com/items?itemName=tizen.vscode-tizen-csharp) in Visual Studio
+    Code, let it download the SDK and install a TV version from its Package Manager; or
+  - install the SDK without an IDE, as Samsung describes in
+    [Installing the Tizen SDK](https://samsungtizenos.com/docs/sdk-tools/dotnet/vscode/baseline-sdk/setup/install-sdk),
+    and add the TV packages with its package manager.
+
+  The Package, Certificate, Device and Emulator Managers in the Tools menu need the SDK of the extension: they are
+  graphical tools that only work with the background service that SDK comes with.
 
 ## Installation
 
@@ -56,8 +64,9 @@ needs the Tizen SDK that Samsung's Tizen Extension for Visual Studio Code instal
    - the **@webos-tools/cli folder**. For a global install it is the folder `npm root -g` prints, followed by
      `/@webos-tools/cli`.
 
-3. For Tizen TV nothing needs to be set when the SDK is in its default folder, `~/.tizen-extension-platform`.
-   Otherwise select the **Tizen SDK folder** under **Tizen TV**.
+3. For Tizen TV nothing needs to be set when the SDK is in one of the folders Samsung's tools install it to:
+   `~/.tizen-extension-platform` (the extension), `~/tizen-sdk` or `~/tizen-studio`. Otherwise select the
+   **Tizen SDK folder** under **Tizen TV**.
 
 ## Usage
 

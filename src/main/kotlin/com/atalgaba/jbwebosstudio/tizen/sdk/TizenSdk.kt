@@ -11,13 +11,22 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 /**
- * A Tizen SDK as Samsung's "Tizen Extension" for Visual Studio Code installs it.
+ * A Tizen SDK with the `tz` command, however it was installed.
  *
- * The extension keeps the SDK in `server/sdktools` under the folder the user chose for it, by default
- * [defaultFolder]. The command line tools are in `data/tools` of the SDK.
+ * Samsung's "Tizen Extension" for Visual Studio Code keeps the SDK in `server/sdktools` under the folder the user
+ * chose for it, by default [defaultFolder], with the command line tools in `data/tools` and the background service
+ * of the SDK next to it. An SDK installed without an IDE, with Samsung's command line installer or its `tizen-sdk`
+ * command, has the tools in `tools` of its folder and comes without that service.
+ *
+ * @param tools the folder of the command line tools
+ * @param serviceFolder the folder of the background service, or `null` when the SDK has none
  */
-internal class TizenSdk private constructor(private val root: Path, private val host: SdkHost) {
-    private val tools: Path = root.resolve(TOOLS)
+internal class TizenSdk private constructor(
+    private val tools: Path,
+    /** The folder of the background service of the SDK, or `null` when the SDK came without it. */
+    val serviceFolder: Path?,
+    private val host: SdkHost,
+) {
 
     /** The `tz` command, which creates, builds, signs, installs and runs applications. */
     val tz: Path
@@ -33,10 +42,6 @@ internal class TizenSdk private constructor(private val root: Path, private val 
         val program = tools.resolve(name).resolve(if (host == SdkHost.MAC) "$name.app" else executableName(name))
         return program.takeIf { Files.exists(it) }
     }
-
-    /** The folder of the background service of the SDK, next to which the SDK is installed. */
-    val serviceFolder: Path?
-        get() = root.parent
 
     /**
      * The command that starts the background service of the SDK, to be run from [serviceFolder], or `null` when
@@ -58,12 +63,13 @@ internal class TizenSdk private constructor(private val root: Path, private val 
         }
 
     /**
-     * The connection the background service of the SDK recorded in `conn.json` next to the SDK, or `null` when
+     * The connection the background service of the SDK recorded in `conn.json` in its folder, or `null` when
      * there is none. The service removes the file when it stops, but not when it is killed.
      */
     fun serviceConnection(): ServiceConnection? =
         try {
-            val json = Json.parseToJsonElement(Files.readString(root.resolveSibling(SERVICE_CONNECTION_FILE))).jsonObject
+            val file = serviceFolder?.resolve(SERVICE_CONNECTION_FILE) ?: return null
+            val json = Json.parseToJsonElement(Files.readString(file)).jsonObject
             val port = json["port"]?.jsonPrimitive?.intOrNull
             val pid = json["pid"]?.jsonPrimitive?.longOrNull
             val token = json["token"]?.jsonPrimitive?.contentOrNull
@@ -86,21 +92,35 @@ internal class TizenSdk private constructor(private val root: Path, private val 
         private const val TZ_NAME = "tz"
         private const val SDB_NAME = "sdb"
         private const val SERVICE_CONNECTION_FILE = "conn.json"
-        private val TOOLS: Path = Path.of("data", "tools")
         private val SDK_IN_EXTENSION_FOLDER: Path = Path.of("server", "sdktools")
+        private val TOOLS_OF_EXTENSION_SDK: Path = Path.of("data", "tools")
+        private const val TOOLS_OF_STANDALONE_SDK = "tools"
 
         /** Where the Visual Studio Code extension installs the SDK unless the user chooses another folder. */
-        fun defaultFolder(userHome: Path = Path.of(System.getProperty("user.home"))): Path =
-            userHome.resolve(".tizen-extension-platform")
+        fun defaultFolder(userHome: Path = userHome()): Path = userHome.resolve(".tizen-extension-platform")
 
         /**
-         * Finds the SDK in [folder], which is either the SDK itself or the folder the extension keeps it in.
-         *
-         * @return `null` when neither has the `tz` command
+         * The folders an SDK is looked for in when none is set: the one of the extension first, then the ones
+         * Samsung's `tizen-sdk` command and its command line installer install to.
          */
-        fun find(folder: Path, host: SdkHost = SdkHost.current()): TizenSdk? =
-            sequenceOf(folder, folder.resolve(SDK_IN_EXTENSION_FOLDER))
-                .map { TizenSdk(it, host) }
-                .firstOrNull { Files.isRegularFile(it.tz) }
+        fun defaultFolders(userHome: Path = userHome()): List<Path> =
+            listOf(defaultFolder(userHome), userHome.resolve("tizen-sdk"), userHome.resolve("tizen-studio"))
+
+        /**
+         * Finds the SDK in [folder]: the folder the extension keeps its SDK in, that SDK itself, or the folder
+         * of an SDK installed without the extension.
+         *
+         * @return `null` when none of them has the `tz` command
+         */
+        fun find(folder: Path, host: SdkHost = SdkHost.current()): TizenSdk? {
+            val extensionSdk = folder.resolve(SDK_IN_EXTENSION_FOLDER)
+            return sequenceOf(
+                TizenSdk(extensionSdk.resolve(TOOLS_OF_EXTENSION_SDK), extensionSdk.parent, host),
+                TizenSdk(folder.resolve(TOOLS_OF_EXTENSION_SDK), folder.parent, host),
+                TizenSdk(folder.resolve(TOOLS_OF_STANDALONE_SDK), null, host),
+            ).firstOrNull { Files.isRegularFile(it.tz) }
+        }
+
+        private fun userHome(): Path = Path.of(System.getProperty("user.home"))
     }
 }

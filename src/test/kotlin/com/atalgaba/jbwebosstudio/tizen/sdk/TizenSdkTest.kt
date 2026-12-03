@@ -36,6 +36,52 @@ class TizenSdkTest {
     }
 
     @Test
+    fun `finds an SDK installed without the extension`() {
+        val sdkFolder = temporaryFolder.root.toPath()
+        val tz = createFile(sdkFolder.resolve("tools/tizen-core/tz"))
+
+        val sdk = TizenSdk.find(sdkFolder, SdkHost.LINUX)!!
+
+        assertEquals(tz, sdk.tz)
+        assertEquals(sdkFolder.resolve("tools/sdb"), sdk.sdb)
+    }
+
+    @Test
+    fun `an SDK installed without the extension has no service`() {
+        val sdkFolder = temporaryFolder.root.toPath().resolve("home/tizen-sdk")
+        createFile(sdkFolder.resolve("tools/tizen-core/tz"))
+        // What the extension would leave next to its own SDK must not be taken for the service of this one.
+        createFile(sdkFolder.resolveSibling("run.sh"))
+        Files.writeString(sdkFolder.resolveSibling("conn.json"), """{"port": 1, "token": "secret", "pid": 1}""")
+
+        val sdk = TizenSdk.find(sdkFolder, SdkHost.LINUX)!!
+
+        assertNull(sdk.serviceFolder)
+        assertNull(sdk.serviceCommand)
+        assertNull(sdk.serviceConnection())
+        assertFalse(sdk.isServiceRunning { true })
+    }
+
+    @Test
+    fun `prefers the SDK of the extension in a folder that has both`() {
+        val folder = temporaryFolder.root.toPath()
+        createFile(folder.resolve("tools/tizen-core/tz"))
+        val tz = createFile(folder.resolve("server/sdktools/data/tools/tizen-core/tz"))
+
+        assertEquals(tz, TizenSdk.find(folder, SdkHost.LINUX)?.tz)
+    }
+
+    @Test
+    fun `looks in the folders the tools of Samsung install to when none is set`() {
+        val home = Path.of("/home/me")
+
+        assertEquals(
+            listOf(home.resolve(".tizen-extension-platform"), home.resolve("tizen-sdk"), home.resolve("tizen-studio")),
+            TizenSdk.defaultFolders(home),
+        )
+    }
+
+    @Test
     fun `looks for an exe file on Windows`() {
         val sdkFolder = temporaryFolder.root.toPath()
         createFile(sdkFolder.resolve("data/tools/tizen-core/tz"))
