@@ -101,6 +101,18 @@ class TizenSdkServiceTest : BasePlatformTestCase() {
         assertStartFails(sdk)
     }
 
+    fun `test runs the command from the folder of the service with a port`() {
+        val server = extensionFolder.resolve("server")
+        val command = listOf(server.resolve("runtime/node.exe"), server.resolve("dist/index.js"))
+
+        val commandLine = TizenSdkService.commandLine(command, server, 4711)
+
+        assertEquals(command[0].toString(), commandLine.exePath)
+        assertEquals(listOf(command[1].toString()), commandLine.parametersList.list)
+        assertEquals(server.toFile(), commandLine.workDirectory)
+        assertEquals("4711", commandLine.environment[TizenSdkService.PORT_VARIABLE])
+    }
+
     private fun assertStartFails(sdk: TizenSdk) {
         try {
             service.ensureRunning(sdk, TIMEOUT_MS)

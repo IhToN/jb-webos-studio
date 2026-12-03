@@ -35,12 +35,12 @@ internal class TizenSdkService(
     @Throws(ExecutionException::class)
     fun ensureRunning(sdk: TizenSdk, timeoutMs: Long = START_TIMEOUT_MS) {
         if (sdk.isServiceRunning()) return
-        val launcher = sdk.serviceLauncher
+        val command = sdk.serviceCommand
             ?: throw ExecutionException(WebOSStudioBundle.message("tizen.service.error.no.launcher"))
 
         stop()
         // Stopped softly, the service removes its connection file and closes what it opened.
-        val service = KillableProcessHandler(commandLine(launcher))
+        val service = KillableProcessHandler(commandLine(command, sdk.serviceFolder))
         startedService = service
         service.startNotify()
 
@@ -85,14 +85,14 @@ internal class TizenSdkService(
         const val PORT_VARIABLE = "TIZEN_SERVER_PORT"
 
         /**
-         * The service is started the way the extension does it: its launcher script, run from its own folder.
+         * The service is started the way the extension does it: [command], run from [folder].
          *
          * Started with a port, the service prints its token. Nothing listens to that output, so the token does
          * not reach the IDE log.
          */
-        fun commandLine(launcher: Path, port: Int = NetUtils.findAvailableSocketPort()): GeneralCommandLine =
-            GeneralCommandLine(launcher.toString())
-                .withWorkDirectory(launcher.parent?.toFile())
+        fun commandLine(command: List<Path>, folder: Path?, port: Int = NetUtils.findAvailableSocketPort()): GeneralCommandLine =
+            GeneralCommandLine(command.map { it.toString() })
+                .withWorkDirectory(folder?.toFile())
                 .withEnvironment(PORT_VARIABLE, port.toString())
                 .withCharset(Charsets.UTF_8)
     }
