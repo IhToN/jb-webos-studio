@@ -128,18 +128,44 @@ class TizenSdkTest {
     }
 
     @Test
-    fun `the service launcher is the script next to the SDK`() {
-        val shell = createFile(temporaryFolder.root.toPath().resolve("server/run.sh"))
-        val batch = createFile(temporaryFolder.root.toPath().resolve("server/run.cmd"))
+    fun `the service is started with the script next to the SDK`() {
+        val shell = createFile(serverFolder().resolve("run.sh"))
 
-        assertEquals(shell, createSdk(SdkHost.MAC).serviceLauncher)
-        assertEquals(batch, createSdk(SdkHost.WINDOWS).serviceLauncher)
+        assertEquals(listOf(shell), createSdk(SdkHost.MAC).serviceCommand)
+        assertEquals(listOf(shell), createSdk(SdkHost.LINUX).serviceCommand)
     }
 
     @Test
-    fun `an SDK without the script has no service launcher`() {
-        assertNull(createSdk(SdkHost.LINUX).serviceLauncher)
+    fun `the service is started with its own Node on Windows`() {
+        createFile(serverFolder().resolve("run.cmd"))
+        val node = createFile(serverFolder().resolve("runtime/node.exe"))
+        val entry = createFile(serverFolder().resolve("dist/index.js"))
+
+        assertEquals(listOf(node, entry), createSdk(SdkHost.WINDOWS).serviceCommand)
     }
+
+    @Test
+    fun `the service is started with the command script on Windows when its Node is missing`() {
+        val batch = createFile(serverFolder().resolve("run.cmd"))
+        createFile(serverFolder().resolve("dist/index.js"))
+
+        assertEquals(listOf(batch), createSdk(SdkHost.WINDOWS).serviceCommand)
+    }
+
+    @Test
+    fun `an SDK without the service has no command that starts it`() {
+        createFile(serverFolder().resolve("run.cmd"))
+
+        assertNull(createSdk(SdkHost.LINUX).serviceCommand)
+        assertNull(createSdk(SdkHost.MAC).serviceCommand)
+    }
+
+    @Test
+    fun `the service is in the folder the SDK is installed next to`() {
+        assertEquals(serverFolder(), createSdk(SdkHost.LINUX).serviceFolder)
+    }
+
+    private fun serverFolder(): Path = temporaryFolder.root.toPath().resolve("server")
 
     private fun sdkFolder(): Path = temporaryFolder.root.toPath().resolve("server/sdktools")
 
