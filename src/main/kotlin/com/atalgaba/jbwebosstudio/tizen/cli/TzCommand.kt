@@ -10,4 +10,5 @@ internal enum class TzCommand(val commandName: String) {
     PACK("pack"),
     INSTALL("install"),
     RUN("run"),
+    UNINSTALL("uninstall"),
 }

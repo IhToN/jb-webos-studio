@@ -61,4 +61,13 @@ class TzArgumentsTest {
             TzArguments.runInSimulator(appDirectory),
         )
     }
+
+    @Test
+    fun `uninstalls the app of the folder from the device with the given serial`() {
+        assertEquals(
+            listOf("--serial", "192.168.1.20:26101", "--proj-dir", appDirectory.toString()),
+            TzArguments.uninstall(appDirectory, "192.168.1.20:26101"),
+        )
+        assertEquals(listOf("--proj-dir", appDirectory.toString()), TzArguments.uninstall(appDirectory, null))
+    }
 }

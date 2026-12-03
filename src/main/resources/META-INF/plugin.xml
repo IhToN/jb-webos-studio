@@ -80,6 +80,12 @@
             <action id="webos.ares.install"
                     class="com.atalgaba.jbwebosstudio.webos.actions.InstallPackageAction"
                     icon="AllIcons.Actions.Install"/>
+            <action id="tizen.app.inspect"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenTizenWebInspectorAction"
+                    icon="AllIcons.Actions.StartDebugger"/>
+            <action id="tizen.app.uninstall"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.UninstallTizenAppAction"
+                    icon="AllIcons.Actions.Uninstall"/>
             <separator/>
             <reference ref="webos.devices.manage"/>
             <reference ref="webos.apps.manage"/>

@@ -21,6 +21,8 @@ class PluginRegistrationTest : BasePlatformTestCase() {
             "tizen.tools.certificateManager" to "Certificate Manager",
             "tizen.tools.deviceManager" to "Device Manager",
             "tizen.tools.emulatorManager" to "Emulator Manager",
+            "tizen.app.inspect" to "Open Web Inspector for Tizen App",
+            "tizen.app.uninstall" to "Uninstall Tizen App from Device",
         )
 
         expectedTexts.forEach { (id, text) ->
