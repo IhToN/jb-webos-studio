@@ -49,8 +49,8 @@ an IDE.
     [Installing the Tizen SDK](https://samsungtizenos.com/docs/sdk-tools/dotnet/vscode/baseline-sdk/setup/install-sdk),
     and add the TV packages with its package manager.
 
-  The Package, Certificate, Device and Emulator Managers in the Tools menu need the SDK of the extension: they are
-  graphical tools that only work with the background service that SDK comes with.
+  The Package, Certificate, Device and Emulator Managers in the Tools menu open the ones of the SDK in use. An SDK
+  installed without an IDE has older versions of them, and only the ones you installed.
 
 ## Installation
 
@@ -154,9 +154,10 @@ Both use the connected device and ask which one when several are connected.
 and **Emulator Manager**. Use the Package Manager to install a TV version, the Certificate Manager to create the
 certificate profile that signs your packages and the Device Manager to connect a TV.
 
-The tools belong to the SDK and need its background service. The plugin starts that service when it is not running
-and stops it when the IDE closes, so Visual Studio Code is only needed to install the SDK. When no SDK is found, the
-menu points you to the extension.
+The tools belong to the SDK. The ones of the extension's SDK need its background service: the plugin starts that
+service when it is not running and stops it when the IDE closes, so Visual Studio Code is only needed to install the
+SDK. The ones of an SDK installed without an IDE work on their own. When no SDK is found, the menu points you to the
+extension.
 
 ### Package and install by hand
 
