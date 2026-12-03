@@ -47,6 +47,9 @@ internal object TzArguments {
         addAll(project(appDirectory))
     }
 
+    /** Removes the app of the project in [appDirectory] from a device; `tz` reads which app that is from the project. */
+    fun uninstall(appDirectory: Path, serial: String?): List<String> = device(serial) + project(appDirectory)
+
     /** The simulator runs the app folder as it is, so the app needs no build or package. */
     fun runInSimulator(appDirectory: Path): List<String> = listOf("--simulator") + project(appDirectory)
 

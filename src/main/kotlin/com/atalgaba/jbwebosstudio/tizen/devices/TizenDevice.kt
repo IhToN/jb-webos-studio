@@ -11,6 +11,10 @@ internal data class TizenDevice(val serial: String, val state: String, val name:
     val isReady: Boolean
         get() = state == READY_STATE
 
+    /** How the device is shown where the user picks one: its name when it reports one, and its serial. */
+    val presentableName: String
+        get() = name?.let { "$it — $serial" } ?: serial
+
     private companion object {
         const val READY_STATE = "device"
     }
