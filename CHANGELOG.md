@@ -2,9 +2,9 @@
 
 What changed for users of the plugin, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-Nothing is added here by hand: each release puts its notes into this file, and those notes list the pull requests
-merged since the release before. See [Releasing](README.md#releasing).
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Nothing is added here by hand: each release puts its notes
+into this file, and those notes list the pull requests merged since the release before; see
+[Releasing](README.md#releasing).
 
 ## [Unreleased]
 
