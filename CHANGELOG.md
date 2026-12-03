@@ -8,6 +8,12 @@ into this file, and those notes list the pull requests merged since the release 
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-03
+
+### Added
+
+- Tizen TV: inspect and uninstall an installed app (#128)
+
 ## [0.3.1] - 2026-12-03
 
 ### Fixed
@@ -121,7 +127,8 @@ into this file, and those notes list the pull requests merged since the release 
 - Actions to generate and package a webOS app, and to install it on one of the configured devices.
 - A setting for the folder of the webOS CLI.
 
-[Unreleased]: https://github.com/IhToN/jb-webos-studio/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/IhToN/jb-webos-studio/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/IhToN/jb-webos-studio/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/IhToN/jb-webos-studio/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/IhToN/jb-webos-studio/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/IhToN/jb-webos-studio/compare/v0.2.0...v0.2.1
