@@ -27,16 +27,20 @@ internal class TizenSettings : SimplePersistentStateComponent<TizenSettings.Stat
         var sdkPath by string()
     }
 
-    /** Folder of the Tizen SDK, or `null` to use the one Samsung's Visual Studio Code extension installs to. */
+    /** Folder of the Tizen SDK, or `null` to use the one found in the folders Samsung's tools install to. */
     var sdkPath: String?
         get() = state.sdkPath
         set(value) {
             state.sdkPath = value?.trim()?.ifEmpty { null }
         }
 
-    /** The folder to look for the SDK in: the configured one, or the default one when none is set. */
-    fun sdkFolder(): Path? {
-        val configuredPath = sdkPath ?: return TizenSdk.defaultFolder()
+    /**
+     * The folder to look for the SDK in: the configured one, or when none is set the first default folder that
+     * has an SDK. Without any SDK it is the folder of the Visual Studio Code extension.
+     */
+    fun sdkFolder(defaultFolders: List<Path> = TizenSdk.defaultFolders()): Path? {
+        val configuredPath = sdkPath
+            ?: return defaultFolders.firstOrNull { TizenSdk.find(it) != null } ?: defaultFolders.firstOrNull()
         return try {
             Path.of(configuredPath)
         } catch (e: InvalidPathException) {
