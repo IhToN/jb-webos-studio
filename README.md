@@ -23,6 +23,7 @@ Tizen TV:
 - **New Project wizard**: create a TV web app from a template of the Tizen SDK.
 - **Run configuration**: build, sign and install a web app and launch it on a TV, optionally with the web inspector, or run it in the TV simulator of the Tizen SDK.
 - **Devices**: connect a TV by its address and choose it in the run configuration.
+- **Installed app**: open the web inspector for an app that is on a TV, or uninstall it.
 - **SDK tools**: open the Package, Certificate, Device and Emulator Managers of the Tizen SDK from the Tools menu.
 
 webOS needs Node.js and the `@webos-tools/cli` package; set both in **Settings | Tools | BigScreen Studio**. Tizen
@@ -127,6 +128,16 @@ The SDK writes `tizen_web_project.yaml` and a build folder into the app folder.
 
 Samsung's TV emulator needs an Intel processor, so it does not run on a Mac with Apple silicon; use the simulator or a
 TV there.
+
+### Inspect or uninstall an installed Tizen TV app
+
+Right-click the folder of a Tizen web app or its `config.xml` and open <kbd>BigScreen Studio</kbd>:
+
+- <kbd>Open Web Inspector for Tizen App</kbd> launches the app that is already on the TV in debug mode and opens the
+  web inspector, without building or installing it again.
+- <kbd>Uninstall Tizen App from Device</kbd> removes the app from the TV.
+
+Both use the connected device and ask which one when several are connected.
 
 ### Open the tools of the Tizen SDK
 
