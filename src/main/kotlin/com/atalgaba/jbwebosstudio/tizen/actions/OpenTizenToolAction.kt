@@ -21,7 +21,8 @@ import com.intellij.openapi.project.Project
 /**
  * Opens a graphical tool of the Tizen SDK installed on this machine.
  *
- * The tools are Samsung's own programs; the plugin only starts them, and the service of the SDK they depend on.
+ * The tools are Samsung's own programs; the plugin only starts them, and the service of the SDK when they depend
+ * on one.
  * When the SDK is missing, the user is pointed to the Visual Studio Code extension that installs it.
  */
 internal abstract class OpenTizenToolAction(private val tool: TizenTool) : DumbAwareAction() {
@@ -66,7 +67,7 @@ internal abstract class OpenTizenToolAction(private val tool: TizenTool) : DumbA
     private fun start(sdk: TizenSdk): Problem? {
         val program = sdk.tool(tool) ?: return Problem.ToolMissing
         return try {
-            TizenSdkService.getInstance().ensureRunning(sdk)
+            if (sdk.hasService) TizenSdkService.getInstance().ensureRunning(sdk)
             TizenToolCommandLines.create(program).createProcess()
             null
         } catch (e: ExecutionException) {
