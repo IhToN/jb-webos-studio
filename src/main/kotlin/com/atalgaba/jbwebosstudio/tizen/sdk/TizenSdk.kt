@@ -34,9 +34,28 @@ internal class TizenSdk private constructor(private val root: Path, private val 
         return program.takeIf { Files.exists(it) }
     }
 
-    /** The script that starts the background service of the SDK, or `null` when the SDK came without one. */
-    val serviceLauncher: Path?
-        get() = root.resolveSibling(if (host == SdkHost.WINDOWS) "run.cmd" else "run.sh").takeIf { Files.isRegularFile(it) }
+    /** The folder of the background service of the SDK, next to which the SDK is installed. */
+    val serviceFolder: Path?
+        get() = root.parent
+
+    /**
+     * The command that starts the background service of the SDK, to be run from [serviceFolder], or `null` when
+     * the SDK came without the service.
+     *
+     * Elsewhere it is the launcher script. On Windows the extension does not use that script but starts the
+     * bundled Node.js itself, which leaves no command interpreter between the IDE and the service.
+     */
+    val serviceCommand: List<Path>?
+        get() {
+            val server = serviceFolder ?: return null
+            if (host == SdkHost.WINDOWS) {
+                val node = server.resolve("runtime").resolve("node.exe")
+                val entry = server.resolve("dist").resolve("index.js")
+                if (Files.isRegularFile(node) && Files.isRegularFile(entry)) return listOf(node, entry)
+            }
+            val launcher = server.resolve(if (host == SdkHost.WINDOWS) "run.cmd" else "run.sh")
+            return if (Files.isRegularFile(launcher)) listOf(launcher) else null
+        }
 
     /**
      * The connection the background service of the SDK recorded in `conn.json` next to the SDK, or `null` when
