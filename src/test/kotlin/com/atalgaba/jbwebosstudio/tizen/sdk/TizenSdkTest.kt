@@ -137,6 +137,51 @@ class TizenSdkTest {
     }
 
     @Test
+    fun `a standalone SDK keeps each tool in a folder of its own on macOS`() {
+        val folder = temporaryFolder.root.toPath().resolve("tizen-sdk")
+        val sdk = createStandaloneSdk(folder, SdkHost.MAC)
+        val bundles = mapOf(
+            TizenTool.PACKAGE_MANAGER to "package-manager/package-manager.app",
+            TizenTool.CERTIFICATE_MANAGER to "tools/certificate-manager/certificate-manager.app",
+            TizenTool.DEVICE_MANAGER to "tools/device-manager/bin/device-manager.app",
+            TizenTool.EMULATOR_MANAGER to "tools/emulator/bin/emulator-manager.app",
+        ).mapValues { (_, path) -> Files.createDirectories(folder.resolve(path)) }
+
+        bundles.forEach { (tool, bundle) -> assertEquals(bundle, sdk.tool(tool)) }
+    }
+
+    @Test
+    fun `a standalone SDK has executables elsewhere`() {
+        val folder = temporaryFolder.root.toPath().resolve("tizen-sdk")
+        val linuxDevices = createFile(folder.resolve("tools/device-manager/bin/device-manager"))
+        val linuxPackages = createFile(folder.resolve("package-manager/package-manager.bin"))
+        val windowsEmulators = createFile(folder.resolve("tools/emulator/bin/emulator-manager.exe"))
+        val windowsPackages = createFile(folder.resolve("package-manager/package-manager.exe"))
+
+        val linux = createStandaloneSdk(folder, SdkHost.LINUX)
+        val windows = createStandaloneSdk(folder, SdkHost.WINDOWS)
+
+        assertEquals(linuxDevices, linux.tool(TizenTool.DEVICE_MANAGER))
+        assertEquals(linuxPackages, linux.tool(TizenTool.PACKAGE_MANAGER))
+        assertEquals(windowsEmulators, windows.tool(TizenTool.EMULATOR_MANAGER))
+        assertEquals(windowsPackages, windows.tool(TizenTool.PACKAGE_MANAGER))
+    }
+
+    @Test
+    fun `a standalone SDK does not have the tools where the extension keeps them`() {
+        val folder = temporaryFolder.root.toPath().resolve("tizen-sdk")
+        Files.createDirectories(folder.resolve("tools/device-manager/device-manager.app"))
+
+        assertNull(createStandaloneSdk(folder, SdkHost.MAC).tool(TizenTool.DEVICE_MANAGER))
+    }
+
+    @Test
+    fun `only the SDK of the extension has a service`() {
+        assertTrue(createSdk(SdkHost.LINUX).hasService)
+        assertFalse(createStandaloneSdk(temporaryFolder.root.toPath().resolve("tizen-sdk"), SdkHost.LINUX).hasService)
+    }
+
+    @Test
     fun `the service runs when the process it recorded is alive`() {
         val sdk = createSdk(SdkHost.LINUX)
         Files.writeString(temporaryFolder.root.toPath().resolve("server/conn.json"), """{"port": 54503, "token": "secret", "pid": 4242}""")
@@ -220,6 +265,13 @@ class TizenSdkTest {
         val tz = sdkFolder().resolve("data/tools/tizen-core").resolve(if (host == SdkHost.WINDOWS) "tz.exe" else "tz")
         if (!Files.exists(tz)) createFile(tz)
         return TizenSdk.find(temporaryFolder.root.toPath(), host)!!
+    }
+
+    /** An SDK laid out the way Samsung's installers do it without the extension. */
+    private fun createStandaloneSdk(folder: Path, host: SdkHost): TizenSdk {
+        val tz = folder.resolve("tools/tizen-core").resolve(if (host == SdkHost.WINDOWS) "tz.exe" else "tz")
+        if (!Files.exists(tz)) createFile(tz)
+        return TizenSdk.find(folder, host)!!
     }
 
     private fun createFile(path: Path): Path {
