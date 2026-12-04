@@ -21,7 +21,8 @@ class TizenSettingsSectionTest : BasePlatformTestCase() {
 
         val text = TizenSettingsSection.detectedSdkText(" ", listOf(home.resolve(".tizen-extension-platform")))
 
-        assertTrue(text.startsWith("No Tizen SDK was found on this computer."))
+        // A message without parameters is shown as written, so a doubled apostrophe would be seen.
+        assertTrue(text.startsWith("No Tizen SDK was found on this computer. Samsung's <a"))
         assertTrue("https://marketplace.visualstudio.com/items?itemName=tizen.vscode-tizen-csharp" in text)
     }
 
