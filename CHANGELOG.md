@@ -8,6 +8,16 @@ into this file, and those notes list the pull requests merged since the release 
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-04
+
+### Added
+
+- Tizen TV: open the managers of a Tizen SDK installed without Visual Studio Code (#132)
+
+### Fixed
+
+- Tizen TV: say why the new project wizard has no templates (#134)
+
 ## [0.3.3] - 2026-12-03
 
 ### Added
@@ -133,7 +143,8 @@ into this file, and those notes list the pull requests merged since the release 
 - Actions to generate and package a webOS app, and to install it on one of the configured devices.
 - A setting for the folder of the webOS CLI.
 
-[Unreleased]: https://github.com/IhToN/jb-webos-studio/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/IhToN/jb-webos-studio/compare/v0.3.4...HEAD
+[0.3.4]: https://github.com/IhToN/jb-webos-studio/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/IhToN/jb-webos-studio/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/IhToN/jb-webos-studio/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/IhToN/jb-webos-studio/compare/v0.3.0...v0.3.1
