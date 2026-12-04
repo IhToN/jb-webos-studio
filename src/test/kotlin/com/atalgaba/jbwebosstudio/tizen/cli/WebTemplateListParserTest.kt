@@ -28,4 +28,14 @@ class WebTemplateListParserTest {
     fun `an SDK without a platform has no templates`() {
         assertEquals(emptyMap<String, List<String>>(), WebTemplateListParser.parse("No web template available\n"))
     }
+
+    @Test
+    fun `an SDK installed without platforms has no templates`() {
+        val output = """
+            Couldn't fetch templates: open /home/me/tizen-sdk/platforms: no such file or directory
+            No web template available
+        """.trimIndent()
+
+        assertEquals(emptyMap<String, List<String>>(), WebTemplateListParser.parse(output))
+    }
 }
