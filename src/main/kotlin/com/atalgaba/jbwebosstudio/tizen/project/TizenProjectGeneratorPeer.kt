@@ -25,7 +25,8 @@ import javax.swing.event.DocumentEvent
  *
  * The platforms and templates come from the installed SDK, which is asked in the background.
  *
- * @param loadTemplates returns the templates of each platform; replaced in tests, which have no SDK
+ * @param loadTemplates returns the templates of each platform, or throws when the SDK is missing or cannot list
+ * them; replaced in tests, which have no SDK
  */
 internal class TizenProjectGeneratorPeer(
     private val loadTemplates: () -> Map<String, List<String>> = ::templatesOfSdk,
@@ -36,11 +37,23 @@ internal class TizenProjectGeneratorPeer(
     private val listeners = mutableListOf<ProjectGeneratorPeer.SettingsListener>()
     private var templates: Map<String, List<String>>? = null
 
+    /** Why the SDK could not be asked for its templates, or `null` when it answered. */
+    private var problem: String? = null
+
     init {
         platformComboBox.addActionListener { showTemplatesOfSelectedPlatform() }
         ApplicationManager.getApplication().executeOnPooledThread {
-            val loaded = loadTemplates()
-            ApplicationManager.getApplication().invokeLater({ showTemplates(loaded) }, ModalityState.any())
+            var failure: String? = null
+            val loaded = try {
+                loadTemplates()
+            } catch (e: TizenSdkConfigurationException) {
+                failure = e.localizedMessage
+                emptyMap()
+            } catch (e: ExecutionException) {
+                failure = WebOSStudioBundle.message("tizen.project.templates.failed", e.localizedMessage)
+                emptyMap()
+            }
+            ApplicationManager.getApplication().invokeLater({ showTemplates(loaded, failure) }, ModalityState.any())
         }
     }
 
@@ -64,8 +77,10 @@ internal class TizenProjectGeneratorPeer(
 
     override fun validate(): ValidationInfo? {
         val loaded = templates
+        val failure = problem
         return when {
             loaded == null -> ValidationInfo(WebOSStudioBundle.message("tizen.project.templates.loading"), platformComboBox)
+            failure != null -> ValidationInfo(failure, platformComboBox)
             loaded.isEmpty() -> ValidationInfo(WebOSStudioBundle.message("tizen.project.templates.none"), platformComboBox)
             !TizenProjectSettings.isValidName(settings.name) ->
                 ValidationInfo(WebOSStudioBundle.message("tizen.project.name.invalid"), nameField)
@@ -83,8 +98,9 @@ internal class TizenProjectGeneratorPeer(
     }
 
     /** Shows what the SDK offers; the wizard is told, since it could not create anything before. */
-    internal fun showTemplates(loaded: Map<String, List<String>>) {
+    internal fun showTemplates(loaded: Map<String, List<String>>, failure: String? = null) {
         templates = loaded
+        problem = failure
         platformComboBox.removeAllItems()
         loaded.keys.forEach(platformComboBox::addItem)
         showTemplatesOfSelectedPlatform()
@@ -99,14 +115,9 @@ internal class TizenProjectGeneratorPeer(
     internal companion object {
         const val DEFAULT_NAME = "TizenApp"
 
-        /** An SDK that is missing or cannot list its templates has none to offer, which the wizard then says. */
+        /** An SDK without a TV version answers with no templates, which is not a failure of the command. */
+        @Throws(TizenSdkConfigurationException::class, ExecutionException::class)
         private fun templatesOfSdk(): Map<String, List<String>> =
-            try {
-                WebTemplateListParser.parse(TizenCli.getInstance().execute(TzCommand.LIST, TzArguments.listWebTemplates()))
-            } catch (e: TizenSdkConfigurationException) {
-                emptyMap()
-            } catch (e: ExecutionException) {
-                emptyMap()
-            }
+            WebTemplateListParser.parse(TizenCli.getInstance().execute(TzCommand.LIST, TzArguments.listWebTemplates()))
     }
 }
