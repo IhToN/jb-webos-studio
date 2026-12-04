@@ -22,9 +22,9 @@ Tizen TV:
 
 - **New Project wizard**: create a TV web app from a template of the Tizen SDK.
 - **Run configuration**: build, sign and install a web app and launch it on a TV, optionally with the web inspector, or run it in the TV simulator of the Tizen SDK.
-- **Devices**: connect a TV by its address and choose it in the run configuration.
+- **Devices**: connect a TV with the Device Manager of the Tizen SDK and choose it in the run configuration.
 - **Installed app**: open the web inspector for an app that is on a TV, or uninstall it.
-- **SDK tools**: open the Package, Certificate, Device and Emulator Managers of the Tizen SDK from the Tools menu.
+- **SDK tools**: open the Device, Package, Certificate and Emulator Managers of the Tizen SDK from the Tools menu.
 
 webOS needs Node.js and the `@webos-tools/cli` package; set both in **Settings | Tools | BigScreen Studio**. Tizen
 needs a Tizen SDK with the `tz` command, installed with Samsung's Tizen Extension for Visual Studio Code or without
@@ -117,8 +117,12 @@ the templates of the installed SDK. The project gets a run configuration for the
 
 ### Connect a TV
 
-<kbd>Tools</kbd> > <kbd>Tizen TV</kbd> > <kbd>Devices…</kbd> lists the devices the SDK is connected to. To connect a TV,
-turn on Developer Mode on it with the IP address of your computer, press <kbd>+</kbd> and enter the address of the TV.
+Turn on Developer Mode on the TV with the IP address of your computer, then open <kbd>Tools</kbd> >
+<kbd>Tizen TV</kbd> > <kbd>Device Manager</kbd>, Samsung's own tool, and connect the TV there with its address. A
+connected TV can be chosen in the run configuration.
+
+<kbd>Tools</kbd> > <kbd>Tizen TV</kbd> > <kbd>Devices…</kbd> is a plain list of the same connected devices, where
+<kbd>+</kbd> connects a TV by its address. Use it when the SDK has no Device Manager.
 
 ### Run a Tizen TV app
 
@@ -150,9 +154,9 @@ Both use the connected device and ask which one when several are connected.
 
 ### Open the tools of the Tizen SDK
 
-<kbd>Tools</kbd> > <kbd>Tizen TV</kbd> opens Samsung's **Package Manager**, **Certificate Manager**, **Device Manager**
-and **Emulator Manager**. Use the Package Manager to install a TV version, the Certificate Manager to create the
-certificate profile that signs your packages and the Device Manager to connect a TV.
+<kbd>Tools</kbd> > <kbd>Tizen TV</kbd> opens Samsung's **Device Manager**, **Package Manager**, **Certificate Manager**
+and **Emulator Manager**. Use the Device Manager to connect a TV, the Package Manager to install a TV version and the
+Certificate Manager to create the certificate profile that signs your packages.
 
 The tools belong to the SDK. The ones of the extension's SDK need its background service: the plugin starts that
 service when it is not running and stops it when the IDE closes, so Visual Studio Code is only needed to install the
