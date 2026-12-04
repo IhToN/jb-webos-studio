@@ -43,15 +43,12 @@ internal class TizenProjectGeneratorPeer(
     init {
         platformComboBox.addActionListener { showTemplatesOfSelectedPlatform() }
         ApplicationManager.getApplication().executeOnPooledThread {
-            var failure: String? = null
-            val loaded = try {
-                loadTemplates()
+            val (loaded, failure) = try {
+                loadTemplates() to null
             } catch (e: TizenSdkConfigurationException) {
-                failure = e.localizedMessage
-                emptyMap()
+                emptyMap<String, List<String>>() to e.localizedMessage
             } catch (e: ExecutionException) {
-                failure = WebOSStudioBundle.message("tizen.project.templates.failed", e.localizedMessage)
-                emptyMap()
+                emptyMap<String, List<String>>() to WebOSStudioBundle.message("tizen.project.templates.failed", e.localizedMessage)
             }
             ApplicationManager.getApplication().invokeLater({ showTemplates(loaded, failure) }, ModalityState.any())
         }
