@@ -6,6 +6,7 @@ import com.atalgaba.jbwebosstudio.ui.FolderFields
 import com.intellij.ui.DocumentAdapter
 import com.intellij.ui.components.JBTextField
 import com.intellij.ui.dsl.builder.AlignX
+import com.intellij.ui.dsl.builder.DEFAULT_COMMENT_WIDTH
 import com.intellij.ui.dsl.builder.Panel
 import com.intellij.ui.dsl.builder.bindText
 import java.nio.file.InvalidPathException
@@ -34,7 +35,8 @@ internal object TizenSettingsSection {
                     }
             }
             row("") {
-                val status = comment(detectedSdkText(field.text)).component
+                // Wraps like the comment of the field above; a comment of a row is not wrapped by default.
+                val status = comment(detectedSdkText(field.text), DEFAULT_COMMENT_WIDTH).component
                 field.textField.document.addDocumentListener(object : DocumentAdapter() {
                     override fun textChanged(event: DocumentEvent) {
                         status.text = detectedSdkText(field.text)
