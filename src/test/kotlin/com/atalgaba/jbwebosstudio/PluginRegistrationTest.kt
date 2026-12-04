@@ -50,4 +50,12 @@ class PluginRegistrationTest : BasePlatformTestCase() {
         assertContainsElements(children, "webos.tools", "tizen.tools")
         assertDoesntContain(children, "webos.devices.manage", "webos.apps.manage")
     }
+
+    fun `test the Tizen submenu starts with the Device Manager of the SDK and ends with the device list of the plugin`() {
+        val submenu = ActionManager.getInstance().getAction("tizen.tools") as DefaultActionGroup
+        val children = submenu.getChildren(null).mapNotNull { ActionManager.getInstance().getId(it) }
+
+        assertEquals("tizen.tools.deviceManager", children.first())
+        assertEquals("tizen.devices.manage", children.last())
+    }
 }
