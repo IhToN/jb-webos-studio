@@ -57,17 +57,19 @@
         </group>
         <group id="tizen.tools" icon="/icons/tizen.svg" popup="true">
             <add-to-group group-id="ToolsMenu" anchor="last"/>
-            <action id="tizen.devices.manage"
-                    class="com.atalgaba.jbwebosstudio.tizen.actions.ManageTizenDevicesAction"/>
-            <separator/>
+            <!-- Samsung's own tools come first: they are what people who know the SDK look for. The list of
+                 the plugin is for an SDK without the Device Manager. -->
+            <action id="tizen.tools.deviceManager"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenDeviceManagerAction"/>
             <action id="tizen.tools.packageManager"
                     class="com.atalgaba.jbwebosstudio.tizen.actions.OpenPackageManagerAction"/>
             <action id="tizen.tools.certificateManager"
                     class="com.atalgaba.jbwebosstudio.tizen.actions.OpenCertificateManagerAction"/>
-            <action id="tizen.tools.deviceManager"
-                    class="com.atalgaba.jbwebosstudio.tizen.actions.OpenDeviceManagerAction"/>
             <action id="tizen.tools.emulatorManager"
                     class="com.atalgaba.jbwebosstudio.tizen.actions.OpenEmulatorManagerAction"/>
+            <separator/>
+            <action id="tizen.devices.manage"
+                    class="com.atalgaba.jbwebosstudio.tizen.actions.ManageTizenDevicesAction"/>
         </group>
         <group id="com.atalgaba.jbwebosstudio.actions.GroupedActions" icon="/icons/wOS.svg" popup="true">
             <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
